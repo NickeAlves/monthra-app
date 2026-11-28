@@ -1,0 +1,2375 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_pt.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+    Locale('pt'),
+  ];
+
+  /// Label of the language picker (settings and the public landing page).
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get preferencesLanguage;
+
+  /// Label of the theme picker (System, Light or Dark).
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get preferencesTheme;
+
+  /// Theme option that follows the device's light or dark mode.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// Theme option: always light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Theme option: always dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// Short brand line on the green panel beside the sign-in forms (desktop).
+  ///
+  /// In en, this message translates to:
+  /// **'Your finances, month by month.'**
+  String get authTagline;
+
+  /// Title of the sign-in page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignInTitle;
+
+  /// Line under the sign-in title.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back.'**
+  String get authSignInSubtitle;
+
+  /// Label of the email address field.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// Label of the password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// Help text under a new password field (sign-up, reset).
+  ///
+  /// In en, this message translates to:
+  /// **'At least 10 characters.'**
+  String get authNewPasswordHint;
+
+  /// Accessible label of the eye button that reveals the password.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// Accessible label of the eye button that hides the password again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// Link from the sign-in page to the password reset request.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get authForgotPasswordLink;
+
+  /// Button that submits the sign-in form.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignInButton;
+
+  /// Text before the link to sign up, on the sign-in page.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Monthra?'**
+  String get authNoAccount;
+
+  /// Link from the sign-in page to the sign-up page.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authCreateAccountLink;
+
+  /// Text before the link to sign in, on the sign-up page.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHaveAccount;
+
+  /// Notice on the sign-in page after the session ran out or was revoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Sign in again.'**
+  String get authNoticeSessionExpired;
+
+  /// Notice on the sign-in page after a password reset (every session was signed out).
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Sign in with the new one.'**
+  String get authNoticePasswordReset;
+
+  /// Notice on the sign-in page when the two-step challenge expired or ran out of attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification step expired. Sign in again.'**
+  String get authNoticeMfaExpired;
+
+  /// Error when signing in with the right password on an unconfirmed address.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email before signing in. The link is in your inbox.'**
+  String get authEmailNotVerified;
+
+  /// Button that sends a new confirmation link.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend the email'**
+  String get authResendVerification;
+
+  /// Disabled resend button while waiting before another email can be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds} s'**
+  String authResendIn(int seconds);
+
+  /// Confirmation that a new confirmation link was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a new link to {email}.'**
+  String authVerificationSent(String email);
+
+  /// Title of the second sign-in step.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification'**
+  String get authMfaTitle;
+
+  /// Line under the two-step title when asking for an authenticator code.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app.'**
+  String get authMfaSubtitle;
+
+  /// Label of the 6-digit code field.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get authMfaCodeLabel;
+
+  /// Line under the two-step title when asking for a recovery code.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one of your recovery codes. Each one works once.'**
+  String get authMfaRecoverySubtitle;
+
+  /// Label of the recovery code field.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery code'**
+  String get authMfaRecoveryLabel;
+
+  /// Switches the two-step page to a recovery code.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a recovery code'**
+  String get authMfaUseRecovery;
+
+  /// Switches the two-step page back to an authenticator code.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the authenticator app'**
+  String get authMfaUseApp;
+
+  /// Button that submits the two-step code.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get authMfaVerifyButton;
+
+  /// Link back to the sign-in page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authBackToSignIn;
+
+  /// Title of the sign-up page.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authRegisterTitle;
+
+  /// Line under the sign-up title.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses, income and investments in one place.'**
+  String get authRegisterSubtitle;
+
+  /// Label of the display name field (sign-up).
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get authNameLabel;
+
+  /// Button that submits the sign-up form.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authRegisterButton;
+
+  /// Title after signing up or asking for a reset link.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox'**
+  String get authCheckInboxTitle;
+
+  /// Message after signing up.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a confirmation link to {email}. It works for 30 minutes. If it doesn\'t arrive, check the spam folder.'**
+  String authCheckInboxMessage(String email);
+
+  /// Title of the page that asks for a reset link.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get authForgotTitle;
+
+  /// Line under the reset request title.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account\'s email and we\'ll send you a link.'**
+  String get authForgotSubtitle;
+
+  /// Button that asks for a reset link.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get authForgotButton;
+
+  /// Message after asking for a reset link (the same whether or not the account exists).
+  ///
+  /// In en, this message translates to:
+  /// **'If there is an account for {email}, a reset link is on its way. It works for 15 minutes.'**
+  String authForgotSentMessage(String email);
+
+  /// Title of the page opened from the reset link.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password'**
+  String get authResetTitle;
+
+  /// Line under the new password title.
+  ///
+  /// In en, this message translates to:
+  /// **'Every device will be signed out.'**
+  String get authResetSubtitle;
+
+  /// Button that saves the new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get authResetButton;
+
+  /// Title when a reset or confirmation link expired, was used or is broken.
+  ///
+  /// In en, this message translates to:
+  /// **'This link no longer works'**
+  String get authLinkInvalidTitle;
+
+  /// Message for a reset link that no longer works.
+  ///
+  /// In en, this message translates to:
+  /// **'It expired or was already used. Ask for a new one.'**
+  String get authResetLinkInvalidMessage;
+
+  /// Button from a dead reset link to the reset request page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a new link'**
+  String get authRequestNewLink;
+
+  /// Shown while the confirmation link is checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your email…'**
+  String get authVerifyingTitle;
+
+  /// Title after the confirmation link worked.
+  ///
+  /// In en, this message translates to:
+  /// **'Email confirmed'**
+  String get authVerifiedTitle;
+
+  /// Message after the confirmation link worked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is ready. Sign in to start.'**
+  String get authVerifiedMessage;
+
+  /// Message for a confirmation link that no longer works, above the resend form.
+  ///
+  /// In en, this message translates to:
+  /// **'It expired or was already used. Enter your email to get a new one.'**
+  String get authVerifyLinkInvalidMessage;
+
+  /// Button that moves on after a confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get authContinue;
+
+  /// Title at start-up when the API cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t reach Monthra'**
+  String get appUnavailableTitle;
+
+  /// Button that tries a failed load again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get appRetry;
+
+  /// Title of the page for an unknown address.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFoundTitle;
+
+  /// Message of the page for an unknown address.
+  ///
+  /// In en, this message translates to:
+  /// **'The address may be wrong, or the page moved.'**
+  String get notFoundMessage;
+
+  /// Button from the unknown address page to the start page.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the start'**
+  String get notFoundHome;
+
+  /// Title of the dashboard: a greeting with the person's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String dashboardGreeting(String name);
+
+  /// Label of the dashboard button that shows the month before.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get dashboardPreviousMonth;
+
+  /// Label of the dashboard button that shows the month after.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get dashboardNextMonth;
+
+  /// Dashboard button back to the current month, shown while another month shows.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get dashboardThisMonth;
+
+  /// Label of the dashboard button that loads the numbers again.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get dashboardRefresh;
+
+  /// Read by screen readers while the dashboard loads (placeholders show).
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the dashboard'**
+  String get dashboardLoading;
+
+  /// Title of the dashboard error state.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your dashboard'**
+  String get dashboardLoadError;
+
+  /// Title of the dashboard when the person has no account.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get dashboardEmptyTitle;
+
+  /// Message of the dashboard when the person has no account.
+  ///
+  /// In en, this message translates to:
+  /// **'Your month shows up here once you add an account.'**
+  String get dashboardEmptyMessage;
+
+  /// Dashboard tile: the net worth of the accounts on a day (a card's debt counts against it).
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get dashboardBalance;
+
+  /// Line under the balance: the day it counts up to.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}'**
+  String dashboardBalanceOn(String date);
+
+  /// Dashboard tile and chart series: the month's income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get dashboardIncome;
+
+  /// Dashboard tile and chart series: the month's expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get dashboardExpenses;
+
+  /// Dashboard tile: the month's income minus its expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Month result'**
+  String get dashboardNet;
+
+  /// Line under the month result tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Income minus expenses'**
+  String get dashboardNetHint;
+
+  /// Line under the income or expenses tile: what recurring entries still add this month.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still scheduled'**
+  String dashboardScheduled(String amount);
+
+  /// Line under the income or expenses tile when no recurring entry is still due this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing else scheduled'**
+  String get dashboardNothingScheduled;
+
+  /// Title of the dashboard card that splits the month by category.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get dashboardByCategory;
+
+  /// Read by screen readers for the expenses/income switch of the category card.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get dashboardCategoryKind;
+
+  /// Category card of the dashboard with no expense in the month.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses this month'**
+  String get dashboardNoExpenses;
+
+  /// Category card of the dashboard with no income in the month.
+  ///
+  /// In en, this message translates to:
+  /// **'No income this month'**
+  String get dashboardNoIncome;
+
+  /// The smallest categories of the month together, in the category card.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get dashboardOtherCategories;
+
+  /// Name shown for a category the app could not find (created or deleted meanwhile).
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get dashboardUnknownCategory;
+
+  /// How many transactions a category has in the month.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String dashboardEntries(int count);
+
+  /// One part of the category chart, as screen readers read it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount}, {percent}'**
+  String dashboardCategoryShare(String name, String amount, String percent);
+
+  /// What screen readers read for the expenses chart; parts lists each category.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses by category: {parts}'**
+  String dashboardExpensesChart(String parts);
+
+  /// What screen readers read for the income chart; parts lists each category.
+  ///
+  /// In en, this message translates to:
+  /// **'Income by category: {parts}'**
+  String dashboardIncomeChart(String parts);
+
+  /// Title of the dashboard card with 12 months of income and expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses'**
+  String get dashboardCashFlow;
+
+  /// Description of the dashboard cards that show 12 months up to the one shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get dashboardLast12Months;
+
+  /// What screen readers read for the 12-month income and expenses chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses from {first} to {last}. In {month}: income {income}, expenses {expense}.'**
+  String dashboardCashFlowChart(
+    String first,
+    String last,
+    String month,
+    String income,
+    String expense,
+  );
+
+  /// Title of the dashboard card with 12 months of the balance at each month's end.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get dashboardNetWorth;
+
+  /// What screen readers read for the net worth chart: the first and last months with a value.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth from {first} to {last}: from {start} to {end}.'**
+  String dashboardNetWorthChart(
+    String first,
+    String last,
+    String start,
+    String end,
+  );
+
+  /// Net worth card when every month shown is still to come.
+  ///
+  /// In en, this message translates to:
+  /// **'Months still to come have no net worth yet.'**
+  String get dashboardNoNetWorth;
+
+  /// Title of the dashboard card with each account's balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get dashboardAccounts;
+
+  /// Badge of an archived account that still holds money (it counts in the balance).
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get dashboardArchived;
+
+  /// Name shown for an account the app could not find (created meanwhile).
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get dashboardUnknownAccount;
+
+  /// Account type: a checking account.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get accountTypeChecking;
+
+  /// Account type: a savings account.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get accountTypeSavings;
+
+  /// Account type: a credit card.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit card'**
+  String get accountTypeCreditCard;
+
+  /// Account type: cash in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get accountTypeCash;
+
+  /// Account type: a brokerage account.
+  ///
+  /// In en, this message translates to:
+  /// **'Brokerage'**
+  String get accountTypeBrokerage;
+
+  /// Account type this version of the app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTypeOther;
+
+  /// Sign-in error: the email or the password is wrong (never says which).
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get errorInvalidCredentials;
+
+  /// Error after too many attempts, with the wait the server asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {seconds} s.'**
+  String errorRateLimited(int seconds);
+
+  /// Error after too many attempts, when the server gave no wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in a moment.'**
+  String get errorRateLimitedSoon;
+
+  /// Error when the server asks for a captcha after repeated failures and this build has no captcha to show (no site key).
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts in a row. Wait a few minutes and try again.'**
+  String get errorCaptcha;
+
+  /// Label above the Cloudflare Turnstile widget, also the frame title read by screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Security check'**
+  String get authCaptchaLabel;
+
+  /// Alert when the server asks for a captcha; the form is sent again by itself once the check passes.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts in a row. Complete the security check below to go on.'**
+  String get authCaptchaPrompt;
+
+  /// Alert when the server refused the captcha token (captcha_invalid); a new check starts below.
+  ///
+  /// In en, this message translates to:
+  /// **'The security check wasn\'t accepted. Try it again below.'**
+  String get authCaptchaRejected;
+
+  /// Error in place of the captcha widget when it failed to load, above a retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'The security check couldn\'t load. Check your connection and try again.'**
+  String get authCaptchaFailed;
+
+  /// Error in place of the captcha widget when the browser or webview cannot run Cloudflare Turnstile.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can\'t run the security check. Update it or use another one.'**
+  String get authCaptchaUnsupported;
+
+  /// Note under the captcha widget while the form waits for it (the send button is off meanwhile).
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the security check…'**
+  String get authCaptchaHint;
+
+  /// Two-step error: the code is wrong or was already used.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or already used code. Wait for the next one.'**
+  String get errorMfaCodeInvalid;
+
+  /// Error when the API cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to the server. Check your internet.'**
+  String get errorOffline;
+
+  /// Error when the API answered too late.
+  ///
+  /// In en, this message translates to:
+  /// **'The server took too long to answer. Try again.'**
+  String get errorTimeout;
+
+  /// Error when the API is down or failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is unavailable right now. Try again in a moment.'**
+  String get errorUnavailable;
+
+  /// Error when the server refused some fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted fields.'**
+  String get errorCheckFields;
+
+  /// Error for an unexpected failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errorGeneric;
+
+  /// Support reference under an unexpected error (the request id).
+  ///
+  /// In en, this message translates to:
+  /// **'Reference: {id}'**
+  String errorReference(String id);
+
+  /// Field error: the field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Required.'**
+  String get errorFieldRequired;
+
+  /// Field error: not an email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email.'**
+  String get errorEmailInvalid;
+
+  /// Field error: the value is not accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid value.'**
+  String get errorFieldInvalid;
+
+  /// Field error: too short.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {min} characters.'**
+  String errorTooShort(int min);
+
+  /// Field error: too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most {max} characters.'**
+  String errorTooLong(int max);
+
+  /// Field error: the password is in a list of breached passwords.
+  ///
+  /// In en, this message translates to:
+  /// **'This password appeared in data breaches. Choose another one.'**
+  String get errorPasswordBreached;
+
+  /// Field error: the authenticator code needs 6 digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits.'**
+  String get errorMfaCodeFormat;
+
+  /// Label of a button that closes a message or a panel (icon only, read by screen readers).
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get appClose;
+
+  /// Title of the settings page (also its menu entry).
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Title of the profile card on the settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfileTitle;
+
+  /// Line under the profile card title.
+  ///
+  /// In en, this message translates to:
+  /// **'How Monthra addresses you.'**
+  String get settingsProfileDescription;
+
+  /// Label of the display name field on the settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get settingsNameLabel;
+
+  /// Button that saves the display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Save name'**
+  String get settingsSaveName;
+
+  /// Message after the display name was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Name saved.'**
+  String get settingsNameSaved;
+
+  /// Label above the account's email address (read-only) on the settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get settingsEmailLabel;
+
+  /// Line under the account's email address: it cannot be changed (no email change flow yet).
+  ///
+  /// In en, this message translates to:
+  /// **'The address you sign in with. It can\'t be changed yet.'**
+  String get settingsEmailHint;
+
+  /// Title of the preferences card on the settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferencesTitle;
+
+  /// Line under the preferences card title: the choices sync between devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your account, on every device.'**
+  String get settingsPreferencesDescription;
+
+  /// Line under the language setting: it applies to the interface and the account emails.
+  ///
+  /// In en, this message translates to:
+  /// **'The app and the emails you get.'**
+  String get settingsLanguageDescription;
+
+  /// Line under the theme setting.
+  ///
+  /// In en, this message translates to:
+  /// **'System follows your device.'**
+  String get settingsThemeDescription;
+
+  /// Label of the default currency setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency'**
+  String get settingsCurrencyLabel;
+
+  /// Line under the default currency setting: amounts are never converted.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested when you add an account.'**
+  String get settingsCurrencyDescription;
+
+  /// Label of the switch that turns the budget alert emails on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget alert emails'**
+  String get settingsBudgetAlertsLabel;
+
+  /// Line under the budget alerts switch.
+  ///
+  /// In en, this message translates to:
+  /// **'An email when a budget reaches its warning level or its limit.'**
+  String get settingsBudgetAlertsDescription;
+
+  /// Title of the message shown when a preference could not be saved (it goes back to the saved value).
+  ///
+  /// In en, this message translates to:
+  /// **'Your change wasn\'t saved'**
+  String get settingsSaveFailed;
+
+  /// Name of the currency BRL, with its code.
+  ///
+  /// In en, this message translates to:
+  /// **'Brazilian real (BRL)'**
+  String get currencyBrl;
+
+  /// Name of the currency USD, with its code.
+  ///
+  /// In en, this message translates to:
+  /// **'US dollar (USD)'**
+  String get currencyUsd;
+
+  /// Name of the currency EUR, with its code.
+  ///
+  /// In en, this message translates to:
+  /// **'Euro (EUR)'**
+  String get currencyEur;
+
+  /// Menu entry of the dashboard (the start page).
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// Menu entry of the settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// Last entry of the phone's bottom bar: opens a list with the other pages and signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
+
+  /// Name of the app's menu for screen readers (sidebar or bottom bar).
+  ///
+  /// In en, this message translates to:
+  /// **'Main navigation'**
+  String get shellNavigationLabel;
+
+  /// Button that signs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get shellSignOut;
+
+  /// Title of the message shown when signing out failed on the web (the session stays).
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re still signed in'**
+  String get shellSignOutFailed;
+
+  /// Link to the design system catalog (development and staging builds only).
+  ///
+  /// In en, this message translates to:
+  /// **'Design system'**
+  String get shellDesignSystem;
+
+  /// Read by screen readers for the account avatar of the collapsed sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {name}'**
+  String shellSignedInAs(String name);
+
+  /// Title of the settings card with the password and two-step verification.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecurityTitle;
+
+  /// Description of the security card in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password and two-step verification.'**
+  String get settingsSecurityDescription;
+
+  /// Title of the password row in the security settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get settingsPasswordLabel;
+
+  /// Description of the password row: a change signs out the other devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing it signs out your other sessions.'**
+  String get settingsPasswordDescription;
+
+  /// Button of the password row, and title of the page that changes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get settingsPasswordChange;
+
+  /// Description under the title of the change password page.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your current password, then the new one.'**
+  String get passwordPageDescription;
+
+  /// Label of the field with the password in use now.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get passwordCurrentLabel;
+
+  /// Label of the field with the password to set.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get passwordNewLabel;
+
+  /// Button that sets the new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Save new password'**
+  String get passwordSubmit;
+
+  /// Message after the password was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get passwordChanged;
+
+  /// Second line of the message after the password was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your other sessions were signed out.'**
+  String get passwordChangedDescription;
+
+  /// Error under a password field asked again before a sensitive change, when it is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not your current password.'**
+  String get errorPasswordIncorrect;
+
+  /// Title of the two-step verification row in the security settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification'**
+  String get settingsMfaLabel;
+
+  /// Badge beside the two-step verification title when it is on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get settingsMfaOn;
+
+  /// Badge beside the two-step verification title when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingsMfaOff;
+
+  /// Description of the two-step verification row while it is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in also asks for a code from your authenticator app.'**
+  String get settingsMfaOnDescription;
+
+  /// Description of the two-step verification row while it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a code from an authenticator app when signing in, besides the password.'**
+  String get settingsMfaOffDescription;
+
+  /// Button that starts turning two-step verification on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get settingsMfaTurnOn;
+
+  /// Button that leads to turning two-step verification off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get settingsMfaTurnOff;
+
+  /// Title of the recovery codes row in the security settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery codes'**
+  String get settingsRecoveryCodesLabel;
+
+  /// How many recovery codes are left, in the security settings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No codes left.} =1{1 code left.} other{{count} codes left.}} Each one signs you in once without the app.'**
+  String settingsRecoveryCodesLeft(int count);
+
+  /// Warning under the recovery codes when three or fewer are left.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new ones before they run out.'**
+  String get settingsRecoveryCodesLow;
+
+  /// Button that leads to replacing the recovery codes, and title of that page.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new codes'**
+  String get settingsRecoveryCodesNew;
+
+  /// Title of the page that turns two-step verification on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on two-step verification'**
+  String get mfaEnableTitle;
+
+  /// Description of the first step of turning two-step verification on.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password to start.'**
+  String get mfaEnablePasswordDescription;
+
+  /// Button that moves to the next step of turning two-step verification on.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get mfaContinue;
+
+  /// Description of the step where the person adds the account to the authenticator app.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Monthra to your authenticator app, then type the code it shows.'**
+  String get mfaScanDescription;
+
+  /// Instruction above the QR code.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this QR code with the app.'**
+  String get mfaScanStep;
+
+  /// Read by screen readers for the QR code image.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to add Monthra to your authenticator app'**
+  String get mfaQrLabel;
+
+  /// Button (phones and tablets) that adds the account to an authenticator app on the same device.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the authenticator app'**
+  String get mfaOpenAuthenticator;
+
+  /// Message when no app could open the authenticator link.
+  ///
+  /// In en, this message translates to:
+  /// **'No authenticator app opened. Type the key instead.'**
+  String get mfaNoAuthenticator;
+
+  /// Label above the setup key, for an app that cannot scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type this key in the app'**
+  String get mfaSecretLabel;
+
+  /// Button that copies the setup key.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy key'**
+  String get mfaCopySecret;
+
+  /// Message after the setup key was copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Key copied.'**
+  String get mfaSecretCopied;
+
+  /// Instruction above the field that confirms the setup with a first code.
+  ///
+  /// In en, this message translates to:
+  /// **'Then type the 6-digit code the app shows.'**
+  String get mfaConfirmStep;
+
+  /// Button that confirms the setup with the code and turns two-step verification on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get mfaEnableSubmit;
+
+  /// Notice when the 15 minutes to confirm the setup ran out.
+  ///
+  /// In en, this message translates to:
+  /// **'The setup expired. Start again.'**
+  String get mfaSetupExpired;
+
+  /// Message on the turn-on page when it is already on (from another device, say).
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is already on.'**
+  String get mfaAlreadyOn;
+
+  /// Message on the pages that need it on, when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is off.'**
+  String get mfaAlreadyOff;
+
+  /// Message after two-step verification was turned on.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification turned on'**
+  String get mfaEnabledToast;
+
+  /// Title of the page that turns two-step verification off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off two-step verification'**
+  String get mfaDisableTitle;
+
+  /// Description of the page that turns two-step verification off.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in will ask only for your email and password. Confirm with your password and a code.'**
+  String get mfaDisableDescription;
+
+  /// Button that turns two-step verification off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get mfaDisableSubmit;
+
+  /// Message after two-step verification was turned off.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification turned off'**
+  String get mfaDisabledToast;
+
+  /// Description of the page that replaces the recovery codes.
+  ///
+  /// In en, this message translates to:
+  /// **'The codes you have now stop working. Confirm with your password and a code.'**
+  String get recoveryRegenerateDescription;
+
+  /// Button that replaces the recovery codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new codes'**
+  String get recoveryRegenerateSubmit;
+
+  /// Title of the card that shows new recovery codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your recovery codes'**
+  String get recoveryCodesTitle;
+
+  /// Explanation above new recovery codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Each code signs you in once if you lose the authenticator app. They are shown only now: keep them somewhere safe, like a password manager.'**
+  String get recoveryCodesDescription;
+
+  /// Read by screen readers for the list of recovery codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery codes'**
+  String get recoveryCodesListLabel;
+
+  /// Button that copies every recovery code, one per line.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get recoveryCodesCopy;
+
+  /// Message after the recovery codes were copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes copied.'**
+  String get recoveryCodesCopied;
+
+  /// Checkbox to tick before leaving new recovery codes.
+  ///
+  /// In en, this message translates to:
+  /// **'I saved these codes somewhere safe'**
+  String get recoveryCodesSaved;
+
+  /// Button that leaves new recovery codes once saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get recoveryCodesDone;
+
+  /// Title of the question when leaving new recovery codes unsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving the codes?'**
+  String get recoveryCodesLeaveTitle;
+
+  /// Explanation of the question when leaving new recovery codes unsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'They will not be shown again. You can create new ones in Settings.'**
+  String get recoveryCodesLeaveDescription;
+
+  /// Button that leaves new recovery codes unsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get recoveryCodesLeave;
+
+  /// Button that stays with new recovery codes.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get recoveryCodesStay;
+
+  /// Message after the recovery codes were replaced.
+  ///
+  /// In en, this message translates to:
+  /// **'New recovery codes created'**
+  String get recoveryCodesNewToast;
+
+  /// Button that closes a question without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get appCancel;
+
+  /// Title of the settings card listing the signed-in devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get sessionsTitle;
+
+  /// Description of the sessions card.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices signed in to your account. Sign out any you don\'t recognize.'**
+  String get sessionsDescription;
+
+  /// Badge beside the session of the device in use.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get sessionsThisDevice;
+
+  /// Line under the session of the device in use.
+  ///
+  /// In en, this message translates to:
+  /// **'In use now'**
+  String get sessionsActiveNow;
+
+  /// Line under another session: when it was last used.
+  ///
+  /// In en, this message translates to:
+  /// **'Last active {date}'**
+  String sessionsLastActive(String date);
+
+  /// The network address a session was last seen from.
+  ///
+  /// In en, this message translates to:
+  /// **'IP {ip}'**
+  String sessionsIp(String ip);
+
+  /// A session's device: a browser on a system (brand names, never translated).
+  ///
+  /// In en, this message translates to:
+  /// **'{browser} on {os}'**
+  String sessionsDevice(String browser, String os);
+
+  /// A session of the Monthra phone app.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthra app on {os}'**
+  String sessionsApp(String os);
+
+  /// A session whose device could not be told.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown device'**
+  String get sessionsUnknownDevice;
+
+  /// Button that signs out one session (another device).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get sessionsRevoke;
+
+  /// Read by screen readers for the button that signs out one session.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out {device}'**
+  String sessionsRevokeLabel(String device);
+
+  /// Message after one session was signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Session signed out.'**
+  String get sessionsRevoked;
+
+  /// Button that signs out every session but this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all other sessions'**
+  String get sessionsRevokeOthers;
+
+  /// Question before signing out every other session.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of every other session?'**
+  String get sessionsRevokeOthersTitle;
+
+  /// Explanation of the question before signing out every other session.
+  ///
+  /// In en, this message translates to:
+  /// **'The other devices will have to sign in again. This one stays signed in.'**
+  String get sessionsRevokeOthersDescription;
+
+  /// Button that confirms signing out every other session.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out others'**
+  String get sessionsRevokeOthersConfirm;
+
+  /// Message after every other session was signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Other sessions signed out.'**
+  String get sessionsOthersRevoked;
+
+  /// Line when this device is the only session.
+  ///
+  /// In en, this message translates to:
+  /// **'No other device is signed in.'**
+  String get sessionsNoOthers;
+
+  /// Title when the session list could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the sessions'**
+  String get sessionsLoadFailed;
+
+  /// Title of the error message when signing out a session failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The session was not signed out'**
+  String get sessionsRevokeFailed;
+
+  /// Title of the data card in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get settingsDataTitle;
+
+  /// Description of the data card in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a copy of everything in your account, or delete it.'**
+  String get settingsDataDescription;
+
+  /// Title of the data export row in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get settingsExportLabel;
+
+  /// Description of the data export row in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'A ZIP file with your records in JSON. We email you after each export.'**
+  String get settingsExportDescription;
+
+  /// Button of the data export row: opens the export page.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get settingsExportOpen;
+
+  /// Title of the account deletion row in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteLabel;
+
+  /// Description of the account deletion row in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Erases the account and all its data. This cannot be undone.'**
+  String get settingsDeleteDescription;
+
+  /// Button of the account deletion row: opens the deletion page.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get settingsDeleteOpen;
+
+  /// Title of the data export page.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get exportDataTitle;
+
+  /// Description of the data export page.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a copy of everything your account holds, to keep or to take to another service.'**
+  String get exportDataDescription;
+
+  /// Title of the card that says what the export file holds.
+  ///
+  /// In en, this message translates to:
+  /// **'What the file holds'**
+  String get exportDataContentsTitle;
+
+  /// What the data export holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, accounts, categories, transactions, recurrences, budgets, investments and their movements, sessions and security events, as JSON files.'**
+  String get exportDataIncludes;
+
+  /// What the data export never holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Never your password, the two-step verification key or the recovery codes.'**
+  String get exportDataExcludes;
+
+  /// Note on the export page: each export emails the owner, and exports are limited per hour.
+  ///
+  /// In en, this message translates to:
+  /// **'Each export sends an email to {email}. You can export a few times per hour.'**
+  String exportDataEmail(String email);
+
+  /// Title of the card that asks the password (and a code) before exporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get exportDataConfirmTitle;
+
+  /// Button that exports the data after the password (and a code).
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportDataSubmit;
+
+  /// Button label while the export file is being prepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the file…'**
+  String get exportDataBusy;
+
+  /// Title once the export file has been downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file is ready'**
+  String get exportDataReadyTitle;
+
+  /// Description once the export file has been downloaded, with its file name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. Save it somewhere only you can open: it holds your financial records.'**
+  String exportDataReadyDescription(String name);
+
+  /// Button that saves the export file (again, without a new export).
+  ///
+  /// In en, this message translates to:
+  /// **'Save file'**
+  String get exportDataSave;
+
+  /// Toast once a file was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get fileSaved;
+
+  /// The save dialog was cancelled: the export can be saved again.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved. You can save it again without a new export.'**
+  String get fileNotSaved;
+
+  /// A file could not be saved on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be saved. Try again.'**
+  String get fileSaveFailed;
+
+  /// Title of the account deletion page.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
+
+  /// Description of the account deletion page.
+  ///
+  /// In en, this message translates to:
+  /// **'This erases your account and everything in it, on every device.'**
+  String get deleteAccountDescription;
+
+  /// Title of the card that says what deleting the account does.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens'**
+  String get deleteAccountWhatTitle;
+
+  /// What deleting the account erases.
+  ///
+  /// In en, this message translates to:
+  /// **'Your accounts, transactions, categories, recurrences, budgets and investments are erased.'**
+  String get deleteAccountErased;
+
+  /// Deleting the account ends every session.
+  ///
+  /// In en, this message translates to:
+  /// **'Every session ends, on this device and the others.'**
+  String get deleteAccountSignedOut;
+
+  /// What deleting the account keeps: the security log, without addresses, for its retention period.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the security log is kept, without addresses, for its retention period.'**
+  String get deleteAccountKept;
+
+  /// Deleting the account emails a confirmation to the owner.
+  ///
+  /// In en, this message translates to:
+  /// **'We email {email} to confirm.'**
+  String deleteAccountEmail(String email);
+
+  /// Deleting the account cannot be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get deleteAccountFinal;
+
+  /// Button on the deletion page that opens the data export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data first'**
+  String get deleteAccountExportFirst;
+
+  /// Title of the card that asks the password (and a code) before deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get deleteAccountConfirmTitle;
+
+  /// Button that deletes the account after the password (and a code); a dialog asks once more.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountSubmit;
+
+  /// Title of the dialog that asks before deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account for good?'**
+  String get deleteAccountDialogTitle;
+
+  /// Description of the dialog that asks before deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is erased now and cannot be recovered.'**
+  String get deleteAccountDialogDescription;
+
+  /// Button of the dialog that deletes the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get deleteAccountDialogConfirm;
+
+  /// Notice on the sign-in page after the account was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and its data were deleted. We sent you a confirmation email.'**
+  String get authNoticeAccountDeleted;
+
+  /// Button that saves the recovery codes as a text file.
+  ///
+  /// In en, this message translates to:
+  /// **'Download .txt'**
+  String get recoveryCodesDownload;
+
+  /// First line of the recovery codes text file.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthra recovery codes'**
+  String get recoveryCodesFileTitle;
+
+  /// Line of the recovery codes text file: the account they belong to.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {email}'**
+  String recoveryCodesFileAccount(String email);
+
+  /// Line of the recovery codes text file: the day they were created.
+  ///
+  /// In en, this message translates to:
+  /// **'Created: {date}'**
+  String recoveryCodesFileCreated(DateTime date);
+
+  /// Last line of the recovery codes text file.
+  ///
+  /// In en, this message translates to:
+  /// **'Each code signs you in once, in place of a code from the authenticator app.'**
+  String get recoveryCodesFileNote;
+
+  /// Navigation entry of the accounts page.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get navAccounts;
+
+  /// Title of the accounts page.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accountsTitle;
+
+  /// Description under the title of the accounts page.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank accounts, cards, cash and brokers, with their balance today.'**
+  String get accountsDescription;
+
+  /// Button that opens the form of a new account; also the form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New account'**
+  String get accountsNew;
+
+  /// Title of the accounts page without any account.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get accountsEmptyTitle;
+
+  /// Message of the accounts page without any account.
+  ///
+  /// In en, this message translates to:
+  /// **'Add where your money is: a bank account, a card, cash or a broker.'**
+  String get accountsEmptyMessage;
+
+  /// Button of an empty accounts page or dashboard that opens the form of a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get accountsCreateFirst;
+
+  /// Title shown when the accounts could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your accounts'**
+  String get accountsLoadError;
+
+  /// Read out while the accounts load again.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the accounts'**
+  String get accountsLoading;
+
+  /// The sum of the open accounts of one currency, beside the amount. The currency is its ISO code (BRL).
+  ///
+  /// In en, this message translates to:
+  /// **'Total in {currency}'**
+  String accountsGroupTotal(String currency);
+
+  /// Button that shows the archived accounts, with how many there are.
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived ({count})'**
+  String accountsShowArchived(int count);
+
+  /// Button that hides the archived accounts again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide archived'**
+  String get accountsHideArchived;
+
+  /// Heading of the archived accounts on the accounts page.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get accountsArchivedTitle;
+
+  /// Badge of an archived account (an account, feminine in pt/es).
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get accountsArchived;
+
+  /// Badge of an account imported through a bank connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get accountsImported;
+
+  /// What is left of a credit card's limit, in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} available'**
+  String accountsCardAvailable(String amount);
+
+  /// The day of the month a credit card's invoice falls due, in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on day {day}'**
+  String accountsCardDue(int day);
+
+  /// Title of the form that changes an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit account'**
+  String get accountFormEditTitle;
+
+  /// Description of the form of a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'Its type and currency can\'t change later.'**
+  String get accountFormNewDescription;
+
+  /// Label of an account's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get accountFormName;
+
+  /// Label of an account's type.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get accountFormType;
+
+  /// Label of an account's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get accountFormCurrency;
+
+  /// Hint under the type and currency shown read-only while an account is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'The type and currency of an account never change.'**
+  String get accountFormFixed;
+
+  /// Label of an account's initial balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial balance'**
+  String get accountFormInitialBalance;
+
+  /// Hint under the initial balance of a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'What it holds today, before anything you record here.'**
+  String get accountFormInitialBalanceHint;
+
+  /// Hint under the initial balance while an account is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance before the transactions recorded here: changing it moves every balance.'**
+  String get accountFormInitialBalanceEditHint;
+
+  /// Switch that makes an account's initial balance negative.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative balance (overdraft)'**
+  String get accountFormNegative;
+
+  /// Label of what a new credit card owes.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt today'**
+  String get accountFormCardDebt;
+
+  /// Hint under the debt of a new credit card.
+  ///
+  /// In en, this message translates to:
+  /// **'What you owe on the card today, before anything you record here.'**
+  String get accountFormCardDebtHint;
+
+  /// Label of what a credit card owed before its transactions, while it is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening debt'**
+  String get accountFormCardDebtEdit;
+
+  /// Hint under a credit card's opening debt while it is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'What the card owed before the transactions recorded here: changing it moves every invoice.'**
+  String get accountFormCardDebtEditHint;
+
+  /// Switch that turns a credit card's debt into a credit (the bank owes the person).
+  ///
+  /// In en, this message translates to:
+  /// **'The card is in credit'**
+  String get accountFormCardCredit;
+
+  /// Label of the day a credit card's invoice closes.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing day'**
+  String get accountFormClosingDay;
+
+  /// Label of the day a credit card's invoice falls due.
+  ///
+  /// In en, this message translates to:
+  /// **'Due day'**
+  String get accountFormDueDay;
+
+  /// Hint under the closing and due days of a card.
+  ///
+  /// In en, this message translates to:
+  /// **'In shorter months, the last day.'**
+  String get accountFormDayHint;
+
+  /// An option of the closing and due day pickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String accountFormDay(int day);
+
+  /// Label of a credit card's limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit limit'**
+  String get accountFormLimit;
+
+  /// Hint under a credit card's limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional.'**
+  String get accountFormLimitHint;
+
+  /// What the chosen closing and due days mean for the card's next invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'The next invoice closes on {closing} and is due on {due}.'**
+  String accountFormCyclePreview(String closing, String due);
+
+  /// Button that creates the account of the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get accountFormCreate;
+
+  /// Button that saves the changes of the account form.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get accountFormSave;
+
+  /// Toast after an account was created.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created'**
+  String get accountFormCreated;
+
+  /// Toast after an account's changes were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get accountFormSaved;
+
+  /// Alert of the account form when the person already holds as many accounts as the server allows.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit of accounts. Archive or delete one first.'**
+  String get accountFormLimitReached;
+
+  /// Question asked before a changed form closes.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get formDiscardTitle;
+
+  /// Button that closes a changed form and throws the changes away.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get formDiscard;
+
+  /// Button that keeps a changed form open.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get formKeepEditing;
+
+  /// Placeholder of the closing and due day pickers before a day is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get accountFormDayPlaceholder;
+
+  /// Label of an account's balance on the device's today.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance today'**
+  String get accountDetailBalance;
+
+  /// An account's balance counting the transactions dated after today.
+  ///
+  /// In en, this message translates to:
+  /// **'With future transactions: {amount}'**
+  String accountDetailProjected(String amount);
+
+  /// Button that opens the form of the account shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get accountDetailEdit;
+
+  /// Button that archives the account shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get accountDetailArchive;
+
+  /// Button that brings an archived account back.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get accountDetailUnarchive;
+
+  /// Button that deletes the account shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get accountDetailDelete;
+
+  /// Toast after an account was archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Account archived'**
+  String get accountDetailArchivedToast;
+
+  /// Toast after an archived account was brought back.
+  ///
+  /// In en, this message translates to:
+  /// **'Account unarchived'**
+  String get accountDetailUnarchivedToast;
+
+  /// Notice on the page of an archived account.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived: it keeps its history, out of your lists and new transactions.'**
+  String get accountDetailArchivedNotice;
+
+  /// Toast when archiving, unarchiving or deleting an account failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the account'**
+  String get accountDetailActionFailed;
+
+  /// Question asked before an account is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this account?'**
+  String get accountDeleteTitle;
+
+  /// Explanation under the question asked before an account is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes for good. Only an account without transactions can be deleted; archive one that has them.'**
+  String get accountDeleteMessage;
+
+  /// Toast after an account was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted'**
+  String get accountDeletedToast;
+
+  /// Title of the dialog offering to archive an account that cannot be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has transactions'**
+  String get accountInUseTitle;
+
+  /// Explanation of the dialog offering to archive an account that cannot be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive it instead: it keeps its history and leaves your lists.'**
+  String get accountInUseMessage;
+
+  /// Why an account a recurrence names cannot be archived or deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'A recurring transaction uses this account. End it or move it to another account first.'**
+  String get accountUsedByRecurrence;
+
+  /// Title of the page of an account that does not exist (deleted, or not the person's).
+  ///
+  /// In en, this message translates to:
+  /// **'Account not found'**
+  String get accountNotFoundTitle;
+
+  /// Message of the page of an account that does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get accountNotFoundMessage;
+
+  /// Button of a missing account's page that goes to the accounts page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to accounts'**
+  String get accountBackToAccounts;
+
+  /// Title of a credit card's limit on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit limit'**
+  String get accountCardLimit;
+
+  /// How much of a card's limit its debt takes, installments to come included.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} used'**
+  String accountCardUsed(String amount);
+
+  /// How far a card's debt goes past its limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over the limit'**
+  String accountCardOverLimit(String amount);
+
+  /// A credit card without a limit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit set'**
+  String get accountCardNoLimit;
+
+  /// A credit card's closing and due days.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes on day {closing}, due on day {due}'**
+  String accountCardCycle(int closing, int due);
+
+  /// Title of a credit card's invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get invoicesTitle;
+
+  /// Button to the invoice of the month before.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous invoice'**
+  String get invoicesPrevious;
+
+  /// Button to the invoice of the month after.
+  ///
+  /// In en, this message translates to:
+  /// **'Next invoice'**
+  String get invoicesNext;
+
+  /// Button back to the invoice open today.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invoice'**
+  String get invoicesOpen;
+
+  /// Heading of the list of the invoices before and after the one shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Months around it'**
+  String get invoicesAround;
+
+  /// Title shown when a card's invoices could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the invoices'**
+  String get invoicesLoadError;
+
+  /// Read out while a card's invoices load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the invoices'**
+  String get invoicesLoading;
+
+  /// Status of an invoice that has not started.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get invoiceStatusUpcoming;
+
+  /// Status of the invoice taking the purchases now.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get invoiceStatusOpen;
+
+  /// Status of an invoice that closed and is not yet due.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get invoiceStatusClosed;
+
+  /// Status of an invoice with nothing left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get invoiceStatusPaid;
+
+  /// Status of an invoice past its due day with something left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get invoiceStatusOverdue;
+
+  /// Status of an invoice whose unpaid part went into the next invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Carried over'**
+  String get invoiceStatusCarriedOver;
+
+  /// Status of an invoice this version of the app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get invoiceStatusUnknown;
+
+  /// The closing and due dates of an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes {closing} · due {due}'**
+  String invoiceDates(String closing, String due);
+
+  /// What the invoices before left unpaid (or in credit).
+  ///
+  /// In en, this message translates to:
+  /// **'Previous balance'**
+  String get invoicePreviousBalance;
+
+  /// The expenses and transfers out of the card in an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases and charges'**
+  String get invoiceCharges;
+
+  /// The income on the card in an invoice (refunds, cashback).
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds and credits'**
+  String get invoiceCredits;
+
+  /// What an invoice asks: the previous balance plus charges minus credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice total'**
+  String get invoiceTotal;
+
+  /// What the payments to an invoice brought.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get invoicePaid;
+
+  /// What is left to pay of an invoice; it goes into the next one.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get invoiceRemaining;
+
+  /// What was paid beyond an invoice's total; the next invoice starts with it.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit for the next invoice'**
+  String get invoiceCredit;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es', 'pt'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'pt':
+      return AppLocalizationsPt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
