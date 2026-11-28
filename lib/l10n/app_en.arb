@@ -1,0 +1,1780 @@
+{
+  "@@locale": "en",
+  "preferencesLanguage": "Language",
+  "@preferencesLanguage": {
+    "description": "Label of the language picker (settings and the public landing page)."
+  },
+  "preferencesTheme": "Theme",
+  "@preferencesTheme": {
+    "description": "Label of the theme picker (System, Light or Dark)."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme option that follows the device's light or dark mode."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Theme option: always light."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Theme option: always dark."
+  },
+  "authTagline": "Your finances, month by month.",
+  "@authTagline": {
+    "description": "Short brand line on the green panel beside the sign-in forms (desktop)."
+  },
+  "authSignInTitle": "Sign in",
+  "@authSignInTitle": {
+    "description": "Title of the sign-in page."
+  },
+  "authSignInSubtitle": "Welcome back.",
+  "@authSignInSubtitle": {
+    "description": "Line under the sign-in title."
+  },
+  "authEmailLabel": "Email",
+  "@authEmailLabel": {
+    "description": "Label of the email address field."
+  },
+  "authPasswordLabel": "Password",
+  "@authPasswordLabel": {
+    "description": "Label of the password field."
+  },
+  "authNewPasswordHint": "At least 10 characters.",
+  "@authNewPasswordHint": {
+    "description": "Help text under a new password field (sign-up, reset)."
+  },
+  "authShowPassword": "Show password",
+  "@authShowPassword": {
+    "description": "Accessible label of the eye button that reveals the password."
+  },
+  "authHidePassword": "Hide password",
+  "@authHidePassword": {
+    "description": "Accessible label of the eye button that hides the password again."
+  },
+  "authForgotPasswordLink": "Forgot your password?",
+  "@authForgotPasswordLink": {
+    "description": "Link from the sign-in page to the password reset request."
+  },
+  "authSignInButton": "Sign in",
+  "@authSignInButton": {
+    "description": "Button that submits the sign-in form."
+  },
+  "authNoAccount": "New to Monthra?",
+  "@authNoAccount": {
+    "description": "Text before the link to sign up, on the sign-in page."
+  },
+  "authCreateAccountLink": "Create an account",
+  "@authCreateAccountLink": {
+    "description": "Link from the sign-in page to the sign-up page."
+  },
+  "authHaveAccount": "Already have an account?",
+  "@authHaveAccount": {
+    "description": "Text before the link to sign in, on the sign-up page."
+  },
+  "authNoticeSessionExpired": "Your session ended. Sign in again.",
+  "@authNoticeSessionExpired": {
+    "description": "Notice on the sign-in page after the session ran out or was revoked."
+  },
+  "authNoticePasswordReset": "Password changed. Sign in with the new one.",
+  "@authNoticePasswordReset": {
+    "description": "Notice on the sign-in page after a password reset (every session was signed out)."
+  },
+  "authNoticeMfaExpired": "The verification step expired. Sign in again.",
+  "@authNoticeMfaExpired": {
+    "description": "Notice on the sign-in page when the two-step challenge expired or ran out of attempts."
+  },
+  "authEmailNotVerified": "Confirm your email before signing in. The link is in your inbox.",
+  "@authEmailNotVerified": {
+    "description": "Error when signing in with the right password on an unconfirmed address."
+  },
+  "authResendVerification": "Resend the email",
+  "@authResendVerification": {
+    "description": "Button that sends a new confirmation link."
+  },
+  "authResendIn": "Resend in {seconds} s",
+  "@authResendIn": {
+    "description": "Disabled resend button while waiting before another email can be sent.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "authVerificationSent": "We sent a new link to {email}.",
+  "@authVerificationSent": {
+    "description": "Confirmation that a new confirmation link was sent.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ana@example.com"
+      }
+    }
+  },
+  "authMfaTitle": "Two-step verification",
+  "@authMfaTitle": {
+    "description": "Title of the second sign-in step."
+  },
+  "authMfaSubtitle": "Enter the 6-digit code from your authenticator app.",
+  "@authMfaSubtitle": {
+    "description": "Line under the two-step title when asking for an authenticator code."
+  },
+  "authMfaCodeLabel": "Code",
+  "@authMfaCodeLabel": {
+    "description": "Label of the 6-digit code field."
+  },
+  "authMfaRecoverySubtitle": "Enter one of your recovery codes. Each one works once.",
+  "@authMfaRecoverySubtitle": {
+    "description": "Line under the two-step title when asking for a recovery code."
+  },
+  "authMfaRecoveryLabel": "Recovery code",
+  "@authMfaRecoveryLabel": {
+    "description": "Label of the recovery code field."
+  },
+  "authMfaUseRecovery": "Use a recovery code",
+  "@authMfaUseRecovery": {
+    "description": "Switches the two-step page to a recovery code."
+  },
+  "authMfaUseApp": "Use the authenticator app",
+  "@authMfaUseApp": {
+    "description": "Switches the two-step page back to an authenticator code."
+  },
+  "authMfaVerifyButton": "Verify",
+  "@authMfaVerifyButton": {
+    "description": "Button that submits the two-step code."
+  },
+  "authBackToSignIn": "Back to sign in",
+  "@authBackToSignIn": {
+    "description": "Link back to the sign-in page."
+  },
+  "authRegisterTitle": "Create your account",
+  "@authRegisterTitle": {
+    "description": "Title of the sign-up page."
+  },
+  "authRegisterSubtitle": "Expenses, income and investments in one place.",
+  "@authRegisterSubtitle": {
+    "description": "Line under the sign-up title."
+  },
+  "authNameLabel": "Name",
+  "@authNameLabel": {
+    "description": "Label of the display name field (sign-up)."
+  },
+  "authRegisterButton": "Create account",
+  "@authRegisterButton": {
+    "description": "Button that submits the sign-up form."
+  },
+  "authCheckInboxTitle": "Check your inbox",
+  "@authCheckInboxTitle": {
+    "description": "Title after signing up or asking for a reset link."
+  },
+  "authCheckInboxMessage": "We sent a confirmation link to {email}. It works for 30 minutes. If it doesn't arrive, check the spam folder.",
+  "@authCheckInboxMessage": {
+    "description": "Message after signing up.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ana@example.com"
+      }
+    }
+  },
+  "authForgotTitle": "Reset your password",
+  "@authForgotTitle": {
+    "description": "Title of the page that asks for a reset link."
+  },
+  "authForgotSubtitle": "Enter your account's email and we'll send you a link.",
+  "@authForgotSubtitle": {
+    "description": "Line under the reset request title."
+  },
+  "authForgotButton": "Send link",
+  "@authForgotButton": {
+    "description": "Button that asks for a reset link."
+  },
+  "authForgotSentMessage": "If there is an account for {email}, a reset link is on its way. It works for 15 minutes.",
+  "@authForgotSentMessage": {
+    "description": "Message after asking for a reset link (the same whether or not the account exists).",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ana@example.com"
+      }
+    }
+  },
+  "authResetTitle": "Choose a new password",
+  "@authResetTitle": {
+    "description": "Title of the page opened from the reset link."
+  },
+  "authResetSubtitle": "Every device will be signed out.",
+  "@authResetSubtitle": {
+    "description": "Line under the new password title."
+  },
+  "authResetButton": "Change password",
+  "@authResetButton": {
+    "description": "Button that saves the new password."
+  },
+  "authLinkInvalidTitle": "This link no longer works",
+  "@authLinkInvalidTitle": {
+    "description": "Title when a reset or confirmation link expired, was used or is broken."
+  },
+  "authResetLinkInvalidMessage": "It expired or was already used. Ask for a new one.",
+  "@authResetLinkInvalidMessage": {
+    "description": "Message for a reset link that no longer works."
+  },
+  "authRequestNewLink": "Ask for a new link",
+  "@authRequestNewLink": {
+    "description": "Button from a dead reset link to the reset request page."
+  },
+  "authVerifyingTitle": "Confirming your email…",
+  "@authVerifyingTitle": {
+    "description": "Shown while the confirmation link is checked."
+  },
+  "authVerifiedTitle": "Email confirmed",
+  "@authVerifiedTitle": {
+    "description": "Title after the confirmation link worked."
+  },
+  "authVerifiedMessage": "Your account is ready. Sign in to start.",
+  "@authVerifiedMessage": {
+    "description": "Message after the confirmation link worked."
+  },
+  "authVerifyLinkInvalidMessage": "It expired or was already used. Enter your email to get a new one.",
+  "@authVerifyLinkInvalidMessage": {
+    "description": "Message for a confirmation link that no longer works, above the resend form."
+  },
+  "authContinue": "Continue",
+  "@authContinue": {
+    "description": "Button that moves on after a confirmation."
+  },
+  "appUnavailableTitle": "We can't reach Monthra",
+  "@appUnavailableTitle": {
+    "description": "Title at start-up when the API cannot be reached."
+  },
+  "appRetry": "Try again",
+  "@appRetry": {
+    "description": "Button that tries a failed load again."
+  },
+  "notFoundTitle": "Page not found",
+  "@notFoundTitle": {
+    "description": "Title of the page for an unknown address."
+  },
+  "notFoundMessage": "The address may be wrong, or the page moved.",
+  "@notFoundMessage": {
+    "description": "Message of the page for an unknown address."
+  },
+  "notFoundHome": "Go to the start",
+  "@notFoundHome": {
+    "description": "Button from the unknown address page to the start page."
+  },
+  "dashboardGreeting": "Hello, {name}",
+  "@dashboardGreeting": {
+    "description": "Title of the dashboard: a greeting with the person's name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ana"
+      }
+    }
+  },
+  "dashboardPreviousMonth": "Previous month",
+  "@dashboardPreviousMonth": {
+    "description": "Label of the dashboard button that shows the month before."
+  },
+  "dashboardNextMonth": "Next month",
+  "@dashboardNextMonth": {
+    "description": "Label of the dashboard button that shows the month after."
+  },
+  "dashboardThisMonth": "This month",
+  "@dashboardThisMonth": {
+    "description": "Dashboard button back to the current month, shown while another month shows."
+  },
+  "dashboardRefresh": "Refresh",
+  "@dashboardRefresh": {
+    "description": "Label of the dashboard button that loads the numbers again."
+  },
+  "dashboardLoading": "Loading the dashboard",
+  "@dashboardLoading": {
+    "description": "Read by screen readers while the dashboard loads (placeholders show)."
+  },
+  "dashboardLoadError": "We couldn't load your dashboard",
+  "@dashboardLoadError": {
+    "description": "Title of the dashboard error state."
+  },
+  "dashboardEmptyTitle": "No accounts yet",
+  "@dashboardEmptyTitle": {
+    "description": "Title of the dashboard when the person has no account."
+  },
+  "dashboardEmptyMessage": "Your month shows up here once you add an account.",
+  "@dashboardEmptyMessage": {
+    "description": "Message of the dashboard when the person has no account."
+  },
+  "dashboardBalance": "Balance",
+  "@dashboardBalance": {
+    "description": "Dashboard tile: the net worth of the accounts on a day (a card's debt counts against it)."
+  },
+  "dashboardBalanceOn": "On {date}",
+  "@dashboardBalanceOn": {
+    "description": "Line under the balance: the day it counts up to.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Nov 23, 2026"
+      }
+    }
+  },
+  "dashboardIncome": "Income",
+  "@dashboardIncome": {
+    "description": "Dashboard tile and chart series: the month's income."
+  },
+  "dashboardExpenses": "Expenses",
+  "@dashboardExpenses": {
+    "description": "Dashboard tile and chart series: the month's expenses."
+  },
+  "dashboardNet": "Month result",
+  "@dashboardNet": {
+    "description": "Dashboard tile: the month's income minus its expenses."
+  },
+  "dashboardNetHint": "Income minus expenses",
+  "@dashboardNetHint": {
+    "description": "Line under the month result tile."
+  },
+  "dashboardScheduled": "{amount} still scheduled",
+  "@dashboardScheduled": {
+    "description": "Line under the income or expenses tile: what recurring entries still add this month.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 159,90"
+      }
+    }
+  },
+  "dashboardNothingScheduled": "Nothing else scheduled",
+  "@dashboardNothingScheduled": {
+    "description": "Line under the income or expenses tile when no recurring entry is still due this month."
+  },
+  "dashboardByCategory": "By category",
+  "@dashboardByCategory": {
+    "description": "Title of the dashboard card that splits the month by category."
+  },
+  "dashboardCategoryKind": "Show",
+  "@dashboardCategoryKind": {
+    "description": "Read by screen readers for the expenses/income switch of the category card."
+  },
+  "dashboardNoExpenses": "No expenses this month",
+  "@dashboardNoExpenses": {
+    "description": "Category card of the dashboard with no expense in the month."
+  },
+  "dashboardNoIncome": "No income this month",
+  "@dashboardNoIncome": {
+    "description": "Category card of the dashboard with no income in the month."
+  },
+  "dashboardOtherCategories": "Others",
+  "@dashboardOtherCategories": {
+    "description": "The smallest categories of the month together, in the category card."
+  },
+  "dashboardUnknownCategory": "Category",
+  "@dashboardUnknownCategory": {
+    "description": "Name shown for a category the app could not find (created or deleted meanwhile)."
+  },
+  "dashboardEntries": "{count, plural, =1{1 entry} other{{count} entries}}",
+  "@dashboardEntries": {
+    "description": "How many transactions a category has in the month.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "9"
+      }
+    }
+  },
+  "dashboardCategoryShare": "{name}: {amount}, {percent}",
+  "@dashboardCategoryShare": {
+    "description": "One part of the category chart, as screen readers read it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "R$ 742,22"
+      },
+      "percent": {
+        "type": "String",
+        "example": "18%"
+      }
+    }
+  },
+  "dashboardExpensesChart": "Expenses by category: {parts}",
+  "@dashboardExpensesChart": {
+    "description": "What screen readers read for the expenses chart; parts lists each category.",
+    "placeholders": {
+      "parts": {
+        "type": "String",
+        "example": "Housing: R$ 1.649,38, 40%; Groceries: R$ 742,22, 18%"
+      }
+    }
+  },
+  "dashboardIncomeChart": "Income by category: {parts}",
+  "@dashboardIncomeChart": {
+    "description": "What screen readers read for the income chart; parts lists each category.",
+    "placeholders": {
+      "parts": {
+        "type": "String",
+        "example": "Salary: R$ 7.480,00, 88%"
+      }
+    }
+  },
+  "dashboardCashFlow": "Income and expenses",
+  "@dashboardCashFlow": {
+    "description": "Title of the dashboard card with 12 months of income and expenses."
+  },
+  "dashboardLast12Months": "Last 12 months",
+  "@dashboardLast12Months": {
+    "description": "Description of the dashboard cards that show 12 months up to the one shown."
+  },
+  "dashboardCashFlowChart": "Income and expenses from {first} to {last}. In {month}: income {income}, expenses {expense}.",
+  "@dashboardCashFlowChart": {
+    "description": "What screen readers read for the 12-month income and expenses chart.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "December 2025"
+      },
+      "last": {
+        "type": "String",
+        "example": "November 2026"
+      },
+      "month": {
+        "type": "String",
+        "example": "November 2026"
+      },
+      "income": {
+        "type": "String",
+        "example": "R$ 8.500,00"
+      },
+      "expense": {
+        "type": "String",
+        "example": "R$ 4.123,45"
+      }
+    }
+  },
+  "dashboardNetWorth": "Net worth",
+  "@dashboardNetWorth": {
+    "description": "Title of the dashboard card with 12 months of the balance at each month's end."
+  },
+  "dashboardNetWorthChart": "Net worth from {first} to {last}: from {start} to {end}.",
+  "@dashboardNetWorthChart": {
+    "description": "What screen readers read for the net worth chart: the first and last months with a value.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "December 2025"
+      },
+      "last": {
+        "type": "String",
+        "example": "November 2026"
+      },
+      "start": {
+        "type": "String",
+        "example": "R$ 14.433,21"
+      },
+      "end": {
+        "type": "String",
+        "example": "R$ 19.383,21"
+      }
+    }
+  },
+  "dashboardNoNetWorth": "Months still to come have no net worth yet.",
+  "@dashboardNoNetWorth": {
+    "description": "Net worth card when every month shown is still to come."
+  },
+  "dashboardAccounts": "Accounts",
+  "@dashboardAccounts": {
+    "description": "Title of the dashboard card with each account's balance."
+  },
+  "dashboardArchived": "Archived",
+  "@dashboardArchived": {
+    "description": "Badge of an archived account that still holds money (it counts in the balance)."
+  },
+  "dashboardUnknownAccount": "Account",
+  "@dashboardUnknownAccount": {
+    "description": "Name shown for an account the app could not find (created meanwhile)."
+  },
+  "accountTypeChecking": "Checking",
+  "@accountTypeChecking": {
+    "description": "Account type: a checking account."
+  },
+  "accountTypeSavings": "Savings",
+  "@accountTypeSavings": {
+    "description": "Account type: a savings account."
+  },
+  "accountTypeCreditCard": "Credit card",
+  "@accountTypeCreditCard": {
+    "description": "Account type: a credit card."
+  },
+  "accountTypeCash": "Cash",
+  "@accountTypeCash": {
+    "description": "Account type: cash in hand."
+  },
+  "accountTypeBrokerage": "Brokerage",
+  "@accountTypeBrokerage": {
+    "description": "Account type: a brokerage account."
+  },
+  "accountTypeOther": "Account",
+  "@accountTypeOther": {
+    "description": "Account type this version of the app does not know."
+  },
+  "errorInvalidCredentials": "Wrong email or password.",
+  "@errorInvalidCredentials": {
+    "description": "Sign-in error: the email or the password is wrong (never says which)."
+  },
+  "errorRateLimited": "Too many attempts. Try again in {seconds} s.",
+  "@errorRateLimited": {
+    "description": "Error after too many attempts, with the wait the server asked for.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "60"
+      }
+    }
+  },
+  "errorRateLimitedSoon": "Too many attempts. Try again in a moment.",
+  "@errorRateLimitedSoon": {
+    "description": "Error after too many attempts, when the server gave no wait."
+  },
+  "errorCaptcha": "Too many attempts in a row. Wait a few minutes and try again.",
+  "@errorCaptcha": {
+    "description": "Error when the server asks for a captcha after repeated failures and this build has no captcha to show (no site key)."
+  },
+  "authCaptchaLabel": "Security check",
+  "@authCaptchaLabel": {
+    "description": "Label above the Cloudflare Turnstile widget, also the frame title read by screen readers."
+  },
+  "authCaptchaPrompt": "Too many attempts in a row. Complete the security check below to go on.",
+  "@authCaptchaPrompt": {
+    "description": "Alert when the server asks for a captcha; the form is sent again by itself once the check passes."
+  },
+  "authCaptchaRejected": "The security check wasn't accepted. Try it again below.",
+  "@authCaptchaRejected": {
+    "description": "Alert when the server refused the captcha token (captcha_invalid); a new check starts below."
+  },
+  "authCaptchaFailed": "The security check couldn't load. Check your connection and try again.",
+  "@authCaptchaFailed": {
+    "description": "Error in place of the captcha widget when it failed to load, above a retry button."
+  },
+  "authCaptchaUnsupported": "This browser can't run the security check. Update it or use another one.",
+  "@authCaptchaUnsupported": {
+    "description": "Error in place of the captcha widget when the browser or webview cannot run Cloudflare Turnstile."
+  },
+  "authCaptchaHint": "Waiting for the security check…",
+  "@authCaptchaHint": {
+    "description": "Note under the captcha widget while the form waits for it (the send button is off meanwhile)."
+  },
+  "errorMfaCodeInvalid": "Wrong or already used code. Wait for the next one.",
+  "@errorMfaCodeInvalid": {
+    "description": "Two-step error: the code is wrong or was already used."
+  },
+  "errorOffline": "No connection to the server. Check your internet.",
+  "@errorOffline": {
+    "description": "Error when the API cannot be reached."
+  },
+  "errorTimeout": "The server took too long to answer. Try again.",
+  "@errorTimeout": {
+    "description": "Error when the API answered too late."
+  },
+  "errorUnavailable": "The service is unavailable right now. Try again in a moment.",
+  "@errorUnavailable": {
+    "description": "Error when the API is down or failed."
+  },
+  "errorCheckFields": "Check the highlighted fields.",
+  "@errorCheckFields": {
+    "description": "Error when the server refused some fields."
+  },
+  "errorGeneric": "Something went wrong. Try again.",
+  "@errorGeneric": {
+    "description": "Error for an unexpected failure."
+  },
+  "errorReference": "Reference: {id}",
+  "@errorReference": {
+    "description": "Support reference under an unexpected error (the request id).",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "4f9c2d1e8b7a6f5e4d3c2b1a0f9e8d7c"
+      }
+    }
+  },
+  "errorFieldRequired": "Required.",
+  "@errorFieldRequired": {
+    "description": "Field error: the field is empty."
+  },
+  "errorEmailInvalid": "Enter a valid email.",
+  "@errorEmailInvalid": {
+    "description": "Field error: not an email address."
+  },
+  "errorFieldInvalid": "Invalid value.",
+  "@errorFieldInvalid": {
+    "description": "Field error: the value is not accepted."
+  },
+  "errorTooShort": "Use at least {min} characters.",
+  "@errorTooShort": {
+    "description": "Field error: too short.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "errorTooLong": "Use at most {max} characters.",
+  "@errorTooLong": {
+    "description": "Field error: too long.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "100"
+      }
+    }
+  },
+  "errorPasswordBreached": "This password appeared in data breaches. Choose another one.",
+  "@errorPasswordBreached": {
+    "description": "Field error: the password is in a list of breached passwords."
+  },
+  "errorMfaCodeFormat": "Enter the 6 digits.",
+  "@errorMfaCodeFormat": {
+    "description": "Field error: the authenticator code needs 6 digits."
+  },
+  "appClose": "Close",
+  "@appClose": {
+    "description": "Label of a button that closes a message or a panel (icon only, read by screen readers)."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings page (also its menu entry)."
+  },
+  "settingsProfileTitle": "Profile",
+  "@settingsProfileTitle": {
+    "description": "Title of the profile card on the settings page."
+  },
+  "settingsProfileDescription": "How Monthra addresses you.",
+  "@settingsProfileDescription": {
+    "description": "Line under the profile card title."
+  },
+  "settingsNameLabel": "Name",
+  "@settingsNameLabel": {
+    "description": "Label of the display name field on the settings page."
+  },
+  "settingsSaveName": "Save name",
+  "@settingsSaveName": {
+    "description": "Button that saves the display name."
+  },
+  "settingsNameSaved": "Name saved.",
+  "@settingsNameSaved": {
+    "description": "Message after the display name was saved."
+  },
+  "settingsEmailLabel": "Email",
+  "@settingsEmailLabel": {
+    "description": "Label above the account's email address (read-only) on the settings page."
+  },
+  "settingsEmailHint": "The address you sign in with. It can't be changed yet.",
+  "@settingsEmailHint": {
+    "description": "Line under the account's email address: it cannot be changed (no email change flow yet)."
+  },
+  "settingsPreferencesTitle": "Preferences",
+  "@settingsPreferencesTitle": {
+    "description": "Title of the preferences card on the settings page."
+  },
+  "settingsPreferencesDescription": "Saved to your account, on every device.",
+  "@settingsPreferencesDescription": {
+    "description": "Line under the preferences card title: the choices sync between devices."
+  },
+  "settingsLanguageDescription": "The app and the emails you get.",
+  "@settingsLanguageDescription": {
+    "description": "Line under the language setting: it applies to the interface and the account emails."
+  },
+  "settingsThemeDescription": "System follows your device.",
+  "@settingsThemeDescription": {
+    "description": "Line under the theme setting."
+  },
+  "settingsCurrencyLabel": "Default currency",
+  "@settingsCurrencyLabel": {
+    "description": "Label of the default currency setting."
+  },
+  "settingsCurrencyDescription": "Suggested when you add an account.",
+  "@settingsCurrencyDescription": {
+    "description": "Line under the default currency setting: amounts are never converted."
+  },
+  "settingsBudgetAlertsLabel": "Budget alert emails",
+  "@settingsBudgetAlertsLabel": {
+    "description": "Label of the switch that turns the budget alert emails on or off."
+  },
+  "settingsBudgetAlertsDescription": "An email when a budget reaches its warning level or its limit.",
+  "@settingsBudgetAlertsDescription": {
+    "description": "Line under the budget alerts switch."
+  },
+  "settingsSaveFailed": "Your change wasn't saved",
+  "@settingsSaveFailed": {
+    "description": "Title of the message shown when a preference could not be saved (it goes back to the saved value)."
+  },
+  "currencyBrl": "Brazilian real (BRL)",
+  "@currencyBrl": {
+    "description": "Name of the currency BRL, with its code."
+  },
+  "currencyUsd": "US dollar (USD)",
+  "@currencyUsd": {
+    "description": "Name of the currency USD, with its code."
+  },
+  "currencyEur": "Euro (EUR)",
+  "@currencyEur": {
+    "description": "Name of the currency EUR, with its code."
+  },
+  "navDashboard": "Dashboard",
+  "@navDashboard": {
+    "description": "Menu entry of the dashboard (the start page)."
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Menu entry of the settings page."
+  },
+  "navMore": "More",
+  "@navMore": {
+    "description": "Last entry of the phone's bottom bar: opens a list with the other pages and signing out."
+  },
+  "shellNavigationLabel": "Main navigation",
+  "@shellNavigationLabel": {
+    "description": "Name of the app's menu for screen readers (sidebar or bottom bar)."
+  },
+  "shellSignOut": "Sign out",
+  "@shellSignOut": {
+    "description": "Button that signs out."
+  },
+  "shellSignOutFailed": "You're still signed in",
+  "@shellSignOutFailed": {
+    "description": "Title of the message shown when signing out failed on the web (the session stays)."
+  },
+  "shellDesignSystem": "Design system",
+  "@shellDesignSystem": {
+    "description": "Link to the design system catalog (development and staging builds only)."
+  },
+  "shellSignedInAs": "Signed in as {name}",
+  "@shellSignedInAs": {
+    "description": "Read by screen readers for the account avatar of the collapsed sidebar.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ana"
+      }
+    }
+  },
+  "settingsSecurityTitle": "Security",
+  "@settingsSecurityTitle": {
+    "description": "Title of the settings card with the password and two-step verification."
+  },
+  "settingsSecurityDescription": "Your password and two-step verification.",
+  "@settingsSecurityDescription": {
+    "description": "Description of the security card in the settings."
+  },
+  "settingsPasswordLabel": "Password",
+  "@settingsPasswordLabel": {
+    "description": "Title of the password row in the security settings."
+  },
+  "settingsPasswordDescription": "Changing it signs out your other sessions.",
+  "@settingsPasswordDescription": {
+    "description": "Description of the password row: a change signs out the other devices."
+  },
+  "settingsPasswordChange": "Change password",
+  "@settingsPasswordChange": {
+    "description": "Button of the password row, and title of the page that changes it."
+  },
+  "passwordPageDescription": "Type your current password, then the new one.",
+  "@passwordPageDescription": {
+    "description": "Description under the title of the change password page."
+  },
+  "passwordCurrentLabel": "Current password",
+  "@passwordCurrentLabel": {
+    "description": "Label of the field with the password in use now."
+  },
+  "passwordNewLabel": "New password",
+  "@passwordNewLabel": {
+    "description": "Label of the field with the password to set."
+  },
+  "passwordSubmit": "Save new password",
+  "@passwordSubmit": {
+    "description": "Button that sets the new password."
+  },
+  "passwordChanged": "Password changed",
+  "@passwordChanged": {
+    "description": "Message after the password was changed."
+  },
+  "passwordChangedDescription": "Your other sessions were signed out.",
+  "@passwordChangedDescription": {
+    "description": "Second line of the message after the password was changed."
+  },
+  "errorPasswordIncorrect": "That is not your current password.",
+  "@errorPasswordIncorrect": {
+    "description": "Error under a password field asked again before a sensitive change, when it is wrong."
+  },
+  "settingsMfaLabel": "Two-step verification",
+  "@settingsMfaLabel": {
+    "description": "Title of the two-step verification row in the security settings."
+  },
+  "settingsMfaOn": "On",
+  "@settingsMfaOn": {
+    "description": "Badge beside the two-step verification title when it is on."
+  },
+  "settingsMfaOff": "Off",
+  "@settingsMfaOff": {
+    "description": "Badge beside the two-step verification title when it is off."
+  },
+  "settingsMfaOnDescription": "Signing in also asks for a code from your authenticator app.",
+  "@settingsMfaOnDescription": {
+    "description": "Description of the two-step verification row while it is on."
+  },
+  "settingsMfaOffDescription": "Ask for a code from an authenticator app when signing in, besides the password.",
+  "@settingsMfaOffDescription": {
+    "description": "Description of the two-step verification row while it is off."
+  },
+  "settingsMfaTurnOn": "Turn on",
+  "@settingsMfaTurnOn": {
+    "description": "Button that starts turning two-step verification on."
+  },
+  "settingsMfaTurnOff": "Turn off",
+  "@settingsMfaTurnOff": {
+    "description": "Button that leads to turning two-step verification off."
+  },
+  "settingsRecoveryCodesLabel": "Recovery codes",
+  "@settingsRecoveryCodesLabel": {
+    "description": "Title of the recovery codes row in the security settings."
+  },
+  "settingsRecoveryCodesLeft": "{count, plural, =0{No codes left.} =1{1 code left.} other{{count} codes left.}} Each one signs you in once without the app.",
+  "@settingsRecoveryCodesLeft": {
+    "description": "How many recovery codes are left, in the security settings.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "settingsRecoveryCodesLow": "Create new ones before they run out.",
+  "@settingsRecoveryCodesLow": {
+    "description": "Warning under the recovery codes when three or fewer are left."
+  },
+  "settingsRecoveryCodesNew": "Create new codes",
+  "@settingsRecoveryCodesNew": {
+    "description": "Button that leads to replacing the recovery codes, and title of that page."
+  },
+  "mfaEnableTitle": "Turn on two-step verification",
+  "@mfaEnableTitle": {
+    "description": "Title of the page that turns two-step verification on."
+  },
+  "mfaEnablePasswordDescription": "Confirm your password to start.",
+  "@mfaEnablePasswordDescription": {
+    "description": "Description of the first step of turning two-step verification on."
+  },
+  "mfaContinue": "Continue",
+  "@mfaContinue": {
+    "description": "Button that moves to the next step of turning two-step verification on."
+  },
+  "mfaScanDescription": "Add Monthra to your authenticator app, then type the code it shows.",
+  "@mfaScanDescription": {
+    "description": "Description of the step where the person adds the account to the authenticator app."
+  },
+  "mfaScanStep": "Scan this QR code with the app.",
+  "@mfaScanStep": {
+    "description": "Instruction above the QR code."
+  },
+  "mfaQrLabel": "QR code to add Monthra to your authenticator app",
+  "@mfaQrLabel": {
+    "description": "Read by screen readers for the QR code image."
+  },
+  "mfaOpenAuthenticator": "Open in the authenticator app",
+  "@mfaOpenAuthenticator": {
+    "description": "Button (phones and tablets) that adds the account to an authenticator app on the same device."
+  },
+  "mfaNoAuthenticator": "No authenticator app opened. Type the key instead.",
+  "@mfaNoAuthenticator": {
+    "description": "Message when no app could open the authenticator link."
+  },
+  "mfaSecretLabel": "Or type this key in the app",
+  "@mfaSecretLabel": {
+    "description": "Label above the setup key, for an app that cannot scan."
+  },
+  "mfaCopySecret": "Copy key",
+  "@mfaCopySecret": {
+    "description": "Button that copies the setup key."
+  },
+  "mfaSecretCopied": "Key copied.",
+  "@mfaSecretCopied": {
+    "description": "Message after the setup key was copied."
+  },
+  "mfaConfirmStep": "Then type the 6-digit code the app shows.",
+  "@mfaConfirmStep": {
+    "description": "Instruction above the field that confirms the setup with a first code."
+  },
+  "mfaEnableSubmit": "Turn on",
+  "@mfaEnableSubmit": {
+    "description": "Button that confirms the setup with the code and turns two-step verification on."
+  },
+  "mfaSetupExpired": "The setup expired. Start again.",
+  "@mfaSetupExpired": {
+    "description": "Notice when the 15 minutes to confirm the setup ran out."
+  },
+  "mfaAlreadyOn": "Two-step verification is already on.",
+  "@mfaAlreadyOn": {
+    "description": "Message on the turn-on page when it is already on (from another device, say)."
+  },
+  "mfaAlreadyOff": "Two-step verification is off.",
+  "@mfaAlreadyOff": {
+    "description": "Message on the pages that need it on, when it is off."
+  },
+  "mfaEnabledToast": "Two-step verification turned on",
+  "@mfaEnabledToast": {
+    "description": "Message after two-step verification was turned on."
+  },
+  "mfaDisableTitle": "Turn off two-step verification",
+  "@mfaDisableTitle": {
+    "description": "Title of the page that turns two-step verification off."
+  },
+  "mfaDisableDescription": "Signing in will ask only for your email and password. Confirm with your password and a code.",
+  "@mfaDisableDescription": {
+    "description": "Description of the page that turns two-step verification off."
+  },
+  "mfaDisableSubmit": "Turn off",
+  "@mfaDisableSubmit": {
+    "description": "Button that turns two-step verification off."
+  },
+  "mfaDisabledToast": "Two-step verification turned off",
+  "@mfaDisabledToast": {
+    "description": "Message after two-step verification was turned off."
+  },
+  "recoveryRegenerateDescription": "The codes you have now stop working. Confirm with your password and a code.",
+  "@recoveryRegenerateDescription": {
+    "description": "Description of the page that replaces the recovery codes."
+  },
+  "recoveryRegenerateSubmit": "Create new codes",
+  "@recoveryRegenerateSubmit": {
+    "description": "Button that replaces the recovery codes."
+  },
+  "recoveryCodesTitle": "Save your recovery codes",
+  "@recoveryCodesTitle": {
+    "description": "Title of the card that shows new recovery codes."
+  },
+  "recoveryCodesDescription": "Each code signs you in once if you lose the authenticator app. They are shown only now: keep them somewhere safe, like a password manager.",
+  "@recoveryCodesDescription": {
+    "description": "Explanation above new recovery codes."
+  },
+  "recoveryCodesListLabel": "Recovery codes",
+  "@recoveryCodesListLabel": {
+    "description": "Read by screen readers for the list of recovery codes."
+  },
+  "recoveryCodesCopy": "Copy all",
+  "@recoveryCodesCopy": {
+    "description": "Button that copies every recovery code, one per line."
+  },
+  "recoveryCodesCopied": "Codes copied.",
+  "@recoveryCodesCopied": {
+    "description": "Message after the recovery codes were copied."
+  },
+  "recoveryCodesSaved": "I saved these codes somewhere safe",
+  "@recoveryCodesSaved": {
+    "description": "Checkbox to tick before leaving new recovery codes."
+  },
+  "recoveryCodesDone": "Done",
+  "@recoveryCodesDone": {
+    "description": "Button that leaves new recovery codes once saved."
+  },
+  "recoveryCodesLeaveTitle": "Leave without saving the codes?",
+  "@recoveryCodesLeaveTitle": {
+    "description": "Title of the question when leaving new recovery codes unsaved."
+  },
+  "recoveryCodesLeaveDescription": "They will not be shown again. You can create new ones in Settings.",
+  "@recoveryCodesLeaveDescription": {
+    "description": "Explanation of the question when leaving new recovery codes unsaved."
+  },
+  "recoveryCodesLeave": "Leave",
+  "@recoveryCodesLeave": {
+    "description": "Button that leaves new recovery codes unsaved."
+  },
+  "recoveryCodesStay": "Stay",
+  "@recoveryCodesStay": {
+    "description": "Button that stays with new recovery codes."
+  },
+  "recoveryCodesNewToast": "New recovery codes created",
+  "@recoveryCodesNewToast": {
+    "description": "Message after the recovery codes were replaced."
+  },
+  "appCancel": "Cancel",
+  "@appCancel": {
+    "description": "Button that closes a question without doing anything."
+  },
+  "sessionsTitle": "Sessions",
+  "@sessionsTitle": {
+    "description": "Title of the settings card listing the signed-in devices."
+  },
+  "sessionsDescription": "Devices signed in to your account. Sign out any you don't recognize.",
+  "@sessionsDescription": {
+    "description": "Description of the sessions card."
+  },
+  "sessionsThisDevice": "This device",
+  "@sessionsThisDevice": {
+    "description": "Badge beside the session of the device in use."
+  },
+  "sessionsActiveNow": "In use now",
+  "@sessionsActiveNow": {
+    "description": "Line under the session of the device in use."
+  },
+  "sessionsLastActive": "Last active {date}",
+  "@sessionsLastActive": {
+    "description": "Line under another session: when it was last used.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "21 Nov 2026, 08:15"
+      }
+    }
+  },
+  "sessionsIp": "IP {ip}",
+  "@sessionsIp": {
+    "description": "The network address a session was last seen from.",
+    "placeholders": {
+      "ip": {
+        "type": "String",
+        "example": "203.0.113.7"
+      }
+    }
+  },
+  "sessionsDevice": "{browser} on {os}",
+  "@sessionsDevice": {
+    "description": "A session's device: a browser on a system (brand names, never translated).",
+    "placeholders": {
+      "browser": {
+        "type": "String",
+        "example": "Chrome"
+      },
+      "os": {
+        "type": "String",
+        "example": "macOS"
+      }
+    }
+  },
+  "sessionsApp": "Monthra app on {os}",
+  "@sessionsApp": {
+    "description": "A session of the Monthra phone app.",
+    "placeholders": {
+      "os": {
+        "type": "String",
+        "example": "iOS"
+      }
+    }
+  },
+  "sessionsUnknownDevice": "Unknown device",
+  "@sessionsUnknownDevice": {
+    "description": "A session whose device could not be told."
+  },
+  "sessionsRevoke": "Sign out",
+  "@sessionsRevoke": {
+    "description": "Button that signs out one session (another device)."
+  },
+  "sessionsRevokeLabel": "Sign out {device}",
+  "@sessionsRevokeLabel": {
+    "description": "Read by screen readers for the button that signs out one session.",
+    "placeholders": {
+      "device": {
+        "type": "String",
+        "example": "Chrome on macOS"
+      }
+    }
+  },
+  "sessionsRevoked": "Session signed out.",
+  "@sessionsRevoked": {
+    "description": "Message after one session was signed out."
+  },
+  "sessionsRevokeOthers": "Sign out of all other sessions",
+  "@sessionsRevokeOthers": {
+    "description": "Button that signs out every session but this one."
+  },
+  "sessionsRevokeOthersTitle": "Sign out of every other session?",
+  "@sessionsRevokeOthersTitle": {
+    "description": "Question before signing out every other session."
+  },
+  "sessionsRevokeOthersDescription": "The other devices will have to sign in again. This one stays signed in.",
+  "@sessionsRevokeOthersDescription": {
+    "description": "Explanation of the question before signing out every other session."
+  },
+  "sessionsRevokeOthersConfirm": "Sign out others",
+  "@sessionsRevokeOthersConfirm": {
+    "description": "Button that confirms signing out every other session."
+  },
+  "sessionsOthersRevoked": "Other sessions signed out.",
+  "@sessionsOthersRevoked": {
+    "description": "Message after every other session was signed out."
+  },
+  "sessionsNoOthers": "No other device is signed in.",
+  "@sessionsNoOthers": {
+    "description": "Line when this device is the only session."
+  },
+  "sessionsLoadFailed": "Couldn't load the sessions",
+  "@sessionsLoadFailed": {
+    "description": "Title when the session list could not be loaded."
+  },
+  "sessionsRevokeFailed": "The session was not signed out",
+  "@sessionsRevokeFailed": {
+    "description": "Title of the error message when signing out a session failed."
+  },
+  "settingsDataTitle": "Your data",
+  "@settingsDataTitle": {
+    "description": "Title of the data card in the settings."
+  },
+  "settingsDataDescription": "Take a copy of everything in your account, or delete it.",
+  "@settingsDataDescription": {
+    "description": "Description of the data card in the settings."
+  },
+  "settingsExportLabel": "Export my data",
+  "@settingsExportLabel": {
+    "description": "Title of the data export row in the settings."
+  },
+  "settingsExportDescription": "A ZIP file with your records in JSON. We email you after each export.",
+  "@settingsExportDescription": {
+    "description": "Description of the data export row in the settings."
+  },
+  "settingsExportOpen": "Export",
+  "@settingsExportOpen": {
+    "description": "Button of the data export row: opens the export page."
+  },
+  "settingsDeleteLabel": "Delete account",
+  "@settingsDeleteLabel": {
+    "description": "Title of the account deletion row in the settings."
+  },
+  "settingsDeleteDescription": "Erases the account and all its data. This cannot be undone.",
+  "@settingsDeleteDescription": {
+    "description": "Description of the account deletion row in the settings."
+  },
+  "settingsDeleteOpen": "Delete my account",
+  "@settingsDeleteOpen": {
+    "description": "Button of the account deletion row: opens the deletion page."
+  },
+  "exportDataTitle": "Export my data",
+  "@exportDataTitle": {
+    "description": "Title of the data export page."
+  },
+  "exportDataDescription": "Download a copy of everything your account holds, to keep or to take to another service.",
+  "@exportDataDescription": {
+    "description": "Description of the data export page."
+  },
+  "exportDataContentsTitle": "What the file holds",
+  "@exportDataContentsTitle": {
+    "description": "Title of the card that says what the export file holds."
+  },
+  "exportDataIncludes": "Your profile, accounts, categories, transactions, recurrences, budgets, investments and their movements, sessions and security events, as JSON files.",
+  "@exportDataIncludes": {
+    "description": "What the data export holds."
+  },
+  "exportDataExcludes": "Never your password, the two-step verification key or the recovery codes.",
+  "@exportDataExcludes": {
+    "description": "What the data export never holds."
+  },
+  "exportDataEmail": "Each export sends an email to {email}. You can export a few times per hour.",
+  "@exportDataEmail": {
+    "description": "Note on the export page: each export emails the owner, and exports are limited per hour.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ana@example.com"
+      }
+    }
+  },
+  "exportDataConfirmTitle": "Confirm it's you",
+  "@exportDataConfirmTitle": {
+    "description": "Title of the card that asks the password (and a code) before exporting."
+  },
+  "exportDataSubmit": "Export",
+  "@exportDataSubmit": {
+    "description": "Button that exports the data after the password (and a code)."
+  },
+  "exportDataBusy": "Preparing the file…",
+  "@exportDataBusy": {
+    "description": "Button label while the export file is being prepared."
+  },
+  "exportDataReadyTitle": "Your file is ready",
+  "@exportDataReadyTitle": {
+    "description": "Title once the export file has been downloaded."
+  },
+  "exportDataReadyDescription": "{name}. Save it somewhere only you can open: it holds your financial records.",
+  "@exportDataReadyDescription": {
+    "description": "Description once the export file has been downloaded, with its file name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "monthra-data-2026-11-22.zip"
+      }
+    }
+  },
+  "exportDataSave": "Save file",
+  "@exportDataSave": {
+    "description": "Button that saves the export file (again, without a new export)."
+  },
+  "fileSaved": "File saved",
+  "@fileSaved": {
+    "description": "Toast once a file was saved."
+  },
+  "fileNotSaved": "The file was not saved. You can save it again without a new export.",
+  "@fileNotSaved": {
+    "description": "The save dialog was cancelled: the export can be saved again."
+  },
+  "fileSaveFailed": "The file could not be saved. Try again.",
+  "@fileSaveFailed": {
+    "description": "A file could not be saved on the device."
+  },
+  "deleteAccountTitle": "Delete account",
+  "@deleteAccountTitle": {
+    "description": "Title of the account deletion page."
+  },
+  "deleteAccountDescription": "This erases your account and everything in it, on every device.",
+  "@deleteAccountDescription": {
+    "description": "Description of the account deletion page."
+  },
+  "deleteAccountWhatTitle": "What happens",
+  "@deleteAccountWhatTitle": {
+    "description": "Title of the card that says what deleting the account does."
+  },
+  "deleteAccountErased": "Your accounts, transactions, categories, recurrences, budgets and investments are erased.",
+  "@deleteAccountErased": {
+    "description": "What deleting the account erases."
+  },
+  "deleteAccountSignedOut": "Every session ends, on this device and the others.",
+  "@deleteAccountSignedOut": {
+    "description": "Deleting the account ends every session."
+  },
+  "deleteAccountKept": "Only the security log is kept, without addresses, for its retention period.",
+  "@deleteAccountKept": {
+    "description": "What deleting the account keeps: the security log, without addresses, for its retention period."
+  },
+  "deleteAccountEmail": "We email {email} to confirm.",
+  "@deleteAccountEmail": {
+    "description": "Deleting the account emails a confirmation to the owner.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ana@example.com"
+      }
+    }
+  },
+  "deleteAccountFinal": "This cannot be undone.",
+  "@deleteAccountFinal": {
+    "description": "Deleting the account cannot be undone."
+  },
+  "deleteAccountExportFirst": "Export my data first",
+  "@deleteAccountExportFirst": {
+    "description": "Button on the deletion page that opens the data export."
+  },
+  "deleteAccountConfirmTitle": "Confirm it's you",
+  "@deleteAccountConfirmTitle": {
+    "description": "Title of the card that asks the password (and a code) before deleting the account."
+  },
+  "deleteAccountSubmit": "Delete account",
+  "@deleteAccountSubmit": {
+    "description": "Button that deletes the account after the password (and a code); a dialog asks once more."
+  },
+  "deleteAccountDialogTitle": "Delete your account for good?",
+  "@deleteAccountDialogTitle": {
+    "description": "Title of the dialog that asks before deleting the account."
+  },
+  "deleteAccountDialogDescription": "Your data is erased now and cannot be recovered.",
+  "@deleteAccountDialogDescription": {
+    "description": "Description of the dialog that asks before deleting the account."
+  },
+  "deleteAccountDialogConfirm": "Delete for good",
+  "@deleteAccountDialogConfirm": {
+    "description": "Button of the dialog that deletes the account."
+  },
+  "authNoticeAccountDeleted": "Your account and its data were deleted. We sent you a confirmation email.",
+  "@authNoticeAccountDeleted": {
+    "description": "Notice on the sign-in page after the account was deleted."
+  },
+  "recoveryCodesDownload": "Download .txt",
+  "@recoveryCodesDownload": {
+    "description": "Button that saves the recovery codes as a text file."
+  },
+  "recoveryCodesFileTitle": "Monthra recovery codes",
+  "@recoveryCodesFileTitle": {
+    "description": "First line of the recovery codes text file."
+  },
+  "recoveryCodesFileAccount": "Account: {email}",
+  "@recoveryCodesFileAccount": {
+    "description": "Line of the recovery codes text file: the account they belong to.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ana@example.com"
+      }
+    }
+  },
+  "recoveryCodesFileCreated": "Created: {date}",
+  "@recoveryCodesFileCreated": {
+    "description": "Line of the recovery codes text file: the day they were created.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd",
+        "example": "2026-11-22"
+      }
+    }
+  },
+  "recoveryCodesFileNote": "Each code signs you in once, in place of a code from the authenticator app.",
+  "@recoveryCodesFileNote": {
+    "description": "Last line of the recovery codes text file."
+  },
+  "navAccounts": "Accounts",
+  "@navAccounts": {
+    "description": "Navigation entry of the accounts page."
+  },
+  "accountsTitle": "Accounts",
+  "@accountsTitle": {
+    "description": "Title of the accounts page."
+  },
+  "accountsDescription": "Bank accounts, cards, cash and brokers, with their balance today.",
+  "@accountsDescription": {
+    "description": "Description under the title of the accounts page."
+  },
+  "accountsNew": "New account",
+  "@accountsNew": {
+    "description": "Button that opens the form of a new account; also the form's title."
+  },
+  "accountsEmptyTitle": "No accounts yet",
+  "@accountsEmptyTitle": {
+    "description": "Title of the accounts page without any account."
+  },
+  "accountsEmptyMessage": "Add where your money is: a bank account, a card, cash or a broker.",
+  "@accountsEmptyMessage": {
+    "description": "Message of the accounts page without any account."
+  },
+  "accountsCreateFirst": "Create account",
+  "@accountsCreateFirst": {
+    "description": "Button of an empty accounts page or dashboard that opens the form of a new account."
+  },
+  "accountsLoadError": "Couldn't load your accounts",
+  "@accountsLoadError": {
+    "description": "Title shown when the accounts could not be read."
+  },
+  "accountsLoading": "Loading the accounts",
+  "@accountsLoading": {
+    "description": "Read out while the accounts load again."
+  },
+  "accountsGroupTotal": "Total in {currency}",
+  "@accountsGroupTotal": {
+    "description": "The sum of the open accounts of one currency, beside the amount. The currency is its ISO code (BRL).",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "example": "BRL"
+      }
+    }
+  },
+  "accountsShowArchived": "Show archived ({count})",
+  "@accountsShowArchived": {
+    "description": "Button that shows the archived accounts, with how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "accountsHideArchived": "Hide archived",
+  "@accountsHideArchived": {
+    "description": "Button that hides the archived accounts again."
+  },
+  "accountsArchivedTitle": "Archived",
+  "@accountsArchivedTitle": {
+    "description": "Heading of the archived accounts on the accounts page."
+  },
+  "accountsArchived": "Archived",
+  "@accountsArchived": {
+    "description": "Badge of an archived account (an account, feminine in pt/es)."
+  },
+  "accountsImported": "Imported",
+  "@accountsImported": {
+    "description": "Badge of an account imported through a bank connection."
+  },
+  "accountsCardAvailable": "{amount} available",
+  "@accountsCardAvailable": {
+    "description": "What is left of a credit card's limit, in a list.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 3.789,11"
+      }
+    }
+  },
+  "accountsCardDue": "Due on day {day}",
+  "@accountsCardDue": {
+    "description": "The day of the month a credit card's invoice falls due, in a list.",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "accountFormEditTitle": "Edit account",
+  "@accountFormEditTitle": {
+    "description": "Title of the form that changes an account."
+  },
+  "accountFormNewDescription": "Its type and currency can't change later.",
+  "@accountFormNewDescription": {
+    "description": "Description of the form of a new account."
+  },
+  "accountFormName": "Name",
+  "@accountFormName": {
+    "description": "Label of an account's name."
+  },
+  "accountFormType": "Type",
+  "@accountFormType": {
+    "description": "Label of an account's type."
+  },
+  "accountFormCurrency": "Currency",
+  "@accountFormCurrency": {
+    "description": "Label of an account's currency."
+  },
+  "accountFormFixed": "The type and currency of an account never change.",
+  "@accountFormFixed": {
+    "description": "Hint under the type and currency shown read-only while an account is edited."
+  },
+  "accountFormInitialBalance": "Initial balance",
+  "@accountFormInitialBalance": {
+    "description": "Label of an account's initial balance."
+  },
+  "accountFormInitialBalanceHint": "What it holds today, before anything you record here.",
+  "@accountFormInitialBalanceHint": {
+    "description": "Hint under the initial balance of a new account."
+  },
+  "accountFormInitialBalanceEditHint": "The balance before the transactions recorded here: changing it moves every balance.",
+  "@accountFormInitialBalanceEditHint": {
+    "description": "Hint under the initial balance while an account is edited."
+  },
+  "accountFormNegative": "Negative balance (overdraft)",
+  "@accountFormNegative": {
+    "description": "Switch that makes an account's initial balance negative."
+  },
+  "accountFormCardDebt": "Debt today",
+  "@accountFormCardDebt": {
+    "description": "Label of what a new credit card owes."
+  },
+  "accountFormCardDebtHint": "What you owe on the card today, before anything you record here.",
+  "@accountFormCardDebtHint": {
+    "description": "Hint under the debt of a new credit card."
+  },
+  "accountFormCardDebtEdit": "Opening debt",
+  "@accountFormCardDebtEdit": {
+    "description": "Label of what a credit card owed before its transactions, while it is edited."
+  },
+  "accountFormCardDebtEditHint": "What the card owed before the transactions recorded here: changing it moves every invoice.",
+  "@accountFormCardDebtEditHint": {
+    "description": "Hint under a credit card's opening debt while it is edited."
+  },
+  "accountFormCardCredit": "The card is in credit",
+  "@accountFormCardCredit": {
+    "description": "Switch that turns a credit card's debt into a credit (the bank owes the person)."
+  },
+  "accountFormClosingDay": "Closing day",
+  "@accountFormClosingDay": {
+    "description": "Label of the day a credit card's invoice closes."
+  },
+  "accountFormDueDay": "Due day",
+  "@accountFormDueDay": {
+    "description": "Label of the day a credit card's invoice falls due."
+  },
+  "accountFormDayHint": "In shorter months, the last day.",
+  "@accountFormDayHint": {
+    "description": "Hint under the closing and due days of a card."
+  },
+  "accountFormDay": "Day {day}",
+  "@accountFormDay": {
+    "description": "An option of the closing and due day pickers.",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "accountFormLimit": "Credit limit",
+  "@accountFormLimit": {
+    "description": "Label of a credit card's limit."
+  },
+  "accountFormLimitHint": "Optional.",
+  "@accountFormLimitHint": {
+    "description": "Hint under a credit card's limit."
+  },
+  "accountFormCyclePreview": "The next invoice closes on {closing} and is due on {due}.",
+  "@accountFormCyclePreview": {
+    "description": "What the chosen closing and due days mean for the card's next invoice.",
+    "placeholders": {
+      "closing": {
+        "type": "String",
+        "example": "3 Dec 2026"
+      },
+      "due": {
+        "type": "String",
+        "example": "10 Dec 2026"
+      }
+    }
+  },
+  "accountFormCreate": "Create account",
+  "@accountFormCreate": {
+    "description": "Button that creates the account of the form."
+  },
+  "accountFormSave": "Save changes",
+  "@accountFormSave": {
+    "description": "Button that saves the changes of the account form."
+  },
+  "accountFormCreated": "Account created",
+  "@accountFormCreated": {
+    "description": "Toast after an account was created."
+  },
+  "accountFormSaved": "Changes saved",
+  "@accountFormSaved": {
+    "description": "Toast after an account's changes were saved."
+  },
+  "accountFormLimitReached": "You've reached the limit of accounts. Archive or delete one first.",
+  "@accountFormLimitReached": {
+    "description": "Alert of the account form when the person already holds as many accounts as the server allows."
+  },
+  "formDiscardTitle": "Discard changes?",
+  "@formDiscardTitle": {
+    "description": "Question asked before a changed form closes."
+  },
+  "formDiscard": "Discard",
+  "@formDiscard": {
+    "description": "Button that closes a changed form and throws the changes away."
+  },
+  "formKeepEditing": "Keep editing",
+  "@formKeepEditing": {
+    "description": "Button that keeps a changed form open."
+  },
+  "accountFormDayPlaceholder": "Choose",
+  "@accountFormDayPlaceholder": {
+    "description": "Placeholder of the closing and due day pickers before a day is chosen."
+  },
+  "accountDetailBalance": "Balance today",
+  "@accountDetailBalance": {
+    "description": "Label of an account's balance on the device's today."
+  },
+  "accountDetailProjected": "With future transactions: {amount}",
+  "@accountDetailProjected": {
+    "description": "An account's balance counting the transactions dated after today.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 4.010,20"
+      }
+    }
+  },
+  "accountDetailEdit": "Edit",
+  "@accountDetailEdit": {
+    "description": "Button that opens the form of the account shown."
+  },
+  "accountDetailArchive": "Archive",
+  "@accountDetailArchive": {
+    "description": "Button that archives the account shown."
+  },
+  "accountDetailUnarchive": "Unarchive",
+  "@accountDetailUnarchive": {
+    "description": "Button that brings an archived account back."
+  },
+  "accountDetailDelete": "Delete",
+  "@accountDetailDelete": {
+    "description": "Button that deletes the account shown."
+  },
+  "accountDetailArchivedToast": "Account archived",
+  "@accountDetailArchivedToast": {
+    "description": "Toast after an account was archived."
+  },
+  "accountDetailUnarchivedToast": "Account unarchived",
+  "@accountDetailUnarchivedToast": {
+    "description": "Toast after an archived account was brought back."
+  },
+  "accountDetailArchivedNotice": "Archived: it keeps its history, out of your lists and new transactions.",
+  "@accountDetailArchivedNotice": {
+    "description": "Notice on the page of an archived account."
+  },
+  "accountDetailActionFailed": "Couldn't change the account",
+  "@accountDetailActionFailed": {
+    "description": "Toast when archiving, unarchiving or deleting an account failed."
+  },
+  "accountDeleteTitle": "Delete this account?",
+  "@accountDeleteTitle": {
+    "description": "Question asked before an account is deleted."
+  },
+  "accountDeleteMessage": "It goes for good. Only an account without transactions can be deleted; archive one that has them.",
+  "@accountDeleteMessage": {
+    "description": "Explanation under the question asked before an account is deleted."
+  },
+  "accountDeletedToast": "Account deleted",
+  "@accountDeletedToast": {
+    "description": "Toast after an account was deleted."
+  },
+  "accountInUseTitle": "This account has transactions",
+  "@accountInUseTitle": {
+    "description": "Title of the dialog offering to archive an account that cannot be deleted."
+  },
+  "accountInUseMessage": "Archive it instead: it keeps its history and leaves your lists.",
+  "@accountInUseMessage": {
+    "description": "Explanation of the dialog offering to archive an account that cannot be deleted."
+  },
+  "accountUsedByRecurrence": "A recurring transaction uses this account. End it or move it to another account first.",
+  "@accountUsedByRecurrence": {
+    "description": "Why an account a recurrence names cannot be archived or deleted."
+  },
+  "accountNotFoundTitle": "Account not found",
+  "@accountNotFoundTitle": {
+    "description": "Title of the page of an account that does not exist (deleted, or not the person's)."
+  },
+  "accountNotFoundMessage": "It may have been deleted.",
+  "@accountNotFoundMessage": {
+    "description": "Message of the page of an account that does not exist."
+  },
+  "accountBackToAccounts": "Back to accounts",
+  "@accountBackToAccounts": {
+    "description": "Button of a missing account's page that goes to the accounts page."
+  },
+  "accountCardLimit": "Credit limit",
+  "@accountCardLimit": {
+    "description": "Title of a credit card's limit on its page."
+  },
+  "accountCardUsed": "{amount} used",
+  "@accountCardUsed": {
+    "description": "How much of a card's limit its debt takes, installments to come included.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 1.210,89"
+      }
+    }
+  },
+  "accountCardOverLimit": "{amount} over the limit",
+  "@accountCardOverLimit": {
+    "description": "How far a card's debt goes past its limit.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 120,00"
+      }
+    }
+  },
+  "accountCardNoLimit": "No limit set",
+  "@accountCardNoLimit": {
+    "description": "A credit card without a limit."
+  },
+  "accountCardCycle": "Closes on day {closing}, due on day {due}",
+  "@accountCardCycle": {
+    "description": "A credit card's closing and due days.",
+    "placeholders": {
+      "closing": {
+        "type": "int",
+        "example": "3"
+      },
+      "due": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "invoicesTitle": "Invoices",
+  "@invoicesTitle": {
+    "description": "Title of a credit card's invoices."
+  },
+  "invoicesPrevious": "Previous invoice",
+  "@invoicesPrevious": {
+    "description": "Button to the invoice of the month before."
+  },
+  "invoicesNext": "Next invoice",
+  "@invoicesNext": {
+    "description": "Button to the invoice of the month after."
+  },
+  "invoicesOpen": "Open invoice",
+  "@invoicesOpen": {
+    "description": "Button back to the invoice open today."
+  },
+  "invoicesAround": "Months around it",
+  "@invoicesAround": {
+    "description": "Heading of the list of the invoices before and after the one shown."
+  },
+  "invoicesLoadError": "Couldn't load the invoices",
+  "@invoicesLoadError": {
+    "description": "Title shown when a card's invoices could not be read."
+  },
+  "invoicesLoading": "Loading the invoices",
+  "@invoicesLoading": {
+    "description": "Read out while a card's invoices load."
+  },
+  "invoiceStatusUpcoming": "Upcoming",
+  "@invoiceStatusUpcoming": {
+    "description": "Status of an invoice that has not started."
+  },
+  "invoiceStatusOpen": "Open",
+  "@invoiceStatusOpen": {
+    "description": "Status of the invoice taking the purchases now."
+  },
+  "invoiceStatusClosed": "Closed",
+  "@invoiceStatusClosed": {
+    "description": "Status of an invoice that closed and is not yet due."
+  },
+  "invoiceStatusPaid": "Paid",
+  "@invoiceStatusPaid": {
+    "description": "Status of an invoice with nothing left to pay."
+  },
+  "invoiceStatusOverdue": "Overdue",
+  "@invoiceStatusOverdue": {
+    "description": "Status of an invoice past its due day with something left to pay."
+  },
+  "invoiceStatusCarriedOver": "Carried over",
+  "@invoiceStatusCarriedOver": {
+    "description": "Status of an invoice whose unpaid part went into the next invoice."
+  },
+  "invoiceStatusUnknown": "Other",
+  "@invoiceStatusUnknown": {
+    "description": "Status of an invoice this version of the app does not know."
+  },
+  "invoiceDates": "Closes {closing} · due {due}",
+  "@invoiceDates": {
+    "description": "The closing and due dates of an invoice.",
+    "placeholders": {
+      "closing": {
+        "type": "String",
+        "example": "3 Dec 2026"
+      },
+      "due": {
+        "type": "String",
+        "example": "10 Dec 2026"
+      }
+    }
+  },
+  "invoicePreviousBalance": "Previous balance",
+  "@invoicePreviousBalance": {
+    "description": "What the invoices before left unpaid (or in credit)."
+  },
+  "invoiceCharges": "Purchases and charges",
+  "@invoiceCharges": {
+    "description": "The expenses and transfers out of the card in an invoice."
+  },
+  "invoiceCredits": "Refunds and credits",
+  "@invoiceCredits": {
+    "description": "The income on the card in an invoice (refunds, cashback)."
+  },
+  "invoiceTotal": "Invoice total",
+  "@invoiceTotal": {
+    "description": "What an invoice asks: the previous balance plus charges minus credits."
+  },
+  "invoicePaid": "Paid",
+  "@invoicePaid": {
+    "description": "What the payments to an invoice brought."
+  },
+  "invoiceRemaining": "Left to pay",
+  "@invoiceRemaining": {
+    "description": "What is left to pay of an invoice; it goes into the next one."
+  },
+  "invoiceCredit": "Credit for the next invoice",
+  "@invoiceCredit": {
+    "description": "What was paid beyond an invoice's total; the next invoice starts with it."
+  }
+}
