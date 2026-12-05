@@ -198,6 +198,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appRetry => 'Tentar de novo';
 
   @override
+  String get appLoading => 'Carregando';
+
+  @override
   String get notFoundTitle => 'Página não encontrada';
 
   @override

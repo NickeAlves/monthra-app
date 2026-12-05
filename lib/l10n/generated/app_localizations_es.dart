@@ -201,6 +201,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appRetry => 'Reintentar';
 
   @override
+  String get appLoading => 'Cargando';
+
+  @override
   String get notFoundTitle => 'Página no encontrada';
 
   @override

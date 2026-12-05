@@ -52,15 +52,19 @@ class TestFrame extends StatelessWidget {
       home: Builder(
         builder: (context) {
           final theme = ShadTheme.of(context);
-          return ColoredBox(
-            color: theme.colorScheme.background,
-            child: DefaultTextStyle(
-              style: theme.textTheme.p.copyWith(
-                color: theme.colorScheme.foreground,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(MonthraSpacing.x4),
-                child: Align(alignment: Alignment.topLeft, child: child),
+          // As MonthraApp gives it: what a working button is read as.
+          return MonthraBusyLabel(
+            label: context.l10n.appLoading,
+            child: ColoredBox(
+              color: theme.colorScheme.background,
+              child: DefaultTextStyle(
+                style: theme.textTheme.p.copyWith(
+                  color: theme.colorScheme.foreground,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(MonthraSpacing.x4),
+                  child: Align(alignment: Alignment.topLeft, child: child),
+                ),
               ),
             ),
           );

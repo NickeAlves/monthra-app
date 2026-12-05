@@ -10,6 +10,13 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// How much of the destructive red tints its button under the pointer.
 const double destructiveHoverAlpha = 0.08;
 
+/// How much of the destructive red tints its button while pressed.
+const double destructivePressedAlpha = 0.16;
+
+/// How much of the filled button's color stays while pressed (0.9 under
+/// the pointer, shadcn's): it fades a step further toward the background.
+const double primaryPressedAlpha = 0.8;
+
 /// The shadcn theme of [brightness], built from the Monthra tokens. Both
 /// brightnesses share every size; only the color roles differ. Buttons are
 /// drawn at 34 px everywhere (a `MonthraTapTarget` gives them the touch
@@ -37,19 +44,42 @@ ShadThemeData monthraTheme(
     colorScheme: scheme,
     textTheme: MonthraTypography.textTheme,
     radius: MonthraRadii.smAll,
+    // Every button answers a press (user decision of 2026-12-05): its
+    // fill goes a step past the hover one while the pointer is down. The
+    // filled button fades; the others take the hairline color, a step
+    // deeper than their hover fill.
+    primaryButtonTheme: ShadButtonTheme(
+      pressedBackgroundColor: scheme.primary.withValues(
+        alpha: primaryPressedAlpha,
+      ),
+    ),
+    secondaryButtonTheme: ShadButtonTheme(
+      pressedBackgroundColor: scheme.border,
+    ),
     // shadcn paints outline, ghost and link buttons in `primary`; links take
     // the green, the rest the text color.
-    outlineButtonTheme: ShadButtonTheme(foregroundColor: scheme.foreground),
-    ghostButtonTheme: ShadButtonTheme(foregroundColor: scheme.foreground),
+    outlineButtonTheme: ShadButtonTheme(
+      foregroundColor: scheme.foreground,
+      pressedBackgroundColor: scheme.border,
+    ),
+    ghostButtonTheme: ShadButtonTheme(
+      foregroundColor: scheme.foreground,
+      pressedBackgroundColor: scheme.border,
+    ),
+    // A link has no fill: its text dims while pressed.
     linkButtonTheme: ShadButtonTheme(
       foregroundColor: scheme.accentText,
       hoverForegroundColor: scheme.accentText,
+      pressedForegroundColor: scheme.accentText.withValues(alpha: 0.7),
     ),
     // Red only as a signal: the label and a hairline, no fill.
     destructiveButtonTheme: ShadButtonTheme(
       backgroundColor: const Color(0x00000000),
       hoverBackgroundColor: scheme.destructive.withValues(
         alpha: destructiveHoverAlpha,
+      ),
+      pressedBackgroundColor: scheme.destructive.withValues(
+        alpha: destructivePressedAlpha,
       ),
       foregroundColor: scheme.destructive,
       hoverForegroundColor: scheme.destructive,

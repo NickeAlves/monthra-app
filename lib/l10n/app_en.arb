@@ -252,6 +252,10 @@
   "@appRetry": {
     "description": "Button that tries a failed load again."
   },
+  "appLoading": "Loading",
+  "@appLoading": {
+    "description": "Read by screen readers on a button whose request is running, before its label."
+  },
   "notFoundTitle": "Page not found",
   "@notFoundTitle": {
     "description": "Title of the page for an unknown address."

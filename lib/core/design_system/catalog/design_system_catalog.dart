@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:monthra/core/config/env.dart';
+import 'package:monthra/core/design_system/catalog/button_states_sample.dart';
 import 'package:monthra/core/design_system/catalog/sample_categories.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/money/currency.dart';
@@ -375,6 +376,8 @@ class _ControlsState extends State<_Controls> {
               const ShadBadge.destructive(child: Text('Destructive')),
             ],
           ),
+          const SizedBox(height: MonthraSpacing.x3),
+          const ButtonStatesSample(),
           const SizedBox(height: MonthraSpacing.x6),
           const ShadInput(placeholder: Text('Descrição')),
           const SizedBox(height: MonthraSpacing.x3),

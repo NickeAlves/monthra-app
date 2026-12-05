@@ -57,6 +57,7 @@
   "authContinue": "Continuar",
   "appUnavailableTitle": "Não conseguimos falar com o Monthra",
   "appRetry": "Tentar de novo",
+  "appLoading": "Carregando",
   "notFoundTitle": "Página não encontrada",
   "notFoundMessage": "O endereço pode estar errado, ou a página mudou de lugar.",
   "notFoundHome": "Ir para o início",
