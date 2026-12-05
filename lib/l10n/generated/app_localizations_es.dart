@@ -1586,4 +1586,402 @@ class AppLocalizationsEs extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get errorFieldOutOfRange => 'Fuera del rango permitido.';
+
+  @override
+  String get errorFieldArchived => 'Archivada: elige otra.';
+
+  @override
+  String get errorFieldKindMismatch => 'Es de otro tipo: elige otra.';
+
+  @override
+  String get tagsLabel => 'Etiquetas';
+
+  @override
+  String get tagsPlaceholder => 'Añadir etiqueta';
+
+  @override
+  String tagsHelp(int max) {
+    return 'Intro o una coma la añaden. Hasta $max etiquetas.';
+  }
+
+  @override
+  String tagsFull(int max) {
+    return 'Límite de $max etiquetas alcanzado';
+  }
+
+  @override
+  String tagsRemove(String tag) {
+    return 'Quitar etiqueta $tag';
+  }
+
+  @override
+  String tagsAdd(String tag) {
+    return 'Añadir etiqueta $tag';
+  }
+
+  @override
+  String get tagsSuggested => 'Tus etiquetas';
+
+  @override
+  String get dayToday => 'Hoy';
+
+  @override
+  String get dayYesterday => 'Ayer';
+
+  @override
+  String get dayTomorrow => 'Mañana';
+
+  @override
+  String get navTransactions => 'Transacciones';
+
+  @override
+  String get shellNewTransaction => 'Nueva transacción';
+
+  @override
+  String transactionKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'expense': 'Gasto',
+      'income': 'Ingreso',
+      'transfer': 'Transferencia',
+      'other': 'Transacción',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String transactionKindPlural(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'expense': 'Gastos',
+      'income': 'Ingresos',
+      'transfer': 'Transferencias',
+      'other': 'Todas',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get transactionsSearch => 'Buscar en la descripción';
+
+  @override
+  String get transactionsClearSearch => 'Borrar búsqueda';
+
+  @override
+  String get transactionsFilters => 'Filtros';
+
+  @override
+  String transactionsFiltersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtros, $count activos',
+      one: 'Filtros, 1 activo',
+      zero: 'Filtros',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get transactionsFilterKind => 'Tipo';
+
+  @override
+  String get transactionsFilterAccount => 'Cuenta';
+
+  @override
+  String get transactionsFilterAnyAccount => 'Cualquier cuenta';
+
+  @override
+  String get transactionsFilterCategory => 'Categoría';
+
+  @override
+  String get transactionsFilterAnyCategory => 'Cualquier categoría';
+
+  @override
+  String get transactionsFilterNoCategory =>
+      'Las transferencias no tienen categoría.';
+
+  @override
+  String get transactionsFilterTag => 'Etiqueta';
+
+  @override
+  String get transactionsFilterAnyTag => 'Cualquier etiqueta';
+
+  @override
+  String transactionsFilterArchived(String name) {
+    return '$name (archivada)';
+  }
+
+  @override
+  String get transactionsFiltersApply => 'Mostrar resultados';
+
+  @override
+  String get transactionsFiltersClear => 'Borrar filtros';
+
+  @override
+  String transactionsFilterRemove(String filter) {
+    return 'Quitar filtro: $filter';
+  }
+
+  @override
+  String transactionsSearchChip(String text) {
+    return '«$text»';
+  }
+
+  @override
+  String get transactionsLoading => 'Cargando transacciones';
+
+  @override
+  String get transactionsLoadError => 'No se pudieron cargar las transacciones';
+
+  @override
+  String get transactionsLoadMore => 'Cargar más';
+
+  @override
+  String get transactionsLoadMoreError =>
+      'No se pudieron cargar más transacciones.';
+
+  @override
+  String transactionsEmptyTitle(String month) {
+    return 'Nada en $month';
+  }
+
+  @override
+  String get transactionsEmptyMessage =>
+      'Registra un gasto, un ingreso o una transferencia y aparecerá aquí.';
+
+  @override
+  String get transactionsNoMatchTitle => 'Sin resultados';
+
+  @override
+  String get transactionsNoMatchMessage =>
+      'Cambia o borra los filtros, o mira otro mes.';
+
+  @override
+  String get transactionsNoAccountsTitle => 'Crea una cuenta primero';
+
+  @override
+  String get transactionsNoAccountsMessage =>
+      'Toda transacción pertenece a una cuenta o billetera.';
+
+  @override
+  String get transactionsScheduled => 'Programada';
+
+  @override
+  String transactionsTransferRoute(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String transactionsInstallmentShort(int number, int count) {
+    return '$number/$count';
+  }
+
+  @override
+  String get transactionsRepeats => 'Recurrente';
+
+  @override
+  String transactionsReceived(String amount) {
+    return '$amount recibidos';
+  }
+
+  @override
+  String get transactionsUncategorized => 'Sin categoría';
+
+  @override
+  String get transactionsUnknownAccount => 'Cuenta eliminada';
+
+  @override
+  String get transactionFormEditTitle => 'Editar transacción';
+
+  @override
+  String get transactionFormKind => 'Tipo';
+
+  @override
+  String get transactionFormAmount => 'Importe';
+
+  @override
+  String get transactionFormTotal => 'Importe total';
+
+  @override
+  String get transactionFormDescription => 'Descripción';
+
+  @override
+  String get transactionFormDescriptionHint => 'Opcional. Qué fue, dónde.';
+
+  @override
+  String get transactionFormCategory => 'Categoría';
+
+  @override
+  String get transactionFormCategoryPlaceholder => 'Elige una categoría';
+
+  @override
+  String get transactionFormNoCategories =>
+      'Aún no tienes categorías de este tipo.';
+
+  @override
+  String get transactionFormManageCategories => 'Gestionar categorías';
+
+  @override
+  String get transactionFormAccount => 'Cuenta';
+
+  @override
+  String get transactionFormFromAccount => 'Desde';
+
+  @override
+  String get transactionFormToAccount => 'A';
+
+  @override
+  String get transactionFormAccountPlaceholder => 'Elige una cuenta';
+
+  @override
+  String get transactionFormSameAccount => 'Elige otra cuenta.';
+
+  @override
+  String get transactionFormToAmount => 'Importe recibido';
+
+  @override
+  String get transactionFormToAmountHint =>
+      'Las cuentas usan monedas distintas: indica cuánto llegó.';
+
+  @override
+  String get transactionFormDate => 'Fecha';
+
+  @override
+  String get transactionFormInstallments => 'Cuotas';
+
+  @override
+  String get transactionFormInstallmentsOne => 'En un pago';
+
+  @override
+  String transactionFormInstallmentsCount(int count) {
+    return '$count cuotas';
+  }
+
+  @override
+  String transactionFormPlanEven(int count, String each) {
+    return '$count cuotas de $each';
+  }
+
+  @override
+  String transactionFormPlanUneven(String first, int rest, String each) {
+    return 'La 1.ª de $first y $rest más de $each';
+  }
+
+  @override
+  String transactionFormPlanLast(String date) {
+    return 'La última el $date.';
+  }
+
+  @override
+  String get transactionFormPlanTooSmall =>
+      'El importe necesita al menos un céntimo por cuota.';
+
+  @override
+  String get transactionFormInvoice => 'Factura';
+
+  @override
+  String get transactionFormFirstInvoice => 'Primera factura';
+
+  @override
+  String get transactionFormInvoiceHint =>
+      'Elegida por la fecha. Cámbiala si el banco la puso en otra.';
+
+  @override
+  String get transactionFormToInvoice => 'Factura pagada';
+
+  @override
+  String get transactionFormToInvoiceHint =>
+      'La última cerrada hasta la fecha, salvo que elijas otra.';
+
+  @override
+  String transactionFormInstallmentOf(int number, int count) {
+    return 'Cuota $number de $count';
+  }
+
+  @override
+  String get transactionFormInstallmentHint =>
+      'Al guardar, eliges qué cuotas cambian.';
+
+  @override
+  String get transactionFormRecurring => 'Transacción recurrente';
+
+  @override
+  String get transactionFormRecurringHint =>
+      'Al guardar, eliges qué repeticiones cambian.';
+
+  @override
+  String get transactionFormImported =>
+      'Importada de tu banco: el importe y la fecha quedan como los envió el banco.';
+
+  @override
+  String get transactionFormKindFixed =>
+      'El tipo de una transacción no cambia.';
+
+  @override
+  String get transactionFormCreate => 'Añadir transacción';
+
+  @override
+  String get transactionFormSave => 'Guardar';
+
+  @override
+  String get transactionFormDelete => 'Eliminar transacción';
+
+  @override
+  String get transactionFormNoAccounts =>
+      'Crea una cuenta para registrar transacciones en ella.';
+
+  @override
+  String get transactionCreated => 'Transacción añadida';
+
+  @override
+  String transactionCreatedInstallments(int count) {
+    return 'Compra añadida en $count cuotas';
+  }
+
+  @override
+  String get transactionSaved => 'Transacción guardada';
+
+  @override
+  String get transactionDeleted => 'Transacción eliminada';
+
+  @override
+  String get transactionDeleteTitle => '¿Eliminar esta transacción?';
+
+  @override
+  String get transactionDeleteMessage =>
+      'Los saldos y las facturas se recalculan sin ella.';
+
+  @override
+  String get transactionDeleteConfirm => 'Eliminar';
+
+  @override
+  String get transactionScopeEditTitle => '¿Cuáles cambian?';
+
+  @override
+  String get transactionScopeDeleteTitle => '¿Cuáles eliminar?';
+
+  @override
+  String transactionScopeInstallment(int number, int count) {
+    return 'Esta es la cuota $number de $count.';
+  }
+
+  @override
+  String get transactionScopeRecurring => 'Esta transacción se repite.';
+
+  @override
+  String get transactionScopeAccountMoves =>
+      'Una compra en cuotas queda en una sola cuenta: cambiar la cuenta cambia todas las cuotas.';
+
+  @override
+  String transactionScope(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'this': 'Solo esta',
+      'future': 'Esta y las siguientes',
+      'all': 'Todas',
+      'other': 'Solo esta',
+    });
+    return '$_temp0';
+  }
 }

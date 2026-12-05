@@ -9,6 +9,7 @@ import 'package:monthra/app/shell/more_sheet.dart';
 import 'package:monthra/app/shell/shell_bottom_bar.dart';
 import 'package:monthra/app/shell/shell_destinations.dart';
 import 'package:monthra/app/shell/shell_sidebar.dart';
+import 'package:monthra/app/shell/widgets/new_transaction_button.dart';
 import 'package:monthra/core/config/env_provider.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/network/api_error_text.dart';
@@ -17,6 +18,7 @@ import 'package:monthra/features/auth/application/auth_controller.dart';
 import 'package:monthra/features/auth/application/auth_state.dart';
 import 'package:monthra/features/auth/data/models/me.dart';
 import 'package:monthra/features/settings/application/profile_controller.dart';
+import 'package:monthra/features/transactions/presentation/transaction_form.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -47,6 +49,8 @@ class _AppShellState extends ConsumerState<AppShell> {
   );
 
   void _openCatalog() => unawaited(context.push(AppRoutes.designSystem));
+
+  void _newTransaction() => unawaited(showTransactionForm(context));
 
   Future<void> _signOut() async {
     if (_signingOut) return;
@@ -150,6 +154,9 @@ class _AppShellState extends ConsumerState<AppShell> {
               FocusTraversalGroup(
                 child: ShellBottomBar(
                   label: l10n.shellNavigationLabel,
+                  centerAction: NewTransactionButton(
+                    onPressed: _newTransaction,
+                  ),
                   entries: [
                     for (final d in ShellDestination.bar)
                       ShellBarEntry(
@@ -182,6 +189,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                   signingOut: _signingOut,
                   onSignOut: () => unawaited(_signOut()),
                   onCatalog: catalog ? _openCatalog : null,
+                  onNewTransaction: _newTransaction,
                 ),
               ),
               Expanded(child: content),

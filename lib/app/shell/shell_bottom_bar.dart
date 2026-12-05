@@ -20,9 +20,9 @@ class ShellBarEntry {
 }
 
 /// The phone's navigation (§4.4): the bar destinations and "More", with
-/// [centerAction] (the new-transaction button, with the transactions PR)
-/// in the middle. Entries keep a bounded width, centered, so a short bar
-/// does not stretch across the screen.
+/// [centerAction] (the new-transaction button) in the middle. Entries are
+/// as wide as each other up to a cap, centered, so the action sits in the
+/// middle and a short bar does not stretch across the screen.
 class ShellBottomBar extends StatelessWidget {
   const new({
     required this.entries,
@@ -44,10 +44,12 @@ class ShellBottomBar extends StatelessWidget {
     final scheme = ShadTheme.of(context).colorScheme;
     final items = <Widget>[
       for (final entry in entries)
+        // Every entry as wide (up to the cap), so the center action sits
+        // in the middle whatever the labels.
         Flexible(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: maxEntryWidth),
-            child: _BarItem(entry),
+            child: SizedBox(width: double.infinity, child: _BarItem(entry)),
           ),
         ),
     ];
@@ -173,16 +175,20 @@ class _BarItemState extends State<_BarItem> {
                     ),
                   ),
                   const SizedBox(height: MonthraSpacing.x1),
-                  Text(
-                    entry.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.small.copyWith(
-                      fontSize: 12,
-                      color: selected
-                          ? scheme.foreground
-                          : scheme.mutedForeground,
+                  // A label longer than its entry ("Transacciones" on a
+                  // phone) shrinks to fit rather than lose its end.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      entry.label,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.small.copyWith(
+                        fontSize: 12,
+                        color: selected
+                            ? scheme.foreground
+                            : scheme.mutedForeground,
+                      ),
                     ),
                   ),
                 ],
