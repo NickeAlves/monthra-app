@@ -58,6 +58,9 @@ extension ApiErrorText on AppLocalizations {
     FieldCode.tooShort when min != null => errorTooShort(min),
     FieldCode.tooLong when max != null => errorTooLong(max),
     FieldCode.breached => errorPasswordBreached,
+    FieldCode.outOfRange => errorFieldOutOfRange,
+    FieldCode.archived => errorFieldArchived,
+    FieldCode.kindMismatch => errorFieldKindMismatch,
     _ => errorFieldInvalid,
   };
 }

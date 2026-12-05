@@ -1,8 +1,14 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:monthra/core/dates/clock.dart';
+import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/format/display_format.dart';
 import 'package:monthra/core/money/currency.dart';
 import 'package:monthra/features/dashboard/domain/dashboard_view.dart';
+import 'package:monthra/features/transactions/data/models/transaction.dart';
+import 'package:monthra/features/transactions/domain/transactions_query.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -13,27 +19,49 @@ enum CategoryFlow { expenses, income }
 /// the slice's color, name, entries, amount and share), expenses or income.
 /// The slices are ranked greens ("Silêncio": `chartRamp`, "others" in grey),
 /// not the categories' own colors. The donut sits beside the list when
-/// [wide], above it otherwise.
-class CategoryCard extends StatefulWidget {
+/// [wide], above it otherwise. Each part opens the [month]'s transactions
+/// of its category ("Others" and an unknown category: of its side).
+class CategoryCard extends ConsumerStatefulWidget {
   const new({
     required this.currency,
+    required this.month,
     required this.wide,
     this.donutSize = 168,
     super.key,
   });
 
   final CurrencyView currency;
+  final YearMonth month;
   final bool wide;
 
   /// The donut's side; smaller beside the list on a narrow card.
   final double donutSize;
 
   @override
-  State<CategoryCard> createState() => _CategoryCardState();
+  ConsumerState<CategoryCard> createState() => _CategoryCardState();
 }
 
-class _CategoryCardState extends State<CategoryCard> {
+class _CategoryCardState extends ConsumerState<CategoryCard> {
   CategoryFlow _flow = CategoryFlow.expenses;
+
+  /// The transactions behind [slice].
+  void _open(CategorySlice slice) {
+    final current = YearMonth.of(ref.read(clockProvider)());
+    final category = slice.category;
+    final query = TransactionsQuery(
+      month: widget.month,
+      categoryId: slice.kind == CategorySliceKind.category
+          ? category?.id
+          : null,
+      kind: slice.kind == CategorySliceKind.category
+          ? null
+          : switch (_flow) {
+              CategoryFlow.expenses => TransactionKind.expense,
+              CategoryFlow.income => TransactionKind.income,
+            },
+    );
+    context.go(query.location(current));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,13 +127,16 @@ class _CategoryCardState extends State<CategoryCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final (i, s) in slices.indexed) ...[
-            if (i > 0) const SizedBox(height: MonthraSpacing.x3),
-            _SliceRow(
-              slice: s,
-              color: colorOf(i, s),
-              name: _name(l10n, s),
-              currency: currency,
-              share: format.percent(s.amount / total),
+            if (i > 0) const SizedBox(height: MonthraSpacing.x1),
+            TappableRow(
+              onPressed: () => _open(s),
+              child: _SliceRow(
+                slice: s,
+                color: colorOf(i, s),
+                name: _name(l10n, s),
+                currency: currency,
+                share: format.percent(s.amount / total),
+              ),
             ),
           ],
         ],

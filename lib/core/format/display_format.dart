@@ -38,6 +38,16 @@ final class DisplayFormat {
   /// `23 de nov. de 2026`.
   String day(DateTime day) => DateFormat.yMMMd(_tag).format(day);
 
+  /// `qua., 3 de dez.`, a list's day heading; with the year
+  /// (`qua., 3 de dez. de 2025`) when [withYear].
+  String weekdayDay(DateTime day, {bool withYear = false}) =>
+      toBeginningOfSentenceCase(
+        (withYear ? DateFormat.yMMMEd(_tag) : DateFormat.MMMEd(_tag)).format(
+          day,
+        ),
+        _tag,
+      );
+
   /// `18%` (`18 %` in es-ES) for a share from 0 to 1.
   String percent(double share) =>
       NumberFormat.percentPattern(_tag).format(share);

@@ -2002,5 +2002,552 @@
         "type": "String"
       }
     }
+  },
+  "errorFieldOutOfRange": "Out of the allowed range.",
+  "@errorFieldOutOfRange": {
+    "description": "A field error: the value is outside the bounds the server takes (a date, an invoice month)."
+  },
+  "errorFieldArchived": "Archived: pick another one.",
+  "@errorFieldArchived": {
+    "description": "A field error: the account picked is archived."
+  },
+  "errorFieldKindMismatch": "Of another type: pick another one.",
+  "@errorFieldKindMismatch": {
+    "description": "A field error: the category picked is of another type (income for an expense)."
+  },
+  "tagsLabel": "Tags",
+  "@tagsLabel": {
+    "description": "Label of the tags field."
+  },
+  "tagsPlaceholder": "Add a tag",
+  "@tagsPlaceholder": {
+    "description": "Placeholder of the tags input."
+  },
+  "tagsHelp": "Enter or a comma adds it. Up to {max} tags.",
+  "@tagsHelp": {
+    "description": "Help under the tags input.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsFull": "Limit of {max} tags reached",
+  "@tagsFull": {
+    "description": "Placeholder of the tags input once it holds the most tags.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "tagsRemove": "Remove tag {tag}",
+  "@tagsRemove": {
+    "description": "Accessible name of a chosen tag, a button that removes it.",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsAdd": "Add tag {tag}",
+  "@tagsAdd": {
+    "description": "Accessible name of a suggested tag, a button that adds it.",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsSuggested": "Your tags",
+  "@tagsSuggested": {
+    "description": "Title above the suggested tags (the ones the person already uses)."
+  },
+  "dayToday": "Today",
+  "@dayToday": {
+    "description": "A list heading for the current day."
+  },
+  "dayYesterday": "Yesterday",
+  "@dayYesterday": {
+    "description": "A list heading for the day before today."
+  },
+  "dayTomorrow": "Tomorrow",
+  "@dayTomorrow": {
+    "description": "A list heading for the day after today."
+  },
+  "navTransactions": "Transactions",
+  "@navTransactions": {
+    "description": "Menu entry and title of the transactions page."
+  },
+  "shellNewTransaction": "New transaction",
+  "@shellNewTransaction": {
+    "description": "The button that opens the form of a new transaction (the phone bar, the sidebar, the transactions page)."
+  },
+  "transactionKind": "{kind, select, expense{Expense} income{Income} transfer{Transfer} other{Transaction}}",
+  "@transactionKind": {
+    "description": "The type of one transaction.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionKindPlural": "{kind, select, expense{Expenses} income{Income} transfer{Transfers} other{All}}",
+  "@transactionKindPlural": {
+    "description": "A type of transaction as a filter (\"other\" is every type).",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsSearch": "Search descriptions",
+  "@transactionsSearch": {
+    "description": "Accessible name and placeholder of the search field of the transactions page."
+  },
+  "transactionsClearSearch": "Clear search",
+  "@transactionsClearSearch": {
+    "description": "Accessible name of the button that empties the search field."
+  },
+  "transactionsFilters": "Filters",
+  "@transactionsFilters": {
+    "description": "The button that opens the filters, and the filters sheet title."
+  },
+  "transactionsFiltersActive": "{count, plural, =0{Filters} =1{Filters, 1 on} other{Filters, {count} on}}",
+  "@transactionsFiltersActive": {
+    "description": "Accessible name of the filters button with how many filters are on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionsFilterKind": "Type",
+  "@transactionsFilterKind": {
+    "description": "Label of the type filter."
+  },
+  "transactionsFilterAccount": "Account",
+  "@transactionsFilterAccount": {
+    "description": "Label of the account filter."
+  },
+  "transactionsFilterAnyAccount": "Any account",
+  "@transactionsFilterAnyAccount": {
+    "description": "The account filter when off."
+  },
+  "transactionsFilterCategory": "Category",
+  "@transactionsFilterCategory": {
+    "description": "Label of the category filter."
+  },
+  "transactionsFilterAnyCategory": "Any category",
+  "@transactionsFilterAnyCategory": {
+    "description": "The category filter when off."
+  },
+  "transactionsFilterNoCategory": "Transfers have no category.",
+  "@transactionsFilterNoCategory": {
+    "description": "Why the category filter is off while the type filter says transfers."
+  },
+  "transactionsFilterTag": "Tag",
+  "@transactionsFilterTag": {
+    "description": "Label of the tag filter."
+  },
+  "transactionsFilterAnyTag": "Any tag",
+  "@transactionsFilterAnyTag": {
+    "description": "The tag filter when off."
+  },
+  "transactionsFilterArchived": "{name} (archived)",
+  "@transactionsFilterArchived": {
+    "description": "An archived account among the filter choices.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsFiltersApply": "Show results",
+  "@transactionsFiltersApply": {
+    "description": "The button that applies the filters."
+  },
+  "transactionsFiltersClear": "Clear filters",
+  "@transactionsFiltersClear": {
+    "description": "The button that turns every filter off."
+  },
+  "transactionsFilterRemove": "Remove filter: {filter}",
+  "@transactionsFilterRemove": {
+    "description": "Accessible name of an active filter chip, a button that turns it off.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsSearchChip": "“{text}”",
+  "@transactionsSearchChip": {
+    "description": "The chip of the text searched for.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsLoading": "Loading transactions",
+  "@transactionsLoading": {
+    "description": "Read while another month or filter loads (the last list stays, dimmed)."
+  },
+  "transactionsLoadError": "Couldn’t load the transactions",
+  "@transactionsLoadError": {
+    "description": "Title of the error state of the transactions page, and the toast of a refresh that failed."
+  },
+  "transactionsLoadMore": "Load more",
+  "@transactionsLoadMore": {
+    "description": "The button at the end of the list that reads the next page."
+  },
+  "transactionsLoadMoreError": "Couldn’t load more transactions.",
+  "@transactionsLoadMoreError": {
+    "description": "Shown above the retry button when the next page failed."
+  },
+  "transactionsEmptyTitle": "Nothing in {month}",
+  "@transactionsEmptyTitle": {
+    "description": "Title of the empty month (the month name, sentence case).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsEmptyMessage": "Record an expense, an income or a transfer and it shows up here.",
+  "@transactionsEmptyMessage": {
+    "description": "Message of the empty month."
+  },
+  "transactionsNoMatchTitle": "Nothing matches",
+  "@transactionsNoMatchTitle": {
+    "description": "Title when the filters leave nothing in the month."
+  },
+  "transactionsNoMatchMessage": "Change or clear the filters, or look at another month.",
+  "@transactionsNoMatchMessage": {
+    "description": "Message when the filters leave nothing in the month."
+  },
+  "transactionsNoAccountsTitle": "Create an account first",
+  "@transactionsNoAccountsTitle": {
+    "description": "Title when there is no account to record a transaction in."
+  },
+  "transactionsNoAccountsMessage": "Every transaction belongs to an account or a wallet.",
+  "@transactionsNoAccountsMessage": {
+    "description": "Message when there is no account to record a transaction in."
+  },
+  "transactionsScheduled": "Scheduled",
+  "@transactionsScheduled": {
+    "description": "Badge of a transaction dated after today."
+  },
+  "transactionsTransferRoute": "{from} → {to}",
+  "@transactionsTransferRoute": {
+    "description": "The accounts of a transfer, from one to the other.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsInstallmentShort": "{number}/{count}",
+  "@transactionsInstallmentShort": {
+    "description": "Which installment a row is, short (\"3/10\").",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionsRepeats": "Repeats",
+  "@transactionsRepeats": {
+    "description": "Detail of a transaction a recurrence created."
+  },
+  "transactionsReceived": "{amount} received",
+  "@transactionsReceived": {
+    "description": "What a transfer between currencies added to its destination.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsUncategorized": "No category",
+  "@transactionsUncategorized": {
+    "description": "Title of an expense or income without description whose category is gone."
+  },
+  "transactionsUnknownAccount": "Account removed",
+  "@transactionsUnknownAccount": {
+    "description": "An account the list no longer knows."
+  },
+  "transactionFormEditTitle": "Edit transaction",
+  "@transactionFormEditTitle": {
+    "description": "Title of the form of an existing transaction."
+  },
+  "transactionFormKind": "Type",
+  "@transactionFormKind": {
+    "description": "Accessible name of the type options of a new transaction."
+  },
+  "transactionFormAmount": "Amount",
+  "@transactionFormAmount": {
+    "description": "Label of the amount field."
+  },
+  "transactionFormTotal": "Total amount",
+  "@transactionFormTotal": {
+    "description": "Label of the amount field of a purchase in installments."
+  },
+  "transactionFormDescription": "Description",
+  "@transactionFormDescription": {
+    "description": "Label of the description field."
+  },
+  "transactionFormDescriptionHint": "Optional. What it was, where.",
+  "@transactionFormDescriptionHint": {
+    "description": "Help under the description field."
+  },
+  "transactionFormCategory": "Category",
+  "@transactionFormCategory": {
+    "description": "Label of the category select."
+  },
+  "transactionFormCategoryPlaceholder": "Choose a category",
+  "@transactionFormCategoryPlaceholder": {
+    "description": "The category select before a choice."
+  },
+  "transactionFormNoCategories": "You have no category of this type yet.",
+  "@transactionFormNoCategories": {
+    "description": "Shown instead of the category select when no category has the type."
+  },
+  "transactionFormManageCategories": "Manage categories",
+  "@transactionFormManageCategories": {
+    "description": "Link from the form to the categories page."
+  },
+  "transactionFormAccount": "Account",
+  "@transactionFormAccount": {
+    "description": "Label of the account select."
+  },
+  "transactionFormFromAccount": "From",
+  "@transactionFormFromAccount": {
+    "description": "Label of the account a transfer leaves."
+  },
+  "transactionFormToAccount": "To",
+  "@transactionFormToAccount": {
+    "description": "Label of the account a transfer reaches."
+  },
+  "transactionFormAccountPlaceholder": "Choose an account",
+  "@transactionFormAccountPlaceholder": {
+    "description": "The account select before a choice."
+  },
+  "transactionFormSameAccount": "Choose another account.",
+  "@transactionFormSameAccount": {
+    "description": "Error when a transfer goes to the account it leaves."
+  },
+  "transactionFormToAmount": "Amount received",
+  "@transactionFormToAmount": {
+    "description": "Label of what a transfer between currencies adds to its destination."
+  },
+  "transactionFormToAmountHint": "The accounts use different currencies: enter what arrived.",
+  "@transactionFormToAmountHint": {
+    "description": "Help under the amount received."
+  },
+  "transactionFormDate": "Date",
+  "@transactionFormDate": {
+    "description": "Label of the date field."
+  },
+  "transactionFormInstallments": "Installments",
+  "@transactionFormInstallments": {
+    "description": "Label of the installments select of a new expense."
+  },
+  "transactionFormInstallmentsOne": "Paid at once",
+  "@transactionFormInstallmentsOne": {
+    "description": "The installments option of a purchase not split."
+  },
+  "transactionFormInstallmentsCount": "{count} installments",
+  "@transactionFormInstallmentsCount": {
+    "description": "An installments option.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionFormPlanEven": "{count} installments of {each}",
+  "@transactionFormPlanEven": {
+    "description": "Preview of a purchase split evenly.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "each": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionFormPlanUneven": "The 1st of {first}, then {rest} of {each}",
+  "@transactionFormPlanUneven": {
+    "description": "Preview of a purchase whose first installment takes the leftover cents.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "int"
+      },
+      "each": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionFormPlanLast": "The last one on {date}.",
+  "@transactionFormPlanLast": {
+    "description": "When the last installment falls.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionFormPlanTooSmall": "The amount must have at least one cent per installment.",
+  "@transactionFormPlanTooSmall": {
+    "description": "Error when the total is smaller than the number of installments."
+  },
+  "transactionFormInvoice": "Invoice",
+  "@transactionFormInvoice": {
+    "description": "Label of the card invoice select."
+  },
+  "transactionFormFirstInvoice": "First invoice",
+  "@transactionFormFirstInvoice": {
+    "description": "Label of the card invoice select of a purchase in installments."
+  },
+  "transactionFormInvoiceHint": "Picked by the date. Change it if the bank put it in another one.",
+  "@transactionFormInvoiceHint": {
+    "description": "Help under the card invoice select."
+  },
+  "transactionFormToInvoice": "Invoice paid",
+  "@transactionFormToInvoice": {
+    "description": "Label of the invoice a transfer to a card pays."
+  },
+  "transactionFormToInvoiceHint": "The last one closed by the date, unless you choose another.",
+  "@transactionFormToInvoiceHint": {
+    "description": "Help under the invoice a transfer to a card pays."
+  },
+  "transactionFormInstallmentOf": "Installment {number} of {count}",
+  "@transactionFormInstallmentOf": {
+    "description": "Banner of an installment being edited.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionFormInstallmentHint": "When you save, you choose which installments change.",
+  "@transactionFormInstallmentHint": {
+    "description": "Under the installment banner."
+  },
+  "transactionFormRecurring": "A repeating transaction",
+  "@transactionFormRecurring": {
+    "description": "Banner of an occurrence of a recurrence being edited."
+  },
+  "transactionFormRecurringHint": "When you save, you choose which occurrences change.",
+  "@transactionFormRecurringHint": {
+    "description": "Under the recurrence banner."
+  },
+  "transactionFormImported": "Imported from your bank: the amount and the date stay as the bank sent them.",
+  "@transactionFormImported": {
+    "description": "Banner of a transaction imported through Open Finance."
+  },
+  "transactionFormKindFixed": "A transaction’s type can’t change.",
+  "@transactionFormKindFixed": {
+    "description": "Under the type of a transaction being edited."
+  },
+  "transactionFormCreate": "Add transaction",
+  "@transactionFormCreate": {
+    "description": "The button that creates the transaction."
+  },
+  "transactionFormSave": "Save",
+  "@transactionFormSave": {
+    "description": "The button that saves the changes."
+  },
+  "transactionFormDelete": "Delete transaction",
+  "@transactionFormDelete": {
+    "description": "The button that deletes the transaction."
+  },
+  "transactionFormNoAccounts": "Create an account to record transactions in it.",
+  "@transactionFormNoAccounts": {
+    "description": "The form when there is no open account."
+  },
+  "transactionCreated": "Transaction added",
+  "@transactionCreated": {
+    "description": "Toast after a transaction is created."
+  },
+  "transactionCreatedInstallments": "Purchase added in {count} installments",
+  "@transactionCreatedInstallments": {
+    "description": "Toast after a purchase in installments is created.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionSaved": "Transaction saved",
+  "@transactionSaved": {
+    "description": "Toast after a transaction is changed."
+  },
+  "transactionDeleted": "Transaction deleted",
+  "@transactionDeleted": {
+    "description": "Toast after a transaction is deleted."
+  },
+  "transactionDeleteTitle": "Delete this transaction?",
+  "@transactionDeleteTitle": {
+    "description": "Title of the question before deleting a transaction."
+  },
+  "transactionDeleteMessage": "Balances and invoices are worked out again without it.",
+  "@transactionDeleteMessage": {
+    "description": "Message of the question before deleting a transaction."
+  },
+  "transactionDeleteConfirm": "Delete",
+  "@transactionDeleteConfirm": {
+    "description": "The button that confirms a deletion."
+  },
+  "transactionScopeEditTitle": "Which ones change?",
+  "@transactionScopeEditTitle": {
+    "description": "Title of the question of how far a change to a series goes."
+  },
+  "transactionScopeDeleteTitle": "Which ones to delete?",
+  "@transactionScopeDeleteTitle": {
+    "description": "Title of the question of how far a deletion in a series goes."
+  },
+  "transactionScopeInstallment": "This is installment {number} of {count}.",
+  "@transactionScopeInstallment": {
+    "description": "Message of the scope question for an installment.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionScopeRecurring": "This transaction repeats.",
+  "@transactionScopeRecurring": {
+    "description": "Message of the scope question for an occurrence."
+  },
+  "transactionScopeAccountMoves": "A purchase in installments stays on one account: changing it changes every installment.",
+  "@transactionScopeAccountMoves": {
+    "description": "Why moving an installment to another account reaches every installment."
+  },
+  "transactionScope": "{scope, select, this{Only this one} future{This one and the next} all{All of them} other{Only this one}}",
+  "@transactionScope": {
+    "description": "How far a change or a deletion in a series goes.",
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -5,6 +5,7 @@ import 'package:monthra/core/dates/year_month.dart';
 import 'auth_fixtures.dart';
 import 'fake_api.dart';
 import 'finance_fixtures.dart';
+import 'transaction_store.dart';
 
 /// The password [ProfileServer] accepts until it changes.
 const String testPassword = 'correct horse battery';
@@ -71,7 +72,9 @@ List<Map<String, Object?>> defaultSessions() => [
 /// categories: created (`limit_reached` past [maxCategories]), changed,
 /// deleted (one in [categoriesInUse] or [categoriesUsedByRecurrence] is
 /// refused unless `?reassignTo=` names another of its kind, which takes
-/// its records). Anything else is a `404`.
+/// its records). The transactions live in [transactions] (a
+/// [TransactionStore], [demoTransactions] by default). Anything else is a
+/// `404`.
 ///
 /// [hold] makes the next `PATCH` wait for a completer, [holdSummary] the
 /// next summary; [fail] answers the next request to a path with a given
@@ -89,6 +92,7 @@ final class ProfileServer {
       YearMonth to,
     )?
     invoicesFor,
+    this._transactions,
   }) : me = me ?? meJson(),
        invoicesFor = invoicesFor ?? ((_, from, to) => demoInvoices(from, to)),
        sessions = sessions ?? defaultSessions(),
@@ -120,6 +124,14 @@ final class ProfileServer {
     YearMonth to,
   )
   invoicesFor;
+
+  final List<Map<String, Object?>>? _transactions;
+
+  /// The transaction routes and what they keep.
+  late final TransactionStore transactions = TransactionStore(
+    accounts: () => accounts,
+    items: _transactions,
+  );
 
   /// How many accounts a person may hold (the server's cap is 100).
   int maxAccounts = 100;
@@ -527,6 +539,7 @@ final class ProfileServer {
     final body = r.data is Map
         ? r.data! as Map<String, Object?>
         : const <String, Object?>{};
+    if (await transactions.handle(r, body) case final reply?) return reply;
     switch ((r.method, r.path)) {
       case ('GET', '/api/v1/auth/csrf'):
         return Reply.json({'csrfToken': 'csrf'});
