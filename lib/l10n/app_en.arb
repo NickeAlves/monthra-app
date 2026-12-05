@@ -1776,5 +1776,227 @@
   "invoiceCredit": "Credit for the next invoice",
   "@invoiceCredit": {
     "description": "What was paid beyond an invoice's total; the next invoice starts with it."
+  },
+  "navCategories": "Categories",
+  "@navCategories": {
+    "description": "Navigation entry of the categories page."
+  },
+  "categoriesTitle": "Categories",
+  "@categoriesTitle": {
+    "description": "Title of the categories page."
+  },
+  "categoriesDescription": "Sort your expenses and income, each category with an icon and a color.",
+  "@categoriesDescription": {
+    "description": "Description under the categories page title."
+  },
+  "categoriesCount": "{count} of {max} categories",
+  "@categoriesCount": {
+    "description": "How many categories the person holds out of the most allowed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesNew": "New category",
+  "@categoriesNew": {
+    "description": "Button that opens the form of a new category."
+  },
+  "categoriesExpenses": "Expenses",
+  "@categoriesExpenses": {
+    "description": "Title of the section listing the expense categories."
+  },
+  "categoriesIncome": "Income",
+  "@categoriesIncome": {
+    "description": "Title of the section listing the income categories."
+  },
+  "categoriesNoExpense": "No expense categories.",
+  "@categoriesNoExpense": {
+    "description": "Shown in the expenses section when it has no category."
+  },
+  "categoriesNoIncome": "No income categories.",
+  "@categoriesNoIncome": {
+    "description": "Shown in the income section when it has no category."
+  },
+  "categoriesEmptyTitle": "No categories",
+  "@categoriesEmptyTitle": {
+    "description": "Title of the empty categories page."
+  },
+  "categoriesEmptyMessage": "Create categories to sort your expenses and income.",
+  "@categoriesEmptyMessage": {
+    "description": "Message of the empty categories page."
+  },
+  "categoriesCreateFirst": "Create category",
+  "@categoriesCreateFirst": {
+    "description": "Button of the empty categories page."
+  },
+  "categoriesLoadError": "Couldn't load your categories",
+  "@categoriesLoadError": {
+    "description": "Title shown when the categories could not be read."
+  },
+  "categoriesLoading": "Loading the categories",
+  "@categoriesLoading": {
+    "description": "Read by screen readers while the categories load."
+  },
+  "categoriesLimitReached": "You've reached the limit of {max} categories. Delete one to create another.",
+  "@categoriesLimitReached": {
+    "description": "Shown when the person holds the most categories allowed.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryKindExpense": "Expense",
+  "@categoryKindExpense": {
+    "description": "A category that sorts expenses."
+  },
+  "categoryKindIncome": "Income",
+  "@categoryKindIncome": {
+    "description": "A category that sorts income."
+  },
+  "categoryFormNewDescription": "Choose a name, an icon and a color.",
+  "@categoryFormNewDescription": {
+    "description": "Description of the new category form."
+  },
+  "categoryFormEditTitle": "Edit category",
+  "@categoryFormEditTitle": {
+    "description": "Title of the form that changes a category."
+  },
+  "categoryFormName": "Name",
+  "@categoryFormName": {
+    "description": "Label of the category name field."
+  },
+  "categoryFormKind": "Type",
+  "@categoryFormKind": {
+    "description": "Label of the expense/income choice of a new category."
+  },
+  "categoryFormKindFixed": "A category's type can't change.",
+  "@categoryFormKindFixed": {
+    "description": "Shown under the type of a category being changed."
+  },
+  "categoryFormIcon": "Icon",
+  "@categoryFormIcon": {
+    "description": "Label of the category icon."
+  },
+  "categoryFormChangeIcon": "Change icon",
+  "@categoryFormChangeIcon": {
+    "description": "Button that opens the icon picker."
+  },
+  "categoryFormColor": "Color",
+  "@categoryFormColor": {
+    "description": "Label of the category colors."
+  },
+  "categoryFormDefaultHint": "Default categories are named in the app's language until renamed; a name you give stays the same in every language.",
+  "@categoryFormDefaultHint": {
+    "description": "Shown under the name of a default category (the API does not tell whether it was renamed, so it fits both)."
+  },
+  "categoryFormCreate": "Create category",
+  "@categoryFormCreate": {
+    "description": "Button that creates the category."
+  },
+  "categoryFormSave": "Save",
+  "@categoryFormSave": {
+    "description": "Button that saves the category changes."
+  },
+  "categoryFormCreated": "Category created",
+  "@categoryFormCreated": {
+    "description": "Toast after a category was created."
+  },
+  "categoryFormSaved": "Category saved",
+  "@categoryFormSaved": {
+    "description": "Toast after a category was changed."
+  },
+  "categoryFormDelete": "Delete category",
+  "@categoryFormDelete": {
+    "description": "Button in the form that deletes the category."
+  },
+  "categoryDeleteTitle": "Delete this category?",
+  "@categoryDeleteTitle": {
+    "description": "Title of the dialog confirming a deletion."
+  },
+  "categoryDeleteMessage": "It's deleted for good, together with its budgets in every month.",
+  "@categoryDeleteMessage": {
+    "description": "Message of the dialog confirming a deletion."
+  },
+  "categoryDeleteConfirm": "Delete",
+  "@categoryDeleteConfirm": {
+    "description": "Confirm button of the deletion dialog."
+  },
+  "categoryDeletedToast": "Category deleted",
+  "@categoryDeletedToast": {
+    "description": "Toast after a category was deleted."
+  },
+  "categoryReassignTitle": "Move its records",
+  "@categoryReassignTitle": {
+    "description": "Title of the step that moves the records of a category in use before deleting it."
+  },
+  "categoryReassignMessage": "“{name}” has transactions or recurrences. Choose the category that takes them; then “{name}” is deleted with its budgets.",
+  "@categoryReassignMessage": {
+    "description": "Explains why a category in use needs another one before it is deleted.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryReassignTarget": "Move to",
+  "@categoryReassignTarget": {
+    "description": "Label of the category that takes the records."
+  },
+  "categoryReassignPlaceholder": "Choose a category",
+  "@categoryReassignPlaceholder": {
+    "description": "Placeholder of the target category select."
+  },
+  "categoryReassignConfirm": "Move and delete",
+  "@categoryReassignConfirm": {
+    "description": "Button that moves the records and deletes the category."
+  },
+  "categoryReassignNoTarget": "{kind, select, income{There is no other income category to take them. Create one first.} other{There is no other expense category to take them. Create one first.}}",
+  "@categoryReassignNoTarget": {
+    "description": "Shown when a category in use has no other category of its kind (income or expense) to take its records.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryReassignGone": "The category you chose no longer exists. Choose another one.",
+  "@categoryReassignGone": {
+    "description": "Shown when the target category was deleted meanwhile."
+  },
+  "categoryIconPickerTitle": "Choose an icon",
+  "@categoryIconPickerTitle": {
+    "description": "Title of the icon picker."
+  },
+  "categoryIconGroup": "{group, select, home{Home} food{Food and drink} transport{Transport} health{Health and care} leisure{Leisure} shopping{Shopping} work{Work and study} finance{Money} other{Other}}",
+  "@categoryIconGroup": {
+    "description": "Title of a theme of the icon picker (home, food, ...).",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryIconName": "{name, select, house{House} sofa{Sofa} lamp{Lamp} bed{Bed} key_round{Key} hammer{Hammer} wrench{Wrench} plug{Plug} droplets{Water drops} flame{Flame} wifi{Wi-Fi} zap{Lightning bolt} shopping_cart{Shopping cart} utensils{Cutlery} coffee{Coffee} pizza{Pizza} apple{Apple} beer{Beer} wine{Wine} croissant{Croissant} car{Car} bus{Bus} train_front{Train} bike{Bicycle} fuel{Fuel pump} plane{Plane} ship{Ship} square_parking{Parking} heart_pulse{Heartbeat} pill{Pill} stethoscope{Stethoscope} dumbbell{Dumbbell} sparkles{Sparkles} scissors{Scissors} baby{Baby} party_popper{Party} film{Film} music{Music} gamepad_2{Game controller} ticket{Ticket} book_open{Book} tv{TV} palette{Paint palette} camera{Camera} shopping_bag{Shopping bag} shirt{Shirt} gift{Gift} smartphone{Phone} watch{Watch} gem{Gem} briefcase{Briefcase} laptop{Laptop} graduation_cap{Graduation cap} pencil{Pencil} building_2{Office building} landmark{Bank building} wallet{Wallet} piggy_bank{Piggy bank} credit_card{Credit card} banknote{Banknote} coins{Coins} trending_up{Rising chart} receipt{Receipt} percent{Percent} rotate_ccw{Arrow turning back} hand_heart{Hand with a heart} circle_plus{Plus sign} paw_print{Paw print} repeat{Repeat} circle_ellipsis{Ellipsis} tag{Tag} globe{Globe} heart{Heart} star{Star} users{People} leaf{Leaf} other{Icon}}",
+  "@categoryIconName": {
+    "description": "Accessible name of a category icon (a Lucide name, hyphens as underscores).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryColorName": "{color, select, red{Red} orange{Orange} amber{Amber} brown{Brown} yellow{Yellow} lime{Lime} green{Green} emerald{Emerald} forest{Forest green} teal{Teal} cyan{Cyan} sky{Sky blue} blue{Blue} indigo{Indigo} violet{Violet} purple{Purple} fuchsia{Fuchsia} pink{Pink} rose{Raspberry} slate{Slate} stone{Stone} gray{Gray} other{Custom color}}",
+  "@categoryColorName": {
+    "description": "Accessible name of a category color.",
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
   }
 }

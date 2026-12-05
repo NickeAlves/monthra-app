@@ -2336,6 +2336,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit for the next invoice'**
   String get invoiceCredit;
+
+  /// Navigation entry of the categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get navCategories;
+
+  /// Title of the categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// Description under the categories page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort your expenses and income, each category with an icon and a color.'**
+  String get categoriesDescription;
+
+  /// How many categories the person holds out of the most allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} categories'**
+  String categoriesCount(int count, int max);
+
+  /// Button that opens the form of a new category.
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get categoriesNew;
+
+  /// Title of the section listing the expense categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get categoriesExpenses;
+
+  /// Title of the section listing the income categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get categoriesIncome;
+
+  /// Shown in the expenses section when it has no category.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense categories.'**
+  String get categoriesNoExpense;
+
+  /// Shown in the income section when it has no category.
+  ///
+  /// In en, this message translates to:
+  /// **'No income categories.'**
+  String get categoriesNoIncome;
+
+  /// Title of the empty categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories'**
+  String get categoriesEmptyTitle;
+
+  /// Message of the empty categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Create categories to sort your expenses and income.'**
+  String get categoriesEmptyMessage;
+
+  /// Button of the empty categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Create category'**
+  String get categoriesCreateFirst;
+
+  /// Title shown when the categories could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your categories'**
+  String get categoriesLoadError;
+
+  /// Read by screen readers while the categories load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the categories'**
+  String get categoriesLoading;
+
+  /// Shown when the person holds the most categories allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit of {max} categories. Delete one to create another.'**
+  String categoriesLimitReached(int max);
+
+  /// A category that sorts expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get categoryKindExpense;
+
+  /// A category that sorts income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get categoryKindIncome;
+
+  /// Description of the new category form.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a name, an icon and a color.'**
+  String get categoryFormNewDescription;
+
+  /// Title of the form that changes a category.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get categoryFormEditTitle;
+
+  /// Label of the category name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get categoryFormName;
+
+  /// Label of the expense/income choice of a new category.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get categoryFormKind;
+
+  /// Shown under the type of a category being changed.
+  ///
+  /// In en, this message translates to:
+  /// **'A category\'s type can\'t change.'**
+  String get categoryFormKindFixed;
+
+  /// Label of the category icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get categoryFormIcon;
+
+  /// Button that opens the icon picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Change icon'**
+  String get categoryFormChangeIcon;
+
+  /// Label of the category colors.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get categoryFormColor;
+
+  /// Shown under the name of a default category (the API does not tell whether it was renamed, so it fits both).
+  ///
+  /// In en, this message translates to:
+  /// **'Default categories are named in the app\'s language until renamed; a name you give stays the same in every language.'**
+  String get categoryFormDefaultHint;
+
+  /// Button that creates the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Create category'**
+  String get categoryFormCreate;
+
+  /// Button that saves the category changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get categoryFormSave;
+
+  /// Toast after a category was created.
+  ///
+  /// In en, this message translates to:
+  /// **'Category created'**
+  String get categoryFormCreated;
+
+  /// Toast after a category was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Category saved'**
+  String get categoryFormSaved;
+
+  /// Button in the form that deletes the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category'**
+  String get categoryFormDelete;
+
+  /// Title of the dialog confirming a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this category?'**
+  String get categoryDeleteTitle;
+
+  /// Message of the dialog confirming a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s deleted for good, together with its budgets in every month.'**
+  String get categoryDeleteMessage;
+
+  /// Confirm button of the deletion dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get categoryDeleteConfirm;
+
+  /// Toast after a category was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Category deleted'**
+  String get categoryDeletedToast;
+
+  /// Title of the step that moves the records of a category in use before deleting it.
+  ///
+  /// In en, this message translates to:
+  /// **'Move its records'**
+  String get categoryReassignTitle;
+
+  /// Explains why a category in use needs another one before it is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” has transactions or recurrences. Choose the category that takes them; then “{name}” is deleted with its budgets.'**
+  String categoryReassignMessage(String name);
+
+  /// Label of the category that takes the records.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to'**
+  String get categoryReassignTarget;
+
+  /// Placeholder of the target category select.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get categoryReassignPlaceholder;
+
+  /// Button that moves the records and deletes the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and delete'**
+  String get categoryReassignConfirm;
+
+  /// Shown when a category in use has no other category of its kind (income or expense) to take its records.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, income{There is no other income category to take them. Create one first.} other{There is no other expense category to take them. Create one first.}}'**
+  String categoryReassignNoTarget(String kind);
+
+  /// Shown when the target category was deleted meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'The category you chose no longer exists. Choose another one.'**
+  String get categoryReassignGone;
+
+  /// Title of the icon picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon'**
+  String get categoryIconPickerTitle;
+
+  /// Title of a theme of the icon picker (home, food, ...).
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, home{Home} food{Food and drink} transport{Transport} health{Health and care} leisure{Leisure} shopping{Shopping} work{Work and study} finance{Money} other{Other}}'**
+  String categoryIconGroup(String group);
+
+  /// Accessible name of a category icon (a Lucide name, hyphens as underscores).
+  ///
+  /// In en, this message translates to:
+  /// **'{name, select, house{House} sofa{Sofa} lamp{Lamp} bed{Bed} key_round{Key} hammer{Hammer} wrench{Wrench} plug{Plug} droplets{Water drops} flame{Flame} wifi{Wi-Fi} zap{Lightning bolt} shopping_cart{Shopping cart} utensils{Cutlery} coffee{Coffee} pizza{Pizza} apple{Apple} beer{Beer} wine{Wine} croissant{Croissant} car{Car} bus{Bus} train_front{Train} bike{Bicycle} fuel{Fuel pump} plane{Plane} ship{Ship} square_parking{Parking} heart_pulse{Heartbeat} pill{Pill} stethoscope{Stethoscope} dumbbell{Dumbbell} sparkles{Sparkles} scissors{Scissors} baby{Baby} party_popper{Party} film{Film} music{Music} gamepad_2{Game controller} ticket{Ticket} book_open{Book} tv{TV} palette{Paint palette} camera{Camera} shopping_bag{Shopping bag} shirt{Shirt} gift{Gift} smartphone{Phone} watch{Watch} gem{Gem} briefcase{Briefcase} laptop{Laptop} graduation_cap{Graduation cap} pencil{Pencil} building_2{Office building} landmark{Bank building} wallet{Wallet} piggy_bank{Piggy bank} credit_card{Credit card} banknote{Banknote} coins{Coins} trending_up{Rising chart} receipt{Receipt} percent{Percent} rotate_ccw{Arrow turning back} hand_heart{Hand with a heart} circle_plus{Plus sign} paw_print{Paw print} repeat{Repeat} circle_ellipsis{Ellipsis} tag{Tag} globe{Globe} heart{Heart} star{Star} users{People} leaf{Leaf} other{Icon}}'**
+  String categoryIconName(String name);
+
+  /// Accessible name of a category color.
+  ///
+  /// In en, this message translates to:
+  /// **'{color, select, red{Red} orange{Orange} amber{Amber} brown{Brown} yellow{Yellow} lime{Lime} green{Green} emerald{Emerald} forest{Forest green} teal{Teal} cyan{Cyan} sky{Sky blue} blue{Blue} indigo{Indigo} violet{Violet} purple{Purple} fuchsia{Fuchsia} pink{Pink} rose{Raspberry} slate{Slate} stone{Stone} gray{Gray} other{Custom color}}'**
+  String categoryColorName(String color);
 }
 
 class _AppLocalizationsDelegate

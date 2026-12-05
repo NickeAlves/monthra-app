@@ -1294,4 +1294,283 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceCredit => 'Credit for the next invoice';
+
+  @override
+  String get navCategories => 'Categories';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get categoriesDescription =>
+      'Sort your expenses and income, each category with an icon and a color.';
+
+  @override
+  String categoriesCount(int count, int max) {
+    return '$count of $max categories';
+  }
+
+  @override
+  String get categoriesNew => 'New category';
+
+  @override
+  String get categoriesExpenses => 'Expenses';
+
+  @override
+  String get categoriesIncome => 'Income';
+
+  @override
+  String get categoriesNoExpense => 'No expense categories.';
+
+  @override
+  String get categoriesNoIncome => 'No income categories.';
+
+  @override
+  String get categoriesEmptyTitle => 'No categories';
+
+  @override
+  String get categoriesEmptyMessage =>
+      'Create categories to sort your expenses and income.';
+
+  @override
+  String get categoriesCreateFirst => 'Create category';
+
+  @override
+  String get categoriesLoadError => 'Couldn\'t load your categories';
+
+  @override
+  String get categoriesLoading => 'Loading the categories';
+
+  @override
+  String categoriesLimitReached(int max) {
+    return 'You\'ve reached the limit of $max categories. Delete one to create another.';
+  }
+
+  @override
+  String get categoryKindExpense => 'Expense';
+
+  @override
+  String get categoryKindIncome => 'Income';
+
+  @override
+  String get categoryFormNewDescription =>
+      'Choose a name, an icon and a color.';
+
+  @override
+  String get categoryFormEditTitle => 'Edit category';
+
+  @override
+  String get categoryFormName => 'Name';
+
+  @override
+  String get categoryFormKind => 'Type';
+
+  @override
+  String get categoryFormKindFixed => 'A category\'s type can\'t change.';
+
+  @override
+  String get categoryFormIcon => 'Icon';
+
+  @override
+  String get categoryFormChangeIcon => 'Change icon';
+
+  @override
+  String get categoryFormColor => 'Color';
+
+  @override
+  String get categoryFormDefaultHint =>
+      'Default categories are named in the app\'s language until renamed; a name you give stays the same in every language.';
+
+  @override
+  String get categoryFormCreate => 'Create category';
+
+  @override
+  String get categoryFormSave => 'Save';
+
+  @override
+  String get categoryFormCreated => 'Category created';
+
+  @override
+  String get categoryFormSaved => 'Category saved';
+
+  @override
+  String get categoryFormDelete => 'Delete category';
+
+  @override
+  String get categoryDeleteTitle => 'Delete this category?';
+
+  @override
+  String get categoryDeleteMessage =>
+      'It\'s deleted for good, together with its budgets in every month.';
+
+  @override
+  String get categoryDeleteConfirm => 'Delete';
+
+  @override
+  String get categoryDeletedToast => 'Category deleted';
+
+  @override
+  String get categoryReassignTitle => 'Move its records';
+
+  @override
+  String categoryReassignMessage(String name) {
+    return '“$name” has transactions or recurrences. Choose the category that takes them; then “$name” is deleted with its budgets.';
+  }
+
+  @override
+  String get categoryReassignTarget => 'Move to';
+
+  @override
+  String get categoryReassignPlaceholder => 'Choose a category';
+
+  @override
+  String get categoryReassignConfirm => 'Move and delete';
+
+  @override
+  String categoryReassignNoTarget(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'income':
+          'There is no other income category to take them. Create one first.',
+      'other':
+          'There is no other expense category to take them. Create one first.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryReassignGone =>
+      'The category you chose no longer exists. Choose another one.';
+
+  @override
+  String get categoryIconPickerTitle => 'Choose an icon';
+
+  @override
+  String categoryIconGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'home': 'Home',
+      'food': 'Food and drink',
+      'transport': 'Transport',
+      'health': 'Health and care',
+      'leisure': 'Leisure',
+      'shopping': 'Shopping',
+      'work': 'Work and study',
+      'finance': 'Money',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String categoryIconName(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'house': 'House',
+      'sofa': 'Sofa',
+      'lamp': 'Lamp',
+      'bed': 'Bed',
+      'key_round': 'Key',
+      'hammer': 'Hammer',
+      'wrench': 'Wrench',
+      'plug': 'Plug',
+      'droplets': 'Water drops',
+      'flame': 'Flame',
+      'wifi': 'Wi-Fi',
+      'zap': 'Lightning bolt',
+      'shopping_cart': 'Shopping cart',
+      'utensils': 'Cutlery',
+      'coffee': 'Coffee',
+      'pizza': 'Pizza',
+      'apple': 'Apple',
+      'beer': 'Beer',
+      'wine': 'Wine',
+      'croissant': 'Croissant',
+      'car': 'Car',
+      'bus': 'Bus',
+      'train_front': 'Train',
+      'bike': 'Bicycle',
+      'fuel': 'Fuel pump',
+      'plane': 'Plane',
+      'ship': 'Ship',
+      'square_parking': 'Parking',
+      'heart_pulse': 'Heartbeat',
+      'pill': 'Pill',
+      'stethoscope': 'Stethoscope',
+      'dumbbell': 'Dumbbell',
+      'sparkles': 'Sparkles',
+      'scissors': 'Scissors',
+      'baby': 'Baby',
+      'party_popper': 'Party',
+      'film': 'Film',
+      'music': 'Music',
+      'gamepad_2': 'Game controller',
+      'ticket': 'Ticket',
+      'book_open': 'Book',
+      'tv': 'TV',
+      'palette': 'Paint palette',
+      'camera': 'Camera',
+      'shopping_bag': 'Shopping bag',
+      'shirt': 'Shirt',
+      'gift': 'Gift',
+      'smartphone': 'Phone',
+      'watch': 'Watch',
+      'gem': 'Gem',
+      'briefcase': 'Briefcase',
+      'laptop': 'Laptop',
+      'graduation_cap': 'Graduation cap',
+      'pencil': 'Pencil',
+      'building_2': 'Office building',
+      'landmark': 'Bank building',
+      'wallet': 'Wallet',
+      'piggy_bank': 'Piggy bank',
+      'credit_card': 'Credit card',
+      'banknote': 'Banknote',
+      'coins': 'Coins',
+      'trending_up': 'Rising chart',
+      'receipt': 'Receipt',
+      'percent': 'Percent',
+      'rotate_ccw': 'Arrow turning back',
+      'hand_heart': 'Hand with a heart',
+      'circle_plus': 'Plus sign',
+      'paw_print': 'Paw print',
+      'repeat': 'Repeat',
+      'circle_ellipsis': 'Ellipsis',
+      'tag': 'Tag',
+      'globe': 'Globe',
+      'heart': 'Heart',
+      'star': 'Star',
+      'users': 'People',
+      'leaf': 'Leaf',
+      'other': 'Icon',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String categoryColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'red': 'Red',
+      'orange': 'Orange',
+      'amber': 'Amber',
+      'brown': 'Brown',
+      'yellow': 'Yellow',
+      'lime': 'Lime',
+      'green': 'Green',
+      'emerald': 'Emerald',
+      'forest': 'Forest green',
+      'teal': 'Teal',
+      'cyan': 'Cyan',
+      'sky': 'Sky blue',
+      'blue': 'Blue',
+      'indigo': 'Indigo',
+      'violet': 'Violet',
+      'purple': 'Purple',
+      'fuchsia': 'Fuchsia',
+      'pink': 'Pink',
+      'rose': 'Raspberry',
+      'slate': 'Slate',
+      'stone': 'Stone',
+      'gray': 'Gray',
+      'other': 'Custom color',
+    });
+    return '$_temp0';
+  }
 }

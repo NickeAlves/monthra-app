@@ -18,6 +18,7 @@ abstract final class AppRoutes {
 
   /// The page of account [id].
   static String account(String id) => '$accounts/${Uri.encodeComponent(id)}';
+  static const categories = '/categories';
   static const settings = '/settings';
   static const settingsPassword = '/settings/password';
   static const settingsMfaEnable = '/settings/mfa/enable';

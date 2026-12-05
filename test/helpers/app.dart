@@ -17,6 +17,7 @@ import 'package:monthra/features/auth/application/auth_controller.dart';
 import 'package:monthra/features/auth/captcha/captcha_view.dart';
 import 'package:monthra/features/auth/data/session_hint.dart';
 import 'package:monthra/features/auth/presentation/auth_layout.dart';
+import 'package:monthra/features/categories/presentation/categories_page.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
 import 'package:monthra/features/settings/preferences/application/preferences_providers.dart';
 import 'package:monthra/features/settings/preferences/data/preferences_store.dart';
@@ -94,6 +95,7 @@ extension PumpMonthraApp on WidgetTester {
         w is DashboardPage ||
         w is AccountsPage ||
         w is AccountDetailPage ||
+        w is CategoriesPage ||
         w is SettingsPage ||
         w is NotFoundPage ||
         w is DesignSystemCatalog ||

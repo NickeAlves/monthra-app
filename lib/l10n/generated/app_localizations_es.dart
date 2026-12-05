@@ -1304,4 +1304,283 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceCredit => 'Crédito para la siguiente factura';
+
+  @override
+  String get navCategories => 'Categorías';
+
+  @override
+  String get categoriesTitle => 'Categorías';
+
+  @override
+  String get categoriesDescription =>
+      'Organiza tus gastos e ingresos, cada categoría con un icono y un color.';
+
+  @override
+  String categoriesCount(int count, int max) {
+    return '$count de $max categorías';
+  }
+
+  @override
+  String get categoriesNew => 'Nueva categoría';
+
+  @override
+  String get categoriesExpenses => 'Gastos';
+
+  @override
+  String get categoriesIncome => 'Ingresos';
+
+  @override
+  String get categoriesNoExpense => 'Ninguna categoría de gasto.';
+
+  @override
+  String get categoriesNoIncome => 'Ninguna categoría de ingreso.';
+
+  @override
+  String get categoriesEmptyTitle => 'Ninguna categoría';
+
+  @override
+  String get categoriesEmptyMessage =>
+      'Crea categorías para organizar tus gastos e ingresos.';
+
+  @override
+  String get categoriesCreateFirst => 'Crear categoría';
+
+  @override
+  String get categoriesLoadError => 'No se pudieron cargar tus categorías';
+
+  @override
+  String get categoriesLoading => 'Cargando las categorías';
+
+  @override
+  String categoriesLimitReached(int max) {
+    return 'Llegaste al límite de $max categorías. Elimina una para crear otra.';
+  }
+
+  @override
+  String get categoryKindExpense => 'Gasto';
+
+  @override
+  String get categoryKindIncome => 'Ingreso';
+
+  @override
+  String get categoryFormNewDescription =>
+      'Elige un nombre, un icono y un color.';
+
+  @override
+  String get categoryFormEditTitle => 'Editar categoría';
+
+  @override
+  String get categoryFormName => 'Nombre';
+
+  @override
+  String get categoryFormKind => 'Tipo';
+
+  @override
+  String get categoryFormKindFixed => 'El tipo de una categoría no cambia.';
+
+  @override
+  String get categoryFormIcon => 'Icono';
+
+  @override
+  String get categoryFormChangeIcon => 'Cambiar icono';
+
+  @override
+  String get categoryFormColor => 'Color';
+
+  @override
+  String get categoryFormDefaultHint =>
+      'Las categorías predeterminadas siguen el idioma de la app hasta que las renombras; el nombre que les des queda igual en todos los idiomas.';
+
+  @override
+  String get categoryFormCreate => 'Crear categoría';
+
+  @override
+  String get categoryFormSave => 'Guardar';
+
+  @override
+  String get categoryFormCreated => 'Categoría creada';
+
+  @override
+  String get categoryFormSaved => 'Categoría guardada';
+
+  @override
+  String get categoryFormDelete => 'Eliminar categoría';
+
+  @override
+  String get categoryDeleteTitle => '¿Eliminar esta categoría?';
+
+  @override
+  String get categoryDeleteMessage =>
+      'Se eliminará para siempre, junto con sus presupuestos de todos los meses.';
+
+  @override
+  String get categoryDeleteConfirm => 'Eliminar';
+
+  @override
+  String get categoryDeletedToast => 'Categoría eliminada';
+
+  @override
+  String get categoryReassignTitle => 'Mover los movimientos';
+
+  @override
+  String categoryReassignMessage(String name) {
+    return '“$name” tiene movimientos o recurrencias. Elige la categoría que los recibirá; después “$name” se elimina con sus presupuestos.';
+  }
+
+  @override
+  String get categoryReassignTarget => 'Mover a';
+
+  @override
+  String get categoryReassignPlaceholder => 'Elige una categoría';
+
+  @override
+  String get categoryReassignConfirm => 'Mover y eliminar';
+
+  @override
+  String categoryReassignNoTarget(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'income':
+          'No hay otra categoría de ingreso para recibirlos. Crea una primero.',
+      'other':
+          'No hay otra categoría de gasto para recibirlos. Crea una primero.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryReassignGone =>
+      'La categoría elegida ya no existe. Elige otra.';
+
+  @override
+  String get categoryIconPickerTitle => 'Elige un icono';
+
+  @override
+  String categoryIconGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'home': 'Hogar',
+      'food': 'Comida y bebida',
+      'transport': 'Transporte',
+      'health': 'Salud y cuidado',
+      'leisure': 'Ocio',
+      'shopping': 'Compras',
+      'work': 'Trabajo y estudios',
+      'finance': 'Dinero',
+      'other': 'Otros',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String categoryIconName(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'house': 'Casa',
+      'sofa': 'Sofá',
+      'lamp': 'Lámpara',
+      'bed': 'Cama',
+      'key_round': 'Llave',
+      'hammer': 'Martillo',
+      'wrench': 'Llave inglesa',
+      'plug': 'Enchufe',
+      'droplets': 'Gotas de agua',
+      'flame': 'Llama',
+      'wifi': 'Wi-Fi',
+      'zap': 'Rayo',
+      'shopping_cart': 'Carrito de compras',
+      'utensils': 'Cubiertos',
+      'coffee': 'Café',
+      'pizza': 'Pizza',
+      'apple': 'Manzana',
+      'beer': 'Cerveza',
+      'wine': 'Vino',
+      'croissant': 'Cruasán',
+      'car': 'Coche',
+      'bus': 'Autobús',
+      'train_front': 'Tren',
+      'bike': 'Bicicleta',
+      'fuel': 'Surtidor de combustible',
+      'plane': 'Avión',
+      'ship': 'Barco',
+      'square_parking': 'Aparcamiento',
+      'heart_pulse': 'Latidos',
+      'pill': 'Pastilla',
+      'stethoscope': 'Estetoscopio',
+      'dumbbell': 'Mancuerna',
+      'sparkles': 'Destellos',
+      'scissors': 'Tijeras',
+      'baby': 'Bebé',
+      'party_popper': 'Fiesta',
+      'film': 'Película',
+      'music': 'Música',
+      'gamepad_2': 'Mando de videojuegos',
+      'ticket': 'Entrada',
+      'book_open': 'Libro',
+      'tv': 'Televisión',
+      'palette': 'Paleta de pintura',
+      'camera': 'Cámara',
+      'shopping_bag': 'Bolsa de compras',
+      'shirt': 'Camiseta',
+      'gift': 'Regalo',
+      'smartphone': 'Móvil',
+      'watch': 'Reloj',
+      'gem': 'Joya',
+      'briefcase': 'Maletín',
+      'laptop': 'Portátil',
+      'graduation_cap': 'Birrete',
+      'pencil': 'Lápiz',
+      'building_2': 'Edificio de oficinas',
+      'landmark': 'Edificio de banco',
+      'wallet': 'Cartera',
+      'piggy_bank': 'Hucha',
+      'credit_card': 'Tarjeta de crédito',
+      'banknote': 'Billete',
+      'coins': 'Monedas',
+      'trending_up': 'Gráfico al alza',
+      'receipt': 'Recibo',
+      'percent': 'Porcentaje',
+      'rotate_ccw': 'Flecha de vuelta',
+      'hand_heart': 'Mano con corazón',
+      'circle_plus': 'Signo de más',
+      'paw_print': 'Huella de pata',
+      'repeat': 'Repetir',
+      'circle_ellipsis': 'Puntos suspensivos',
+      'tag': 'Etiqueta',
+      'globe': 'Globo',
+      'heart': 'Corazón',
+      'star': 'Estrella',
+      'users': 'Personas',
+      'leaf': 'Hoja',
+      'other': 'Icono',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String categoryColorName(String color) {
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'red': 'Rojo',
+      'orange': 'Naranja',
+      'amber': 'Ámbar',
+      'brown': 'Marrón',
+      'yellow': 'Amarillo',
+      'lime': 'Lima',
+      'green': 'Verde',
+      'emerald': 'Esmeralda',
+      'forest': 'Verde bosque',
+      'teal': 'Verde azulado',
+      'cyan': 'Cian',
+      'sky': 'Azul cielo',
+      'blue': 'Azul',
+      'indigo': 'Índigo',
+      'violet': 'Violeta',
+      'purple': 'Morado',
+      'fuchsia': 'Fucsia',
+      'pink': 'Rosa',
+      'rose': 'Frambuesa',
+      'slate': 'Pizarra',
+      'stone': 'Piedra',
+      'gray': 'Gris',
+      'other': 'Color personalizado',
+    });
+    return '$_temp0';
+  }
 }
