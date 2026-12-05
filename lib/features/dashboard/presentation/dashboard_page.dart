@@ -137,8 +137,9 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         MonthraTapTarget(
           child: ShadIconButton.outline(
             onPressed: state.isLoading ? null : () => _refresh(month),
-            icon: Icon(
+            icon: ButtonIcon(
               LucideIcons.refreshCw300,
+              busy: state.isLoading,
               semanticLabel: l10n.dashboardRefresh,
             ),
           ),

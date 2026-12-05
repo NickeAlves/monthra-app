@@ -49,6 +49,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   late final CaptchaGate _captcha;
 
   bool _busy = false;
+
+  /// Whether the running request is the verification email (its button
+  /// spins), not the sign-in.
+  bool _resending = false;
   ApiException? _error;
   String? _resentTo;
 
@@ -127,7 +131,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   Future<void> _resendVerification() async {
     final email = _email.text.trim();
-    setState(() => _busy = true);
+    setState(() => _busy = _resending = true);
     try {
       await ref.read(authApiProvider).resendVerification(email);
       if (!mounted) return;
@@ -139,7 +143,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) setState(() => _busy = _resending = false);
     }
   }
 
@@ -204,7 +208,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 enabled:
                     !_busy && !_locked.running && !_captcha.waitingForToken,
                 onPressed: _submit,
-                child: ButtonLabel(l10n.authSignInButton),
+                child: ButtonLabel(
+                  l10n.authSignInButton,
+                  busy: _busy && !_resending,
+                ),
               ),
             ),
           ),
@@ -263,7 +270,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       child: ShadButton.outline(
         enabled: !_busy && seconds == 0,
         onPressed: _resendVerification,
-        leading: const Icon(LucideIcons.mail300),
+        leading: ButtonIcon(LucideIcons.mail300, busy: _resending),
         child: ButtonLabel(
           seconds > 0
               ? l10n.authResendIn(seconds)

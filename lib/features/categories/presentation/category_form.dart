@@ -97,6 +97,10 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
   late final _Snapshot _opened = _snapshot();
 
   bool _busy = false;
+
+  /// Whether the running request is the delete (its button spins), not
+  /// the save.
+  bool _deleting = false;
   ApiException? _error;
 
   bool get _editing => _before != null;
@@ -191,14 +195,14 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
     );
     if (!confirmed || !mounted) return;
     setState(() {
-      _busy = true;
+      _busy = _deleting = true;
       _error = null;
     });
     try {
       await ref.read(categoryWritesProvider).delete(before.id);
     } on ApiException catch (e) {
       if (!mounted) return;
-      setState(() => _busy = false);
+      setState(() => _busy = _deleting = false);
       if (e case ApiProblemException(
         code: ProblemCode.categoryInUse || ProblemCode.usedByRecurrence,
       )) {
@@ -215,7 +219,7 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
       }
       return;
     }
-    if (mounted) setState(() => _busy = false);
+    if (mounted) setState(() => _busy = _deleting = false);
     navigator.pop(const CategoryDeleted());
   }
 
@@ -292,6 +296,7 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
             onPressed: _submit,
             child: ButtonLabel(
               _editing ? l10n.categoryFormSave : l10n.categoryFormCreate,
+              busy: _busy && !_deleting,
             ),
           ),
         ),
@@ -365,7 +370,7 @@ class _CategoryFormState extends ConsumerState<CategoryForm> {
                   child: ShadButton.destructive(
                     enabled: !_busy,
                     onPressed: () => unawaited(_delete()),
-                    leading: const Icon(LucideIcons.trash2300),
+                    leading: ButtonIcon(LucideIcons.trash2300, busy: _deleting),
                     child: ButtonLabel(l10n.categoryFormDelete),
                   ),
                 ),

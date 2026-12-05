@@ -146,7 +146,7 @@ class _CategoryReassignFormState extends ConsumerState<CategoryReassignForm> {
           child: ShadButton.destructive(
             enabled: !_busy,
             onPressed: _submit,
-            child: ButtonLabel(l10n.categoryReassignConfirm),
+            child: ButtonLabel(l10n.categoryReassignConfirm, busy: _busy),
           ),
         ),
       ],

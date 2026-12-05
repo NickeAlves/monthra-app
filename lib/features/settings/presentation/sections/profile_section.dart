@@ -143,7 +143,7 @@ class _ProfileSectionState extends ConsumerState<ProfileSection> {
                 child: ShadButton(
                   enabled: _changed && !_busy,
                   onPressed: _save,
-                  child: ButtonLabel(l10n.settingsSaveName),
+                  child: ButtonLabel(l10n.settingsSaveName, busy: _busy),
                 ),
               ),
             ),

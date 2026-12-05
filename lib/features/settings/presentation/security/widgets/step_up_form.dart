@@ -29,6 +29,7 @@ class StepUpForm extends StatefulWidget {
     this.askCode = true,
     this.destructive = false,
     this.busyLabel,
+    this.confirm,
     super.key,
   });
 
@@ -42,6 +43,11 @@ class StepUpForm extends StatefulWidget {
   final Future<void> Function(String password, String code) onSubmit;
   final bool askCode;
   final bool destructive;
+
+  /// A last question asked once the fields are valid, before anything is
+  /// sent (and before the button spins: it waits on the person, not on the
+  /// server); false sends nothing.
+  final Future<bool> Function()? confirm;
 
   @override
   State<StepUpForm> createState() => _StepUpFormState();
@@ -74,6 +80,8 @@ class _StepUpFormState extends State<StepUpForm> {
     if (_busy || _locked.running) return;
     setState(() => _error = null);
     if (!(_form.currentState?.validate() ?? false)) return;
+    final confirm = widget.confirm;
+    if (confirm != null && !(await confirm() && mounted)) return;
     setState(() => _busy = true);
     try {
       await widget.onSubmit(_password.text, widget.askCode ? _factor.code : '');
@@ -112,6 +120,7 @@ class _StepUpFormState extends State<StepUpForm> {
         : null;
     final label = ButtonLabel(
       _busy ? widget.busyLabel ?? widget.submitLabel : widget.submitLabel,
+      busy: _busy,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
