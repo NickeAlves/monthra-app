@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monthra/core/dates/year_month.dart';
+import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/features/accounts/presentation/account_detail_page.dart';
 import 'package:monthra/features/accounts/presentation/accounts_page.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -254,6 +255,28 @@ void main() {
       await tester.tapLabel(pt.accountDetailUnarchive);
       expect(patches(server).last, {'archived': false});
       expect(find.text(pt.accountDetailArchivedNotice), findsNothing);
+    });
+
+    testWidgets('the running action spins its own button', (tester) async {
+      Finder spinnerIn(String label) => find.descendant(
+        of: find
+            .ancestor(of: find.text(label), matching: find.byType(ShadButton))
+            .first,
+        matching: find.byType(ButtonSpinner),
+      );
+      final server = await pumpAccounts(
+        tester,
+        location: '/accounts/acc-checking',
+      );
+      final gate = server.hold();
+      await tester.tapLabel(pt.accountDetailArchive);
+      expect(spinnerIn(pt.accountDetailArchive), findsOneWidget);
+      expect(spinnerIn(pt.accountDetailDelete), findsNothing);
+      expect(spinnerIn(pt.accountDetailEdit), findsNothing);
+      gate.complete();
+      await tester.settle();
+      expect(find.byType(ButtonSpinner), findsNothing);
+      expect(find.text(pt.accountDetailArchivedNotice), findsOneWidget);
     });
 
     testWidgets('an account a recurrence uses stays, and says why', (

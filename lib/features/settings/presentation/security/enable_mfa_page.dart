@@ -316,7 +316,7 @@ class _ScanStep extends StatelessWidget {
               child: ShadButton(
                 enabled: !busy,
                 onPressed: onEnable,
-                child: ButtonLabel(l10n.mfaEnableSubmit),
+                child: ButtonLabel(l10n.mfaEnableSubmit, busy: busy),
               ),
             ),
           ),

@@ -165,13 +165,14 @@ final class ProfileServer {
 
   late final FakeAdapter adapter = FakeAdapter(_handle);
 
-  final List<Completer<void>> _gates = [];
+  final Map<String, List<Completer<void>>> _gates = {};
   final Map<String, List<Reply>> _failures = {};
 
-  /// The next `PATCH` waits until the returned completer completes.
-  Completer<void> hold() {
+  /// The next request of [method] waits until the returned completer
+  /// completes.
+  Completer<void> hold([String method = 'PATCH']) {
     final gate = Completer<void>();
-    _gates.add(gate);
+    (_gates[method] ??= []).add(gate);
     return gate;
   }
 
@@ -508,9 +509,8 @@ final class ProfileServer {
   }
 
   Future<Reply> _handle(SentRequest r) async {
-    if (r.method == 'PATCH' && _gates.isNotEmpty) {
-      await _gates.removeAt(0).future;
-    }
+    final gates = _gates[r.method];
+    if (gates != null && gates.isNotEmpty) await gates.removeAt(0).future;
     if (r.method == 'GET' &&
         r.path == '/api/v1/me/sessions' &&
         _readGates.isNotEmpty) {

@@ -453,6 +453,38 @@ void main() {
     });
   });
 
+  testWidgets('only the button whose request runs spins', (tester) async {
+    Finder spinnerIn(String label) => find.descendant(
+      of: find
+          .ancestor(of: find.text(label), matching: find.byType(ShadButton))
+          .first,
+      matching: find.byType(ButtonSpinner),
+    );
+
+    final server = await pumpCategories(tester);
+    await open(tester, 'Lazer');
+    await tester.type(pt.categoryFormName, 'Diversão');
+    final save = server.hold();
+    await tester.tapLabel(pt.categoryFormSave);
+    expect(spinnerIn(pt.categoryFormSave), findsOneWidget);
+    expect(spinnerIn(pt.categoryFormDelete), findsNothing);
+    expect(spinnerIn(pt.appCancel), findsNothing);
+    expect(buttonOf(tester, pt.categoryFormDelete).enabled, isFalse);
+    save.complete();
+    await tester.settle();
+    expect(find.byType(ButtonSpinner), findsNothing);
+
+    await open(tester, 'Diversão');
+    final delete = server.hold('DELETE');
+    await askToDelete(tester);
+    expect(spinnerIn(pt.categoryFormDelete), findsOneWidget);
+    expect(spinnerIn(pt.categoryFormSave), findsNothing);
+    delete.complete();
+    await tester.settle();
+    expect(find.byType(ButtonSpinner), findsNothing);
+    expect(find.text('Diversão'), findsNothing);
+  });
+
   testWidgets('the menu lists the categories after the accounts', (
     tester,
   ) async {

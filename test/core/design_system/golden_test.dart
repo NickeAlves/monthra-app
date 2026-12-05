@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:monthra/core/design_system/catalog/button_states_sample.dart';
 import 'package:monthra/core/design_system/catalog/sample_categories.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/money/currency.dart';
@@ -154,6 +155,12 @@ void main() {
       ],
     );
   });
+
+  goldenTest(
+    'button_states',
+    size: const Size(480, 140),
+    () => const ButtonStatesSample(),
+  );
 
   goldenTest(
     'cards',

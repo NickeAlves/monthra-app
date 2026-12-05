@@ -442,6 +442,12 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get appRetry;
 
+  /// Read by screen readers on a button whose request is running, before its label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get appLoading;
+
   /// Title of the page for an unknown address.
   ///
   /// In en, this message translates to:

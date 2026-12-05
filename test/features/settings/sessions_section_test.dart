@@ -57,6 +57,22 @@ void main() {
     expect(button('Encerrar todas as outras sessões'), findsNothing);
   });
 
+  testWidgets('only the button whose sign-out runs spins', (tester) async {
+    Finder spinnerIn(Finder button) =>
+        find.descendant(of: button, matching: find.byType(ButtonSpinner));
+    final server = await pumpSignedIn(tester, location: AppRoutes.settings);
+    final gate = server.hold('DELETE');
+    await tester.ensureVisible(button('Encerrar'));
+    await tester.tap(button('Encerrar'));
+    await tester.pump();
+    expect(spinnerIn(button('Encerrar')), findsOneWidget);
+    expect(spinnerIn(button('Encerrar todas as outras sessões')), findsNothing);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(ButtonSpinner), findsNothing);
+    expect(find.text('Sessão encerrada.'), findsOneWidget);
+  });
+
   testWidgets('signs out every other session once confirmed', (tester) async {
     final server = ProfileServer(
       sessions: [
