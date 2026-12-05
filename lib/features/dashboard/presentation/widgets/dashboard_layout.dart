@@ -45,6 +45,7 @@ class DashboardLayout extends StatelessWidget {
             : width;
         final category = CategoryCard(
           currency: primary,
+          month: view.month,
           wide: categoryWidth >= 420,
           donutSize: categoryWidth >= 480 ? 168 : 136,
         );
