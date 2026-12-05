@@ -21,6 +21,7 @@ class ShellSidebar extends StatelessWidget {
     required this.onSignOut,
     required this.signingOut,
     this.onCatalog,
+    this.onNewTransaction,
     super.key,
   });
 
@@ -36,6 +37,10 @@ class ShellSidebar extends StatelessWidget {
   /// Opens the design system catalog (outside production only).
   final VoidCallback? onCatalog;
 
+  /// Opens the form of a new transaction: the app's main action, under the
+  /// logo.
+  final VoidCallback? onNewTransaction;
+
   @override
   Widget build(BuildContext context) {
     final scheme = ShadTheme.of(context).colorScheme;
@@ -49,6 +54,7 @@ class ShellSidebar extends StatelessWidget {
     );
     final account = this.account;
     final onCatalog = this.onCatalog;
+    final onNewTransaction = this.onNewTransaction;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.background,
@@ -79,6 +85,16 @@ class ShellSidebar extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: MonthraSpacing.x6),
+                    if (onNewTransaction != null) ...[
+                      ShellNavItem(
+                        icon: LucideIcons.plus300,
+                        label: l10n.shellNewTransaction,
+                        compact: compact,
+                        primary: true,
+                        onPressed: onNewTransaction,
+                      ),
+                      const SizedBox(height: MonthraSpacing.x4),
+                    ],
                     Semantics(
                       role: SemanticsRole.navigation,
                       label: l10n.shellNavigationLabel,
