@@ -2,12 +2,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/forms/form_alert.dart';
+import 'package:monthra/core/forms/select_field.dart';
 import 'package:monthra/core/network/api_error_text.dart';
 import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_problem.dart';
 import 'package:monthra/features/categories/application/categories_provider.dart';
 import 'package:monthra/features/categories/data/models/category.dart';
 import 'package:monthra/features/categories/domain/categories_view.dart';
+import 'package:monthra/features/categories/presentation/widgets/category_choices.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -159,66 +161,20 @@ class _CategoryReassignFormState extends ConsumerState<CategoryReassignForm> {
               alert,
               const SizedBox(height: MonthraSpacing.x4),
             ],
-            // The form field loosens the width it gets: fill the form.
-            LayoutBuilder(
-              builder: (context, constraints) => Semantics(
-                container: true,
-                button: true,
-                label: l10n.categoryReassignTarget,
-                child: ShadSelectFormField<String>(
-                  key: ValueKey(_attempt),
-                  id: 'reassignTo',
-                  label: Text(l10n.categoryReassignTarget),
-                  initialValue: _target,
-                  minWidth: constraints.maxWidth,
-                  placeholder: Text(l10n.categoryReassignPlaceholder),
-                  validator: (id) =>
-                      id == null ? l10n.fieldError(FieldCode.required) : null,
-                  options: [
-                    for (final target in targets)
-                      ShadOption(
-                        value: target.id,
-                        child: _TargetOption(category: target),
-                      ),
-                  ],
-                  selectedOptionBuilder: (_, id) {
-                    for (final target in targets) {
-                      if (target.id == id) {
-                        return _TargetOption(category: target);
-                      }
-                    }
-                    return Text(l10n.categoryReassignPlaceholder);
-                  },
-                  onChanged: (id) => setState(() => _target = id),
-                ),
-              ),
+            SelectField(
+              key: ValueKey(_attempt),
+              id: 'reassignTo',
+              label: l10n.categoryReassignTarget,
+              value: _target,
+              placeholder: Text(l10n.categoryReassignPlaceholder),
+              validator: (id) =>
+                  id == null ? l10n.fieldError(FieldCode.required) : null,
+              choices: categoryChoices(targets),
+              onChanged: (id) => setState(() => _target = id),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-/// A category in the select: its icon and name.
-class _TargetOption extends StatelessWidget {
-  const new({required this.category});
-
-  final Category category;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      CategoryIcon(icon: category.icon, size: CategoryIconSize.sm),
-      const SizedBox(width: MonthraSpacing.x2),
-      Flexible(
-        child: Text(
-          category.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
-    ],
-  );
 }

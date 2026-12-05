@@ -507,41 +507,18 @@ class _KindPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    Widget option(CategoryKind kind) {
-      final selected = kind == value;
-      void select() {
-        if (!selected) onChanged(kind);
-      }
-
-      final leading = Icon(categoryKindIcon(kind));
-      final child = ButtonLabel(l10n.categoryKindLabel(kind));
-      // One node per option, its selected state inside (shadcn splits a
-      // button's flags, label and tap across nodes).
-      return MonthraTapTarget(
-        child: Semantics(
-          selected: selected,
-          inMutuallyExclusiveGroup: true,
-          child: selected
-              ? ShadButton.secondary(
-                  onPressed: select,
-                  leading: leading,
-                  child: child,
-                )
-              : ShadButton.ghost(
-                  onPressed: select,
-                  leading: leading,
-                  child: child,
-                ),
-        ),
-      );
-    }
-
-    return Semantics(
-      container: true,
+    return SegmentedChoice<CategoryKind>(
       label: label,
-      child: Wrap(
-        children: [option(CategoryKind.expense), option(CategoryKind.income)],
-      ),
+      value: value,
+      onChanged: onChanged,
+      options: [
+        for (final kind in const [CategoryKind.expense, CategoryKind.income])
+          (
+            value: kind,
+            label: l10n.categoryKindLabel(kind),
+            icon: categoryKindIcon(kind),
+          ),
+      ],
     );
   }
 }
