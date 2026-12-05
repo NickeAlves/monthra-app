@@ -629,6 +629,27 @@ class _Categories extends StatelessWidget {
             const CategoryDot('invalid', size: 12),
           ],
         ),
+        const SizedBox(height: MonthraSpacing.x6),
+        // The picker's palette, by hue.
+        Wrap(
+          spacing: MonthraSpacing.x3,
+          runSpacing: MonthraSpacing.x3,
+          children: [
+            for (final color in CategoryColor.values)
+              CategoryDot(color.hex, size: 16),
+          ],
+        ),
+        const SizedBox(height: MonthraSpacing.x6),
+        // The picker's icons, theme after theme.
+        Wrap(
+          spacing: MonthraSpacing.x2,
+          runSpacing: MonthraSpacing.x2,
+          children: [
+            for (final names in CategoryIcons.groups.values)
+              for (final name in names)
+                CategoryIcon(icon: name, size: CategoryIconSize.sm),
+          ],
+        ),
       ],
     ),
   );
