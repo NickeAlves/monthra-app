@@ -1576,4 +1576,399 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get errorFieldOutOfRange => 'Out of the allowed range.';
+
+  @override
+  String get errorFieldArchived => 'Archived: pick another one.';
+
+  @override
+  String get errorFieldKindMismatch => 'Of another type: pick another one.';
+
+  @override
+  String get tagsLabel => 'Tags';
+
+  @override
+  String get tagsPlaceholder => 'Add a tag';
+
+  @override
+  String tagsHelp(int max) {
+    return 'Enter or a comma adds it. Up to $max tags.';
+  }
+
+  @override
+  String tagsFull(int max) {
+    return 'Limit of $max tags reached';
+  }
+
+  @override
+  String tagsRemove(String tag) {
+    return 'Remove tag $tag';
+  }
+
+  @override
+  String tagsAdd(String tag) {
+    return 'Add tag $tag';
+  }
+
+  @override
+  String get tagsSuggested => 'Your tags';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayYesterday => 'Yesterday';
+
+  @override
+  String get dayTomorrow => 'Tomorrow';
+
+  @override
+  String get navTransactions => 'Transactions';
+
+  @override
+  String get shellNewTransaction => 'New transaction';
+
+  @override
+  String transactionKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'expense': 'Expense',
+      'income': 'Income',
+      'transfer': 'Transfer',
+      'other': 'Transaction',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String transactionKindPlural(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'expense': 'Expenses',
+      'income': 'Income',
+      'transfer': 'Transfers',
+      'other': 'All',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get transactionsSearch => 'Search descriptions';
+
+  @override
+  String get transactionsClearSearch => 'Clear search';
+
+  @override
+  String get transactionsFilters => 'Filters';
+
+  @override
+  String transactionsFiltersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filters, $count on',
+      one: 'Filters, 1 on',
+      zero: 'Filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get transactionsFilterKind => 'Type';
+
+  @override
+  String get transactionsFilterAccount => 'Account';
+
+  @override
+  String get transactionsFilterAnyAccount => 'Any account';
+
+  @override
+  String get transactionsFilterCategory => 'Category';
+
+  @override
+  String get transactionsFilterAnyCategory => 'Any category';
+
+  @override
+  String get transactionsFilterNoCategory => 'Transfers have no category.';
+
+  @override
+  String get transactionsFilterTag => 'Tag';
+
+  @override
+  String get transactionsFilterAnyTag => 'Any tag';
+
+  @override
+  String transactionsFilterArchived(String name) {
+    return '$name (archived)';
+  }
+
+  @override
+  String get transactionsFiltersApply => 'Show results';
+
+  @override
+  String get transactionsFiltersClear => 'Clear filters';
+
+  @override
+  String transactionsFilterRemove(String filter) {
+    return 'Remove filter: $filter';
+  }
+
+  @override
+  String transactionsSearchChip(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get transactionsLoading => 'Loading transactions';
+
+  @override
+  String get transactionsLoadError => 'Couldn’t load the transactions';
+
+  @override
+  String get transactionsLoadMore => 'Load more';
+
+  @override
+  String get transactionsLoadMoreError => 'Couldn’t load more transactions.';
+
+  @override
+  String transactionsEmptyTitle(String month) {
+    return 'Nothing in $month';
+  }
+
+  @override
+  String get transactionsEmptyMessage =>
+      'Record an expense, an income or a transfer and it shows up here.';
+
+  @override
+  String get transactionsNoMatchTitle => 'Nothing matches';
+
+  @override
+  String get transactionsNoMatchMessage =>
+      'Change or clear the filters, or look at another month.';
+
+  @override
+  String get transactionsNoAccountsTitle => 'Create an account first';
+
+  @override
+  String get transactionsNoAccountsMessage =>
+      'Every transaction belongs to an account or a wallet.';
+
+  @override
+  String get transactionsScheduled => 'Scheduled';
+
+  @override
+  String transactionsTransferRoute(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String transactionsInstallmentShort(int number, int count) {
+    return '$number/$count';
+  }
+
+  @override
+  String get transactionsRepeats => 'Repeats';
+
+  @override
+  String transactionsReceived(String amount) {
+    return '$amount received';
+  }
+
+  @override
+  String get transactionsUncategorized => 'No category';
+
+  @override
+  String get transactionsUnknownAccount => 'Account removed';
+
+  @override
+  String get transactionFormEditTitle => 'Edit transaction';
+
+  @override
+  String get transactionFormKind => 'Type';
+
+  @override
+  String get transactionFormAmount => 'Amount';
+
+  @override
+  String get transactionFormTotal => 'Total amount';
+
+  @override
+  String get transactionFormDescription => 'Description';
+
+  @override
+  String get transactionFormDescriptionHint => 'Optional. What it was, where.';
+
+  @override
+  String get transactionFormCategory => 'Category';
+
+  @override
+  String get transactionFormCategoryPlaceholder => 'Choose a category';
+
+  @override
+  String get transactionFormNoCategories =>
+      'You have no category of this type yet.';
+
+  @override
+  String get transactionFormManageCategories => 'Manage categories';
+
+  @override
+  String get transactionFormAccount => 'Account';
+
+  @override
+  String get transactionFormFromAccount => 'From';
+
+  @override
+  String get transactionFormToAccount => 'To';
+
+  @override
+  String get transactionFormAccountPlaceholder => 'Choose an account';
+
+  @override
+  String get transactionFormSameAccount => 'Choose another account.';
+
+  @override
+  String get transactionFormToAmount => 'Amount received';
+
+  @override
+  String get transactionFormToAmountHint =>
+      'The accounts use different currencies: enter what arrived.';
+
+  @override
+  String get transactionFormDate => 'Date';
+
+  @override
+  String get transactionFormInstallments => 'Installments';
+
+  @override
+  String get transactionFormInstallmentsOne => 'Paid at once';
+
+  @override
+  String transactionFormInstallmentsCount(int count) {
+    return '$count installments';
+  }
+
+  @override
+  String transactionFormPlanEven(int count, String each) {
+    return '$count installments of $each';
+  }
+
+  @override
+  String transactionFormPlanUneven(String first, int rest, String each) {
+    return 'The 1st of $first, then $rest of $each';
+  }
+
+  @override
+  String transactionFormPlanLast(String date) {
+    return 'The last one on $date.';
+  }
+
+  @override
+  String get transactionFormPlanTooSmall =>
+      'The amount must have at least one cent per installment.';
+
+  @override
+  String get transactionFormInvoice => 'Invoice';
+
+  @override
+  String get transactionFormFirstInvoice => 'First invoice';
+
+  @override
+  String get transactionFormInvoiceHint =>
+      'Picked by the date. Change it if the bank put it in another one.';
+
+  @override
+  String get transactionFormToInvoice => 'Invoice paid';
+
+  @override
+  String get transactionFormToInvoiceHint =>
+      'The last one closed by the date, unless you choose another.';
+
+  @override
+  String transactionFormInstallmentOf(int number, int count) {
+    return 'Installment $number of $count';
+  }
+
+  @override
+  String get transactionFormInstallmentHint =>
+      'When you save, you choose which installments change.';
+
+  @override
+  String get transactionFormRecurring => 'A repeating transaction';
+
+  @override
+  String get transactionFormRecurringHint =>
+      'When you save, you choose which occurrences change.';
+
+  @override
+  String get transactionFormImported =>
+      'Imported from your bank: the amount and the date stay as the bank sent them.';
+
+  @override
+  String get transactionFormKindFixed => 'A transaction’s type can’t change.';
+
+  @override
+  String get transactionFormCreate => 'Add transaction';
+
+  @override
+  String get transactionFormSave => 'Save';
+
+  @override
+  String get transactionFormDelete => 'Delete transaction';
+
+  @override
+  String get transactionFormNoAccounts =>
+      'Create an account to record transactions in it.';
+
+  @override
+  String get transactionCreated => 'Transaction added';
+
+  @override
+  String transactionCreatedInstallments(int count) {
+    return 'Purchase added in $count installments';
+  }
+
+  @override
+  String get transactionSaved => 'Transaction saved';
+
+  @override
+  String get transactionDeleted => 'Transaction deleted';
+
+  @override
+  String get transactionDeleteTitle => 'Delete this transaction?';
+
+  @override
+  String get transactionDeleteMessage =>
+      'Balances and invoices are worked out again without it.';
+
+  @override
+  String get transactionDeleteConfirm => 'Delete';
+
+  @override
+  String get transactionScopeEditTitle => 'Which ones change?';
+
+  @override
+  String get transactionScopeDeleteTitle => 'Which ones to delete?';
+
+  @override
+  String transactionScopeInstallment(int number, int count) {
+    return 'This is installment $number of $count.';
+  }
+
+  @override
+  String get transactionScopeRecurring => 'This transaction repeats.';
+
+  @override
+  String get transactionScopeAccountMoves =>
+      'A purchase in installments stays on one account: changing it changes every installment.';
+
+  @override
+  String transactionScope(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'this': 'Only this one',
+      'future': 'This one and the next',
+      'all': 'All of them',
+      'other': 'Only this one',
+    });
+    return '$_temp0';
+  }
 }
