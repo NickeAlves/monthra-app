@@ -167,7 +167,7 @@ Every signed-in page lives in the app shell (`lib/app/shell/`), one navigation b
 - **Tablet** (640 to 1024 px): the same sidebar with icons only; each shows its name on hover, long press or keyboard focus.
 - **Phone:** a bottom bar with the main destinations and **More**, a sheet with the account, the other destinations, the catalog link and sign-out. The new-transaction button will sit in the middle of the bar (transactions PR).
 
-The menu lists only the pages that exist: today the dashboard, Accounts (in More on a phone) and Settings. A feature adds its page to `ShellDestination` (`lib/app/shell/shell_destinations.dart`), choosing the bar or More for phones.
+The menu lists only the pages that exist: today the dashboard, Accounts and Categories (in More on a phone) and Settings. A feature adds its page to `ShellDestination` (`lib/app/shell/shell_destinations.dart`), choosing the bar or More for phones.
 
 **Settings** (`/settings`, `lib/features/settings/`) holds the profile (the display name; the email is read-only, the server has no email change yet) and the preferences: language, theme, default currency (suggested when adding an account; amounts are never converted) and the budget alert emails. Language and theme apply at once; every change is saved to the profile (`PATCH /me/preferences`), one request at a time, so quick changes cost two requests at most and the last one wins. A change the server refuses goes back to the saved value and a message says so, wherever the person is in the app.
 
@@ -215,6 +215,17 @@ The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashb
 
 **Try it locally:** with the seeded demo account, open the credit card and walk its invoices (the payments of past months leave credits); create an account, give it an overdraft, then delete it; try to delete one with transactions and archive it instead.
 
+## Categories
+
+`/categories` (`lib/features/categories/`, in More on a phone) lists the categories from `GET /categories`: the expenses, then the income (side by side on a wide screen), each in the server's order (the 22 defaults first, then the person's own), with how many are held of the 200 the server allows.
+
+- **Default names follow the language:** the server names the defaults in the `Accept-Language`, so a language change reads them again. Renaming one fixes that name in every language.
+- **New and edit:** the category form opens over the page (a dialog; a bottom sheet on a phone) with a preview of the row: name (up to 50 characters), kind (expense or income, fixed once created), icon and color. The icon comes from a picker of about 70 Lucide icons in titled groups (home, food, transport, health, leisure, shopping, work, money, other); the color from a palette of the defaults' 22 colors (a color another client stored outside it shows first, selected). Editing sends only what changed. At the cap, "New category" is off and the page says why.
+- **Delete:** from the form, after a confirmation (its budgets go with it, in every month). A category with transactions, recurrences or investment income cannot just go: the app asks which category of the same kind takes them, then deletes it (`DELETE /categories/{id}?reassignTo=`); with no other category of that kind, it says to create one first.
+- Every write bumps the data revision: the list and the dashboard read again (moved transactions change the dashboard's sums).
+
+**Try it locally:** with the seeded demo account, switch the language in Settings and watch the default names follow; rename one, switch again, and it keeps your name; delete a category the seed used and move its transactions to another, then compare the dashboard's category breakdown.
+
 ## Routes and sign-in
 
 `lib/app/router.dart` (go_router; the paths in `lib/app/routes.dart`). Paths are clean on the web and keep the fragment (`PathUrlStrategy` with `includeHash`), because the email links carry their token there:
@@ -224,6 +235,7 @@ The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashb
 | `/`, `/?month=YYYY-MM` | signed in | the dashboard of the current month, or of the month given |
 | `/accounts` | signed in | the accounts by currency |
 | `/accounts/:id`, `/accounts/:id?invoice=YYYY-MM` | signed in | an account's page; for a card, the invoice given (the open one by default) |
+| `/categories` | signed in | the expense and income categories |
 | `/settings` | signed in | Settings: profile, preferences, security, sessions, your data |
 | `/settings/password`, `/settings/mfa/enable`, `/settings/mfa/disable`, `/settings/mfa/recovery-codes` | signed in | change the password, turn two-step verification on or off, new recovery codes |
 | `/settings/export`, `/settings/delete-account` | signed in | export my data, delete the account |

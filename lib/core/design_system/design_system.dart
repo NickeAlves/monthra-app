@@ -10,6 +10,7 @@ export 'color_utils.dart';
 export 'components/amount_text.dart';
 export 'components/button_label.dart';
 export 'components/category_badge.dart';
+export 'components/category_colors.dart';
 export 'components/category_icons.dart';
 export 'components/form_sheet.dart';
 export 'components/month_switcher.dart';

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:monthra/app/routes.dart';
 import 'package:monthra/features/accounts/presentation/account_detail_page.dart';
 import 'package:monthra/features/accounts/presentation/accounts_page.dart';
+import 'package:monthra/features/categories/presentation/categories_page.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
 import 'package:monthra/features/settings/presentation/data/delete_account_page.dart';
 import 'package:monthra/features/settings/presentation/data/export_data_page.dart';
@@ -30,6 +31,7 @@ enum ShellPlacement { bar, more }
 enum ShellDestination {
   dashboard(AppRoutes.home, LucideIcons.layoutDashboard300, ShellPlacement.bar),
   accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.more),
+  categories(AppRoutes.categories, LucideIcons.shapes300, ShellPlacement.more),
   settings(AppRoutes.settings, LucideIcons.settings300, ShellPlacement.more);
 
   new(this.path, this.icon, this.mobile);
@@ -42,19 +44,21 @@ enum ShellDestination {
   String label(AppLocalizations l10n) => switch (this) {
     dashboard => l10n.navDashboard,
     accounts => l10n.navAccounts,
+    categories => l10n.navCategories,
     settings => l10n.navSettings,
   };
 
   Widget page(GoRouterState state) => switch (this) {
     dashboard => DashboardPage(month: DashboardPage.monthOf(state.uri)),
     accounts => const AccountsPage(),
+    categories => const CategoriesPage(),
     settings => const SettingsPage(),
   };
 
   /// Pages under [path] (a detail, a flow of its own): the destination
   /// stays selected on them. Their paths are relative to [path].
   List<RouteBase> get routes => switch (this) {
-    dashboard => const [],
+    dashboard || categories => const [],
     accounts => [
       GoRoute(
         path: ':id',
