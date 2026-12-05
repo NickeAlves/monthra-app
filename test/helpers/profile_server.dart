@@ -67,8 +67,11 @@ List<Map<String, Object?>> defaultSessions() => [
 /// [maxAccounts]), changed (the balances follow a new initial balance;
 /// archiving one in [usedByRecurrence] is refused), deleted (one in
 /// [accountsInUse] or [usedByRecurrence] is refused); a card's invoices
-/// come from [invoicesFor] ([demoInvoices] by default). Anything else is a
-/// `404`.
+/// come from [invoicesFor] ([demoInvoices] by default). So are the
+/// categories: created (`limit_reached` past [maxCategories]), changed,
+/// deleted (one in [categoriesInUse] or [categoriesUsedByRecurrence] is
+/// refused unless `?reassignTo=` names another of its kind, which takes
+/// its records). Anything else is a `404`.
 ///
 /// [hold] makes the next `PATCH` wait for a completer, [holdSummary] the
 /// next summary; [fail] answers the next request to a path with a given
@@ -129,6 +132,22 @@ final class ProfileServer {
   Set<String> usedByRecurrence = {};
 
   int _nextAccount = 1;
+
+  /// How many categories a person may hold (the server's cap is 200).
+  int maxCategories = 200;
+
+  /// Categories with transactions: deleting one is `409 category_in_use`
+  /// unless its records move (`?reassignTo=`).
+  Set<String> categoriesInUse = {};
+
+  /// Categories a recurrence names: deleting one is
+  /// `409 used_by_recurrence` unless its records move.
+  Set<String> categoriesUsedByRecurrence = {};
+
+  /// The moves `DELETE /categories/{id}?reassignTo=` made, `from -> to`.
+  final List<String> reassigned = [];
+
+  int _nextCategory = 1;
 
   /// The recovery codes MFA holds now (empty while off).
   List<String> recoveryCodes = const [];
@@ -314,6 +333,101 @@ final class ProfileServer {
     return const Reply(204);
   }
 
+  int _categoryIndex(String id) => categories.indexWhere((c) => c['id'] == id);
+
+  /// The server's name rule (trimmed, 1-50 characters), or null.
+  Reply? _categoryNameRefused(String name) {
+    final code = name.isEmpty
+        ? 'required'
+        : name.runes.length > 50
+        ? 'too_long'
+        : null;
+    if (code == null) return null;
+    return Reply.problem(
+      422,
+      'validation_failed',
+      errors: [
+        {'field': 'name', 'code': code},
+      ],
+    );
+  }
+
+  Reply _createCategory(Map<String, Object?> body) {
+    if (categories.length >= maxCategories) {
+      return Reply.problem(409, 'limit_reached');
+    }
+    final name = (body['name'] as String? ?? '').trim();
+    if (_categoryNameRefused(name) case final refused?) return refused;
+    final category = categoryJson(
+      id: 'cat-new-${_nextCategory++}',
+      name: name,
+      kind: body['kind']! as String,
+      icon: body['icon']! as String,
+      color: (body['color']! as String).toUpperCase(),
+    );
+    categories = [...categories, category];
+    return Reply.json(category, status: 201);
+  }
+
+  Reply _updateCategory(String id, Map<String, Object?> body) {
+    final i = _categoryIndex(id);
+    if (i < 0) return Reply.problem(404, 'not_found');
+    var category = categories[i];
+    if (body['name'] case final String raw) {
+      final name = raw.trim();
+      if (_categoryNameRefused(name) case final refused?) return refused;
+      category = {...category, 'name': name};
+    }
+    if (body['icon'] case final String icon) {
+      category = {...category, 'icon': icon};
+    }
+    if (body['color'] case final String color) {
+      category = {...category, 'color': color.toUpperCase()};
+    }
+    categories = [...categories]..[i] = category;
+    return Reply.json(category);
+  }
+
+  Reply _deleteCategory(String id, Map<String, String> query) {
+    final i = _categoryIndex(id);
+    if (i < 0) return Reply.problem(404, 'not_found');
+    final target = query['reassignTo'];
+    if (target != null) {
+      final t = _categoryIndex(target);
+      if (t < 0 || target == id) {
+        return Reply.problem(
+          422,
+          'validation_failed',
+          errors: [
+            {'field': 'reassignTo', 'code': 'invalid'},
+          ],
+        );
+      }
+      if (categories[t]['kind'] != categories[i]['kind']) {
+        return Reply.problem(
+          422,
+          'validation_failed',
+          errors: [
+            {'field': 'reassignTo', 'code': 'kind_mismatch'},
+          ],
+        );
+      }
+      for (final held in [categoriesInUse, categoriesUsedByRecurrence]) {
+        if (held.remove(id)) held.add(target);
+      }
+      reassigned.add('$id -> $target');
+    } else if (categoriesInUse.contains(id)) {
+      return Reply.problem(409, 'category_in_use');
+    } else if (categoriesUsedByRecurrence.contains(id)) {
+      return Reply.problem(409, 'used_by_recurrence');
+    }
+    categories = [
+      for (final c in categories)
+        if (c['id'] != id) c,
+    ];
+    return const Reply(204);
+  }
+
   Reply _invoices(String id, Map<String, String> query) {
     final i = _index(id);
     if (i < 0 || accounts[i]['type'] != 'credit_card') {
@@ -468,6 +582,15 @@ final class ProfileServer {
         return _deleteAccount(Uri.decodeComponent(path.split('/').last));
       case ('GET', '/api/v1/categories'):
         return Reply.json({'categories': categories});
+      case ('POST', '/api/v1/categories'):
+        return _createCategory(body);
+      case ('PATCH', final path) when path.startsWith('/api/v1/categories/'):
+        return _updateCategory(Uri.decodeComponent(path.split('/').last), body);
+      case ('DELETE', final path) when path.startsWith('/api/v1/categories/'):
+        return _deleteCategory(
+          Uri.decodeComponent(path.split('/').last),
+          r.query,
+        );
       case ('DELETE', '/api/v1/me/sessions'):
         sessions = [
           for (final s in sessions)
