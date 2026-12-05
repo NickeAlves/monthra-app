@@ -152,8 +152,13 @@ class _TransactionFiltersState extends ConsumerState<TransactionFilters> {
               value: _query.accountId,
               none: Text(l10n.transactionsFilterAnyAccount),
               choices: accountChoices(l10n, accounts),
-              onChanged: (id) =>
-                  setState(() => _query = _query.copyWith(accountId: id)),
+              onChanged: (id) => setState(
+                () => _query = _query.copyWith(
+                  accountId: id,
+                  // An invoice belongs to its card.
+                  invoice: id == _query.accountId ? _query.invoice : null,
+                ),
+              ),
             ),
             gap,
             SelectField(

@@ -4,6 +4,7 @@ import 'package:monthra/core/design_system/components/tappable_row.dart';
 import 'package:monthra/core/design_system/tokens/spacing.dart';
 import 'package:monthra/core/design_system/tokens/typography.dart';
 import 'package:monthra/core/money/currency.dart';
+import 'package:monthra/core/money/money_format.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// A transaction in a list (§4.3): its mark ([leading]: a `CategoryIcon`,
@@ -25,16 +26,22 @@ class TransactionTile extends StatelessWidget {
     required this.onPressed,
     this.details,
     this.badges = const [],
+    this.sign,
     super.key,
   });
 
   final Widget leading;
   final String title;
 
-  /// In minor units of [currency], positive.
+  /// In minor units of [currency]: positive, or signed for
+  /// [AmountKind.neutral].
   final int amount;
   final Currency currency;
   final AmountKind kind;
+
+  /// Overrides the sign [kind] gives ([AmountText.sign]): a transfer seen
+  /// from one account always shows whether it went out or came in.
+  final MoneySign? sign;
   final VoidCallback onPressed;
   final String? details;
   final List<Widget> badges;
@@ -52,6 +59,7 @@ class TransactionTile extends StatelessWidget {
       amount,
       currency: currency,
       kind: kind,
+      sign: sign,
       alignment: AlignmentDirectional.centerEnd,
     );
     return TappableRow(
