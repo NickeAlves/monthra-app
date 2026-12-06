@@ -487,13 +487,13 @@ void main() {
     });
   });
 
-  test('groupByDay keeps the order and splits by civil day', () {
-    final days = groupByDay([
-      _demo('t-tv-2'),
-      _demo('t-market'),
-      _demo('t-dinner'),
-      _demo('t-exchange'),
-    ]);
+  test('groupEntriesByDay keeps the order and splits by civil day', () {
+    List<ListEntry> entries(Iterable<String> ids) => [
+      for (final id in ids) (transaction: _demo(id), projected: false),
+    ];
+    final days = groupEntriesByDay(
+      entries(['t-tv-2', 't-market', 't-dinner', 't-exchange']),
+    );
     expect(days.map((d) => d.day), [
       DateTime(2026, 11, 23),
       DateTime(2026, 11, 22),
@@ -502,7 +502,7 @@ void main() {
     ]);
     expect(days.map((d) => d.items.length), [1, 1, 1, 1]);
     expect(
-      groupByDay([_demo('t-tv-2'), _demo('t-tv-2')]).single.items,
+      groupEntriesByDay(entries(['t-tv-2', 't-tv-2'])).single.items,
       hasLength(2),
     );
   });

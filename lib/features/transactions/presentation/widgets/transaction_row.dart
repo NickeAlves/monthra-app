@@ -13,7 +13,8 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// (a transfer's arrows), the description (else the category or "Transfer"),
 /// then the category, the account (from -> to for a transfer), the
 /// installment, "Repeats", what a transfer between currencies added and
-/// the tags; a day after [today] reads "Scheduled".
+/// the tags; a day after [today] reads "Scheduled", an occurrence a
+/// recurrence will still record ([projected]) "Projected".
 ///
 /// Seen from one account ([perspective], an account's statement) the
 /// amount is what it moved there ([Transaction.signedFor], in that leg's
@@ -27,6 +28,7 @@ class TransactionRow extends StatelessWidget {
     required this.today,
     required this.onPressed,
     this.perspective,
+    this.projected = false,
     super.key,
   });
 
@@ -39,6 +41,9 @@ class TransactionRow extends StatelessWidget {
   /// The account whose statement shows the row; null in the transactions
   /// list.
   final String? perspective;
+
+  /// Not recorded yet: what a recurrence will record on its day.
+  final bool projected;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +122,9 @@ class TransactionRow extends StatelessWidget {
       },
       sign: perspective != null && t.isTransfer ? MoneySign.always : null,
       badges: [
-        if (scheduled)
+        if (projected)
+          ShadBadge.outline(child: Text(l10n.recurrencesProjected))
+        else if (scheduled)
           ShadBadge.outline(child: Text(l10n.transactionsScheduled)),
         if (t.imported) ShadBadge.secondary(child: Text(l10n.accountsImported)),
       ],

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/features/transactions/presentation/transactions_page.dart';
+import 'package:monthra/features/transactions/presentation/widgets/transaction_row.dart';
 
 import '../../helpers/app.dart';
 import '../../helpers/fake_api.dart';
@@ -42,8 +43,16 @@ void main() {
       'asOf': '2026-11-23',
     });
 
+    // The rest of the month also reads what the recurrences will record.
+    expect(sentTo(server, 'GET', '/api/v1/recurrences/upcoming').single.query, {
+      'from': '2026-11-24',
+      'to': '2026-11-30',
+      'asOf': '2026-11-23',
+    });
+
     final headings = [
       _weekday(DateTime(2026, 11, 28)),
+      _weekday(DateTime(2026, 11, 27)),
       pt.dayToday,
       pt.dayYesterday,
       _weekday(DateTime(2026, 11, 21)),
@@ -67,12 +76,24 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('Streaming'), findsOneWidget);
-    expect(find.textContaining(pt.transactionsRepeats), findsOneWidget);
+    // The streaming and Friday's transfer to savings, still to come.
+    expect(find.textContaining(pt.transactionsRepeats), findsNWidgets(2));
+    expect(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text(pt.recurrencesProjected),
+          matching: find.byType(TransactionRow),
+        ),
+        matching: find.textContaining('Banco Azul → Reserva'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Supermercado'), findsOneWidget);
     expect(find.textContaining('#casa #mercado'), findsOneWidget);
     expect(findAmount('−${brl(45678)}'), findsOneWidget);
     expect(findAmount('+${brl(850000)}'), findsOneWidget);
-    expect(find.text(pt.transactionKind('transfer')), findsOneWidget);
+    // Both transfers to savings (the recorded and the projected one).
+    expect(find.text(pt.transactionKind('transfer')), findsNWidgets(2));
     // October's pharmacy stays out.
     expect(find.text('Farmácia'), findsNothing);
   });
@@ -276,7 +297,11 @@ void main() {
   });
 
   testWidgets('an empty month offers a new transaction', (tester) async {
-    await pumpTransactions(tester, location: '/transactions?month=2027-03');
+    await pumpTransactions(
+      tester,
+      location: '/transactions?month=2027-03',
+      server: ProfileServer(recurrences: []),
+    );
     expect(find.text(pt.transactionsEmptyTitle('Março de 2027')), findsOne);
     // The sidebar's, the header's and the empty state's.
     expect(find.text(pt.shellNewTransaction), findsNWidgets(3));
@@ -369,5 +394,116 @@ void main() {
     await tester.tap(find.text(pt.shellNewTransaction));
     await tester.settle();
     expect(find.text(pt.transactionFormCreate), findsOneWidget);
+  });
+
+  group('projected occurrences', () {
+    /// The rows marked "Projected" holding [text] (the whole of a title, or
+    /// a part of the details with [partial]).
+    Finder projectedRow(String text, {bool partial = false}) => find.descendant(
+      of: find.ancestor(
+        of: find.text(pt.recurrencesProjected),
+        matching: find.byType(TransactionRow),
+      ),
+      matching: partial ? find.textContaining(text) : find.text(text),
+    );
+
+    testWidgets('a later month lists what the recurrences will record', (
+      tester,
+    ) async {
+      final server = await pumpTransactions(
+        tester,
+        location: '/transactions?month=2026-12',
+        size: const Size(1280, 2400),
+      );
+      expect(
+        sentTo(server, 'GET', '/api/v1/recurrences/upcoming').single.query,
+        {'from': '2026-12-01', 'to': '2026-12-31', 'asOf': '2026-11-23'},
+      );
+      expect(projectedRow('Salário'), findsOneWidget);
+      expect(projectedRow('Aluguel'), findsOneWidget);
+      expect(projectedRow('Curso de inglês'), findsOneWidget);
+      // The four Fridays' transfers to savings.
+      expect(
+        projectedRow('Banco Azul → Reserva', partial: true),
+        findsNWidgets(4),
+      );
+      // Newest day first, like the recorded ones.
+      expect(
+        tester.getTopLeft(find.text('Aluguel')).dy,
+        lessThan(tester.getTopLeft(find.text('Salário')).dy),
+      );
+    });
+
+    testWidgets('they follow the search, asking the server nothing more', (
+      tester,
+    ) async {
+      final server = await pumpTransactions(
+        tester,
+        location: '/transactions?month=2026-12&q=ALUG',
+      );
+      expect(projectedRow('Aluguel'), findsOneWidget);
+      expect(find.text('Salário'), findsNothing);
+      expect(
+        sentTo(server, 'GET', '/api/v1/recurrences/upcoming'),
+        hasLength(1),
+      );
+    });
+
+    testWidgets('they follow the account on either leg', (tester) async {
+      await pumpTransactions(
+        tester,
+        location: '/transactions?month=2026-12&account=acc-savings',
+        size: const Size(1280, 2400),
+      );
+      expect(
+        projectedRow('Banco Azul → Reserva', partial: true),
+        findsNWidgets(4),
+      );
+      expect(find.text('Aluguel'), findsNothing);
+    });
+
+    testWidgets('a month already over asks for none', (tester) async {
+      final server = await pumpTransactions(
+        tester,
+        location: '/transactions?month=2026-10',
+      );
+      expect(find.text('Farmácia'), findsOneWidget);
+      expect(sentTo(server, 'GET', '/api/v1/recurrences/upcoming'), isEmpty);
+      expect(find.text(pt.recurrencesProjected), findsNothing);
+    });
+
+    testWidgets('a month with only projected ones is not empty', (
+      tester,
+    ) async {
+      await pumpTransactions(tester, location: '/transactions?month=2027-03');
+      expect(
+        find.text(pt.transactionsEmptyTitle('Março de 2027')),
+        findsNothing,
+      );
+      expect(projectedRow('Salário'), findsOneWidget);
+    });
+
+    testWidgets('a projected row opens its recurrence', (tester) async {
+      await pumpTransactions(tester, location: '/transactions?month=2026-12');
+      await tester.ensureVisible(find.text('Aluguel'));
+      await tester.settle();
+      await tester.tap(find.text('Aluguel'));
+      await tester.settle();
+      expect(tester.appLocation.toString(), '/recurrences/r-rent');
+    });
+
+    testWidgets('a failed projection offers to try again', (tester) async {
+      final server = ProfileServer()
+        ..fail('/api/v1/recurrences/upcoming', Reply.problem(500, 'internal'));
+      await pumpTransactions(
+        tester,
+        location: '/transactions?month=2026-12',
+        server: server,
+      );
+      expect(find.text(pt.transactionsLoadError), findsOneWidget);
+
+      await tester.tapLabel(pt.appRetry);
+      expect(projectedRow('Salário'), findsOneWidget);
+    });
   });
 }

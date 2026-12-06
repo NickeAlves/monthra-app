@@ -130,7 +130,8 @@ void main() {
         'count': 6,
       });
       // The three due by today were recorded, and the month's list read
-      // again (beside the demo's own gym fee).
+      // again (beside the demo's own gym fee), with the next one, still to
+      // come, as projected.
       expect(
         [
           for (final t in server.transactions.items)
@@ -138,7 +139,7 @@ void main() {
         ],
         ['2026-11-09', '2026-11-16', '2026-11-23'],
       );
-      expect(find.text('Academia'), findsNWidgets(4));
+      expect(find.text('Academia'), findsNWidgets(5));
     });
 
     testWidgets('one ending on a day, every other month', (tester) async {
