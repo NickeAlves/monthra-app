@@ -354,6 +354,42 @@
   "@dashboardNothingScheduled": {
     "description": "Line under the income or expenses tile when no recurring entry is still due this month."
   },
+  "dashboardUpcomingTitle": "Coming up",
+  "@dashboardUpcomingTitle": {
+    "description": "Title of the dashboard section listing the next entries: recurring ones still to be created and entries already saved for a later day."
+  },
+  "dashboardUpcomingDescription": "Next {days} days",
+  "@dashboardUpcomingDescription": {
+    "description": "Description of the coming-up section: how far ahead it looks.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "dashboardUpcomingEmpty": "Nothing coming up in the next {days} days.",
+  "@dashboardUpcomingEmpty": {
+    "description": "The coming-up section when no entry is due in its window.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "dashboardUpcomingSeeAll": "See all",
+  "@dashboardUpcomingSeeAll": {
+    "description": "Link of the coming-up section that opens the transactions page."
+  },
+  "dashboardUpcomingLoadError": "Couldn't load what's coming up",
+  "@dashboardUpcomingLoadError": {
+    "description": "The coming-up section when its entries could not be read; a retry button follows."
+  },
+  "dashboardUpcomingLoading": "Loading what's coming up",
+  "@dashboardUpcomingLoading": {
+    "description": "Accessible label of the coming-up section while its entries load."
+  },
   "dashboardByCategory": "By category",
   "@dashboardByCategory": {
     "description": "Title of the dashboard card that splits the month by category."
@@ -1768,6 +1804,16 @@
   "invoiceTotal": "Invoice total",
   "@invoiceTotal": {
     "description": "What an invoice asks: the previous balance plus charges minus credits."
+  },
+  "invoiceScheduled": "+ {amount} projected",
+  "@invoiceScheduled": {
+    "description": "Line under an invoice's total: card charges its recurring entries will still add to this invoice (not in the total yet).",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 39,90"
+      }
+    }
   },
   "invoicePaid": "Paid",
   "@invoicePaid": {

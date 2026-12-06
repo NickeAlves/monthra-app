@@ -568,6 +568,42 @@ abstract class AppLocalizations {
   /// **'Nothing else scheduled'**
   String get dashboardNothingScheduled;
 
+  /// Title of the dashboard section listing the next entries: recurring ones still to be created and entries already saved for a later day.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get dashboardUpcomingTitle;
+
+  /// Description of the coming-up section: how far ahead it looks.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {days} days'**
+  String dashboardUpcomingDescription(int days);
+
+  /// The coming-up section when no entry is due in its window.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing coming up in the next {days} days.'**
+  String dashboardUpcomingEmpty(int days);
+
+  /// Link of the coming-up section that opens the transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashboardUpcomingSeeAll;
+
+  /// The coming-up section when its entries could not be read; a retry button follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load what\'s coming up'**
+  String get dashboardUpcomingLoadError;
+
+  /// Accessible label of the coming-up section while its entries load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading what\'s coming up'**
+  String get dashboardUpcomingLoading;
+
   /// Title of the dashboard card that splits the month by category.
   ///
   /// In en, this message translates to:
@@ -2324,6 +2360,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice total'**
   String get invoiceTotal;
+
+  /// Line under an invoice's total: card charges its recurring entries will still add to this invoice (not in the total yet).
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} projected'**
+  String invoiceScheduled(String amount);
 
   /// What the payments to an invoice brought.
   ///

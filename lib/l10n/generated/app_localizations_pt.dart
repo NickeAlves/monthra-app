@@ -269,6 +269,29 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dashboardNothingScheduled => 'Nada mais previsto';
 
   @override
+  String get dashboardUpcomingTitle => 'Próximos lançamentos';
+
+  @override
+  String dashboardUpcomingDescription(int days) {
+    return 'Próximos $days dias';
+  }
+
+  @override
+  String dashboardUpcomingEmpty(int days) {
+    return 'Nada previsto nos próximos $days dias.';
+  }
+
+  @override
+  String get dashboardUpcomingSeeAll => 'Ver todos';
+
+  @override
+  String get dashboardUpcomingLoadError =>
+      'Não foi possível carregar os próximos lançamentos';
+
+  @override
+  String get dashboardUpcomingLoading => 'Carregando os próximos lançamentos';
+
+  @override
   String get dashboardByCategory => 'Por categoria';
 
   @override
@@ -1292,6 +1315,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get invoiceTotal => 'Total da fatura';
+
+  @override
+  String invoiceScheduled(String amount) {
+    return '+ $amount previsto';
+  }
 
   @override
   String get invoicePaid => 'Pago';

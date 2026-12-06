@@ -268,6 +268,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardNothingScheduled => 'Nothing else scheduled';
 
   @override
+  String get dashboardUpcomingTitle => 'Coming up';
+
+  @override
+  String dashboardUpcomingDescription(int days) {
+    return 'Next $days days';
+  }
+
+  @override
+  String dashboardUpcomingEmpty(int days) {
+    return 'Nothing coming up in the next $days days.';
+  }
+
+  @override
+  String get dashboardUpcomingSeeAll => 'See all';
+
+  @override
+  String get dashboardUpcomingLoadError => 'Couldn\'t load what\'s coming up';
+
+  @override
+  String get dashboardUpcomingLoading => 'Loading what\'s coming up';
+
+  @override
   String get dashboardByCategory => 'By category';
 
   @override
@@ -1288,6 +1310,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceTotal => 'Invoice total';
+
+  @override
+  String invoiceScheduled(String amount) {
+    return '+ $amount projected';
+  }
 
   @override
   String get invoicePaid => 'Paid';
