@@ -2037,4 +2037,359 @@ class AppLocalizationsPt extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get navRecurrences => 'Recorrências';
+
+  @override
+  String get recurrencesTitle => 'Recorrências';
+
+  @override
+  String get recurrencesDescription =>
+      'Aluguel, salário, assinaturas: o que se repete é lançado sozinho no dia.';
+
+  @override
+  String get recurrencesNew => 'Nova recorrência';
+
+  @override
+  String get recurrencesEmptyTitle => 'Nenhuma recorrência';
+
+  @override
+  String get recurrencesEmptyMessage =>
+      'Adicione uma transação que se repete, como o aluguel ou o salário, e cada uma é lançada no dia dela.';
+
+  @override
+  String recurrencesLimitReached(int max) {
+    return 'Você chegou ao limite de $max recorrências, contando as encerradas. Exclua uma para criar outra.';
+  }
+
+  @override
+  String get recurrencesLoadError =>
+      'Não foi possível carregar as recorrências';
+
+  @override
+  String recurrencesSection(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'expense': 'Despesas',
+      'income': 'Receitas',
+      'transfer': 'Transferências',
+      'other': 'Outras',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrencesEndedSection => 'Encerradas';
+
+  @override
+  String get recurrencesTotalsExpense => 'Despesas recorrentes';
+
+  @override
+  String get recurrencesTotalsIncome => 'Receitas recorrentes';
+
+  @override
+  String recurrencesPerMonth(String amount) {
+    return '$amount por mês';
+  }
+
+  @override
+  String recurrencesPerMonthSemantics(String amount) {
+    return 'Cerca de $amount por mês';
+  }
+
+  @override
+  String get recurrencesTotalsHint => 'Média mensal das ativas.';
+
+  @override
+  String recurrencesUpcomingTitle(int days) {
+    return 'Próximos $days dias';
+  }
+
+  @override
+  String recurrencesUpcomingEmpty(int days) {
+    return 'Nada previsto nos próximos $days dias.';
+  }
+
+  @override
+  String recurrencesUpcomingShowAll(int count) {
+    return 'Mostrar todas ($count)';
+  }
+
+  @override
+  String get recurrencesProjected => 'Prevista';
+
+  @override
+  String recurrencesNext(String date) {
+    return 'Próxima: $date';
+  }
+
+  @override
+  String get recurrencesEnded => 'Encerrada';
+
+  @override
+  String recurrencesEndedOn(String date) {
+    return 'Encerrada em $date';
+  }
+
+  @override
+  String recurrenceTransferTitle(String account) {
+    return 'Transferência para $account';
+  }
+
+  @override
+  String recurrenceEveryDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count dias',
+      one: 'Todo dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceEveryWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count semanas',
+      one: 'Toda semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceEveryMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count meses',
+      one: 'Todo mês',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceEveryYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count anos',
+      one: 'Todo ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceOnDay(int day) {
+    return 'dia $day';
+  }
+
+  @override
+  String recurrenceFrequency(String frequency) {
+    String _temp0 = intl.Intl.selectLogic(frequency, {
+      'daily': 'Diária',
+      'weekly': 'Semanal',
+      'monthly': 'Mensal',
+      'yearly': 'Anual',
+      'other': 'Outra',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dias',
+      one: 'dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'semanas',
+      one: 'semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'meses',
+      one: 'mês',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'anos',
+      one: 'ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceEdit => 'Editar';
+
+  @override
+  String get recurrenceStop => 'Encerrar';
+
+  @override
+  String get recurrenceStopTitle => 'Encerrar esta recorrência?';
+
+  @override
+  String get recurrenceStopMessage =>
+      'Nada novo é lançado a partir de amanhã; o que já foi lançado fica. Dá para retomá-la editando o fim.';
+
+  @override
+  String get recurrenceStoppedToast => 'Recorrência encerrada';
+
+  @override
+  String get recurrenceDelete => 'Excluir';
+
+  @override
+  String get recurrenceDeleteTitle => 'Excluir esta recorrência?';
+
+  @override
+  String get recurrenceDeleteMessage =>
+      'Ela sai da sua lista e não lança mais nada. As transações que já lançou ficam.';
+
+  @override
+  String get recurrenceDeletedToast => 'Recorrência excluída';
+
+  @override
+  String get recurrenceCreatedToast => 'Recorrência criada';
+
+  @override
+  String get recurrenceSavedToast => 'Recorrência salva';
+
+  @override
+  String get recurrenceDetailRule => 'Repete';
+
+  @override
+  String get recurrenceDetailStart => 'Início';
+
+  @override
+  String get recurrenceDetailEnd => 'Fim';
+
+  @override
+  String get recurrenceDetailNoEnd => 'Sem fim';
+
+  @override
+  String get recurrenceDetailNext => 'Próxima';
+
+  @override
+  String get recurrenceDetailUpcoming => 'Próximas ocorrências';
+
+  @override
+  String get recurrenceDetailUpcomingEmpty =>
+      'Nenhuma ocorrência no próximo ano.';
+
+  @override
+  String get recurrenceDetailCreated => 'Já lançadas';
+
+  @override
+  String get recurrenceDetailCreatedEmpty => 'Nada lançado ainda.';
+
+  @override
+  String get recurrenceNotFoundTitle => 'Recorrência não encontrada';
+
+  @override
+  String get recurrenceNotFoundMessage => 'Ela pode ter sido excluída.';
+
+  @override
+  String get transactionFormRepeat => 'Repetir';
+
+  @override
+  String get transactionFormRepeatHint =>
+      'Lançada sozinha em cada dia da regra.';
+
+  @override
+  String get transactionFormStartsOn => 'Começa em';
+
+  @override
+  String get transactionFormNextOccurrence => 'Próxima ocorrência';
+
+  @override
+  String get transactionFormFrequency => 'Frequência';
+
+  @override
+  String get transactionFormEvery => 'A cada';
+
+  @override
+  String get transactionFormEnds => 'Termina';
+
+  @override
+  String transactionFormEnd(String end) {
+    String _temp0 = intl.Intl.selectLogic(end, {
+      'never': 'Nunca',
+      'onDay': 'Em uma data',
+      'afterCount': 'Após um número de vezes',
+      'other': 'Nunca',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get transactionFormEndDate => 'Último dia';
+
+  @override
+  String get transactionFormCount => 'Número de vezes';
+
+  @override
+  String get transactionFormEndBeforeStart =>
+      'O último dia não pode vir antes do início.';
+
+  @override
+  String transactionFormRulePreview(String dates) {
+    return 'Próximas: $dates';
+  }
+
+  @override
+  String transactionFormRuleLast(String date) {
+    return 'A última em $date';
+  }
+
+  @override
+  String get transactionFormRuleNone =>
+      'Nenhuma ocorrência sobra com essas escolhas.';
+
+  @override
+  String get transactionFormShortMonths =>
+      'Nos meses mais curtos, no último dia.';
+
+  @override
+  String transactionFormAfterLast(String date) {
+    return 'Escolha um dia depois de $date, a última lançada.';
+  }
+
+  @override
+  String get transactionFormRecurrenceHint =>
+      'As mudanças valem para as próximas ocorrências; as já lançadas ficam como estão.';
+
+  @override
+  String get transactionFormRecurrenceEnded =>
+      'Esta recorrência foi encerrada. Escolha um último dia mais tarde, ou Nunca, para retomá-la.';
+
+  @override
+  String get transactionFormEditRecurrence => 'Editar recorrência';
+
+  @override
+  String get transactionFormCreateRecurrence => 'Adicionar recorrência';
+
+  @override
+  String get transactionFormSeeRecurrence => 'Ver recorrência';
 }

@@ -2642,5 +2642,429 @@
         "type": "String"
       }
     }
+  },
+  "navRecurrences": "Recurring",
+  "@navRecurrences": {
+    "description": "Navigation entry of the recurring transactions page."
+  },
+  "recurrencesTitle": "Recurring",
+  "@recurrencesTitle": {
+    "description": "Title of the recurring transactions page."
+  },
+  "recurrencesDescription": "Rent, salary, subscriptions: what repeats is recorded by itself on its day.",
+  "@recurrencesDescription": {
+    "description": "Description under the recurring transactions page title."
+  },
+  "recurrencesNew": "New recurring",
+  "@recurrencesNew": {
+    "description": "Button that opens the form of a new recurring transaction, and that form's title."
+  },
+  "recurrencesEmptyTitle": "Nothing repeats yet",
+  "@recurrencesEmptyTitle": {
+    "description": "Title of the empty recurring transactions page."
+  },
+  "recurrencesEmptyMessage": "Add a transaction that repeats, such as the rent or the salary, and each one is recorded on its day.",
+  "@recurrencesEmptyMessage": {
+    "description": "Message of the empty recurring transactions page."
+  },
+  "recurrencesLimitReached": "You've reached the limit of {max} recurring transactions, ended ones included. Delete one to create another.",
+  "@recurrencesLimitReached": {
+    "description": "Notice when the recurring transactions cap is reached.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrencesLoadError": "Couldn't load the recurring transactions",
+  "@recurrencesLoadError": {
+    "description": "Error title of the recurring transactions page."
+  },
+  "recurrencesSection": "{kind, select, expense{Expenses} income{Income} transfer{Transfers} other{Others}}",
+  "@recurrencesSection": {
+    "description": "Heading of the active recurring transactions of one type.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrencesEndedSection": "Ended",
+  "@recurrencesEndedSection": {
+    "description": "Heading of the recurring transactions that ended."
+  },
+  "recurrencesTotalsExpense": "Recurring expenses",
+  "@recurrencesTotalsExpense": {
+    "description": "Label of the monthly total of the active recurring expenses."
+  },
+  "recurrencesTotalsIncome": "Recurring income",
+  "@recurrencesTotalsIncome": {
+    "description": "Label of the monthly total of the active recurring income."
+  },
+  "recurrencesPerMonth": "{amount} a month",
+  "@recurrencesPerMonth": {
+    "description": "A monthly average amount (weekly ones count about 4.35 times, yearly ones a twelfth).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrencesPerMonthSemantics": "About {amount} a month",
+  "@recurrencesPerMonthSemantics": {
+    "description": "Screen reader form of a monthly average amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrencesTotalsHint": "Monthly average of the active ones.",
+  "@recurrencesTotalsHint": {
+    "description": "Note under the monthly totals of recurring transactions."
+  },
+  "recurrencesUpcomingTitle": "Next {days} days",
+  "@recurrencesUpcomingTitle": {
+    "description": "Heading of the occurrences the recurring transactions will record soon.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrencesUpcomingEmpty": "Nothing scheduled in the next {days} days.",
+  "@recurrencesUpcomingEmpty": {
+    "description": "Shown when no occurrence comes soon.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrencesUpcomingShowAll": "Show all ({count})",
+  "@recurrencesUpcomingShowAll": {
+    "description": "Button that shows every upcoming occurrence.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrencesProjected": "Projected",
+  "@recurrencesProjected": {
+    "description": "Badge of an occurrence a recurring transaction will record (not recorded yet)."
+  },
+  "recurrencesNext": "Next: {date}",
+  "@recurrencesNext": {
+    "description": "The day of a recurring transaction's next occurrence.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrencesEnded": "Ended",
+  "@recurrencesEnded": {
+    "description": "A recurring transaction that records nothing else."
+  },
+  "recurrencesEndedOn": "Ended on {date}",
+  "@recurrencesEndedOn": {
+    "description": "The last day of a recurring transaction that ended.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrenceTransferTitle": "Transfer to {account}",
+  "@recurrenceTransferTitle": {
+    "description": "Name of a recurring transfer without a description.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrenceEveryDay": "{count, plural, =1{Every day} other{Every {count} days}}",
+  "@recurrenceEveryDay": {
+    "description": "How often a daily rule repeats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceEveryWeek": "{count, plural, =1{Every week} other{Every {count} weeks}}",
+  "@recurrenceEveryWeek": {
+    "description": "How often a weekly rule repeats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceEveryMonth": "{count, plural, =1{Every month} other{Every {count} months}}",
+  "@recurrenceEveryMonth": {
+    "description": "How often a monthly rule repeats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceEveryYear": "{count, plural, =1{Every year} other{Every {count} years}}",
+  "@recurrenceEveryYear": {
+    "description": "How often a yearly rule repeats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceOnDay": "day {day}",
+  "@recurrenceOnDay": {
+    "description": "The day of the month a monthly rule falls on, after the frequency (Every month · day 10).",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceFrequency": "{frequency, select, daily{Daily} weekly{Weekly} monthly{Monthly} yearly{Yearly} other{Other}}",
+  "@recurrenceFrequency": {
+    "description": "A frequency option of the recurrence form.",
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "recurrenceUnitDays": "{count, plural, =1{day} other{days}}",
+  "@recurrenceUnitDays": {
+    "description": "Unit after the interval field of a daily rule (Every 2 days).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceUnitWeeks": "{count, plural, =1{week} other{weeks}}",
+  "@recurrenceUnitWeeks": {
+    "description": "Unit after the interval field of a weekly rule.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceUnitMonths": "{count, plural, =1{month} other{months}}",
+  "@recurrenceUnitMonths": {
+    "description": "Unit after the interval field of a monthly rule.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceUnitYears": "{count, plural, =1{year} other{years}}",
+  "@recurrenceUnitYears": {
+    "description": "Unit after the interval field of a yearly rule.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurrenceEdit": "Edit",
+  "@recurrenceEdit": {
+    "description": "Button that opens the form of a recurring transaction."
+  },
+  "recurrenceStop": "End",
+  "@recurrenceStop": {
+    "description": "Button that ends a recurring transaction today."
+  },
+  "recurrenceStopTitle": "End this recurring transaction?",
+  "@recurrenceStopTitle": {
+    "description": "Title of the dialog before ending a recurring transaction."
+  },
+  "recurrenceStopMessage": "Nothing new is recorded from tomorrow on; what's already recorded stays. You can start it again by editing its end.",
+  "@recurrenceStopMessage": {
+    "description": "Message of the dialog before ending a recurring transaction."
+  },
+  "recurrenceStoppedToast": "Recurring transaction ended",
+  "@recurrenceStoppedToast": {
+    "description": "Toast after a recurring transaction is ended."
+  },
+  "recurrenceDelete": "Delete",
+  "@recurrenceDelete": {
+    "description": "Button that deletes a recurring transaction."
+  },
+  "recurrenceDeleteTitle": "Delete this recurring transaction?",
+  "@recurrenceDeleteTitle": {
+    "description": "Title of the dialog before deleting a recurring transaction."
+  },
+  "recurrenceDeleteMessage": "It leaves your list and records nothing else. The transactions it already recorded stay.",
+  "@recurrenceDeleteMessage": {
+    "description": "Message of the dialog before deleting a recurring transaction."
+  },
+  "recurrenceDeletedToast": "Recurring transaction deleted",
+  "@recurrenceDeletedToast": {
+    "description": "Toast after a recurring transaction is deleted."
+  },
+  "recurrenceCreatedToast": "Recurring transaction added",
+  "@recurrenceCreatedToast": {
+    "description": "Toast after a recurring transaction is created."
+  },
+  "recurrenceSavedToast": "Recurring transaction saved",
+  "@recurrenceSavedToast": {
+    "description": "Toast after a recurring transaction's changes are saved."
+  },
+  "recurrenceDetailRule": "Repeats",
+  "@recurrenceDetailRule": {
+    "description": "Label of a recurring transaction's rule on its page."
+  },
+  "recurrenceDetailStart": "Start",
+  "@recurrenceDetailStart": {
+    "description": "Label of a recurring transaction's first day on its page."
+  },
+  "recurrenceDetailEnd": "End",
+  "@recurrenceDetailEnd": {
+    "description": "Label of a recurring transaction's last day on its page."
+  },
+  "recurrenceDetailNoEnd": "Never",
+  "@recurrenceDetailNoEnd": {
+    "description": "A recurring transaction with no last day."
+  },
+  "recurrenceDetailNext": "Next",
+  "@recurrenceDetailNext": {
+    "description": "Label of a recurring transaction's next occurrence on its page."
+  },
+  "recurrenceDetailUpcoming": "Next occurrences",
+  "@recurrenceDetailUpcoming": {
+    "description": "Heading of the next days a recurring transaction will record."
+  },
+  "recurrenceDetailUpcomingEmpty": "No occurrence in the next year.",
+  "@recurrenceDetailUpcomingEmpty": {
+    "description": "Shown when a recurring transaction records nothing in the coming year."
+  },
+  "recurrenceDetailCreated": "Already recorded",
+  "@recurrenceDetailCreated": {
+    "description": "Heading of the transactions a recurring transaction recorded."
+  },
+  "recurrenceDetailCreatedEmpty": "Nothing recorded yet.",
+  "@recurrenceDetailCreatedEmpty": {
+    "description": "Shown when a recurring transaction recorded nothing yet."
+  },
+  "recurrenceNotFoundTitle": "Recurring transaction not found",
+  "@recurrenceNotFoundTitle": {
+    "description": "Title when the recurring transaction of a page no longer exists."
+  },
+  "recurrenceNotFoundMessage": "It may have been deleted.",
+  "@recurrenceNotFoundMessage": {
+    "description": "Message when the recurring transaction of a page no longer exists."
+  },
+  "transactionFormRepeat": "Repeat",
+  "@transactionFormRepeat": {
+    "description": "Switch of the new transaction form that makes it a recurring one."
+  },
+  "transactionFormRepeatHint": "Recorded by itself on each day of the rule.",
+  "@transactionFormRepeatHint": {
+    "description": "Under the repeat switch."
+  },
+  "transactionFormStartsOn": "Starts on",
+  "@transactionFormStartsOn": {
+    "description": "Label of the first day of a new recurring transaction."
+  },
+  "transactionFormNextOccurrence": "Next occurrence",
+  "@transactionFormNextOccurrence": {
+    "description": "Label of the day of a recurring transaction's next occurrence while it is edited."
+  },
+  "transactionFormFrequency": "Frequency",
+  "@transactionFormFrequency": {
+    "description": "Label of the frequency of a recurring transaction."
+  },
+  "transactionFormEvery": "Every",
+  "@transactionFormEvery": {
+    "description": "Label of the interval of a recurring transaction (every 2 months)."
+  },
+  "transactionFormEnds": "Ends",
+  "@transactionFormEnds": {
+    "description": "Label of how a recurring transaction ends."
+  },
+  "transactionFormEnd": "{end, select, never{Never} onDay{On a day} afterCount{After a number of times} other{Never}}",
+  "@transactionFormEnd": {
+    "description": "An option of how a recurring transaction ends.",
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionFormEndDate": "Last day",
+  "@transactionFormEndDate": {
+    "description": "Label of the last day a recurring transaction may record on."
+  },
+  "transactionFormCount": "Number of times",
+  "@transactionFormCount": {
+    "description": "Label of how many times a recurring transaction records before it ends."
+  },
+  "transactionFormEndBeforeStart": "The last day can't come before the start.",
+  "@transactionFormEndBeforeStart": {
+    "description": "Error when a recurring transaction ends before it starts."
+  },
+  "transactionFormRulePreview": "Next: {dates}",
+  "@transactionFormRulePreview": {
+    "description": "The next days a rule gives, as a list.",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionFormRuleLast": "The last one on {date}",
+  "@transactionFormRuleLast": {
+    "description": "The last day a rule with an end gives (the preview ends the sentence).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionFormRuleNone": "No occurrence is left with these choices.",
+  "@transactionFormRuleNone": {
+    "description": "When a rule gives no day from the start shown."
+  },
+  "transactionFormShortMonths": "In shorter months, on the last day.",
+  "@transactionFormShortMonths": {
+    "description": "Note of a monthly or yearly rule on a day past the 28th."
+  },
+  "transactionFormAfterLast": "Pick a day after {date}, the last one recorded.",
+  "@transactionFormAfterLast": {
+    "description": "Error when the next occurrence picked is not after the last one recorded.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionFormRecurrenceHint": "Changes reach the next occurrences; the ones already recorded stay as they are.",
+  "@transactionFormRecurrenceHint": {
+    "description": "Banner of the recurring transaction form while editing."
+  },
+  "transactionFormRecurrenceEnded": "This recurring transaction ended. Pick a later last day, or Never, to start it again.",
+  "@transactionFormRecurrenceEnded": {
+    "description": "Banner of the form of a recurring transaction that ended."
+  },
+  "transactionFormEditRecurrence": "Edit recurring",
+  "@transactionFormEditRecurrence": {
+    "description": "Title of the form of a recurring transaction being edited."
+  },
+  "transactionFormCreateRecurrence": "Add recurring",
+  "@transactionFormCreateRecurrence": {
+    "description": "Button that creates a recurring transaction."
+  },
+  "transactionFormSeeRecurrence": "See recurring",
+  "@transactionFormSeeRecurrence": {
+    "description": "Link from an occurrence's form to its recurring transaction."
   }
 }
