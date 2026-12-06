@@ -24,6 +24,7 @@ import 'package:monthra/features/accounts/presentation/widgets/account_tile.dart
 import 'package:monthra/features/accounts/presentation/widgets/invoice_views.dart';
 import 'package:monthra/features/transactions/application/transactions_providers.dart';
 import 'package:monthra/features/transactions/data/models/transaction.dart';
+import 'package:monthra/features/transactions/domain/transaction_rules.dart';
 import 'package:monthra/features/transactions/domain/transactions_query.dart';
 import 'package:monthra/features/transactions/presentation/feed_pager.dart';
 import 'package:monthra/features/transactions/presentation/transaction_form.dart';
@@ -629,6 +630,16 @@ class _InvoicesCardState extends ConsumerState<_InvoicesCard> {
     final Widget body;
     Widget? others;
     final focused = shown?.where((i) => i.month == focus).firstOrNull;
+    // The same query as the invoice's entries, so one read serves both.
+    final projected = ref.watch(
+      scheduledEntriesProvider(
+        TransactionsQuery(
+          month: focus,
+          accountId: widget.account.id,
+          invoice: focus,
+        ),
+      ),
+    );
     if (shown != null && (focused != null || waiting)) {
       body = _dimmed(
         context,
@@ -636,7 +647,15 @@ class _InvoicesCardState extends ConsumerState<_InvoicesCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (focused != null) InvoiceSummary(invoice: focused),
+            if (focused != null)
+              InvoiceSummary(
+                invoice: focused,
+                scheduled: projectedCharges(
+                  projected.value ?? const [],
+                  widget.account.id,
+                  focus,
+                ),
+              ),
             if (focused != null && _payable(focused)) ...[
               const SizedBox(height: MonthraSpacing.x4),
               Align(

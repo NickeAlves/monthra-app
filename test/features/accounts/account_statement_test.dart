@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/features/accounts/presentation/account_detail_page.dart';
+import 'package:monthra/features/transactions/presentation/widgets/transaction_row.dart';
 
 import '../../helpers/app.dart';
 import '../../helpers/finance_fixtures.dart';
@@ -62,13 +63,17 @@ void main() {
         expect(find.text(pt.accountStatementTitle), findsOneWidget);
 
         // Opening: today's balance less November up to today; closing: plus
-        // the gym fee scheduled for the 28th.
+        // the gym fee scheduled for the 28th and Friday's transfer to
+        // savings, which the recurrence will record on the 27th.
         expect(find.text(pt.accountStatementOpening), findsOneWidget);
         expect(findAmount(brl(-30922)), findsOneWidget);
         expect(find.text(pt.accountStatementClosing), findsOneWidget);
-        expect(findAmount(brl(507420)), findsOneWidget);
+        expect(findAmount(brl(507420 - 50000)), findsOneWidget);
+        expect(find.text(pt.recurrencesProjected), findsOneWidget);
+        expect(findAmount('−${brl(50000)}'), findsOneWidget);
         for (final balance in [
-          507420,
+          457420,
+          473410,
           523410,
           569088,
           465088,
@@ -93,6 +98,52 @@ void main() {
         expect(find.text(pt.invoicesTitle), findsNothing);
       },
     );
+
+    testWidgets('a later month counts what the recurrences will record', (
+      tester,
+    ) async {
+      final server = await pumpAccounts(
+        tester,
+        location: '/accounts/acc-checking?month=2026-12',
+        size: _tall,
+      );
+      expect(
+        sentTo(server, 'GET', '/api/v1/recurrences/upcoming').single.query,
+        {'from': '2026-12-01', 'to': '2026-12-31', 'asOf': '2026-11-23'},
+      );
+      // Nothing recorded on it after November: the server's balance on both
+      // edges is November's closing (507420). The opening takes Friday's
+      // transfer of the 27th; the closing all of December too: the salary,
+      // the rent, the streaming and four more transfers.
+      const recorded = 507420;
+      const opening = recorded - 50000;
+      const closing = opening + 850000 - 250000 - 3990 - 4 * 50000;
+      expect(find.text(pt.accountStatementOpening), findsOneWidget);
+      expect(findAmount(brl(opening)), findsOneWidget);
+      expect(findAmount(brl(closing)), findsOneWidget);
+      expect(find.text(pt.recurrencesProjected), findsNWidgets(7));
+      // Each day's balance at its end, the 25th back to the 4th.
+      for (final balance in [
+        closing,
+        closing + 50000,
+        closing + 100000,
+        closing + 103990,
+        closing + 153990,
+        closing + 403990,
+        // The 4th: the salary not in yet, that Friday's transfer out.
+        opening - 50000,
+      ]) {
+        expect(
+          findAmount(pt.accountStatementDayBalance(brl(balance))),
+          findsOneWidget,
+          reason: '$balance',
+        );
+      }
+      // The dollars' cloud plan and the card's course are not this
+      // account's.
+      expect(find.text('Nuvem'), findsNothing);
+      expect(find.text('Curso de inglês'), findsNothing);
+    });
 
     testWidgets("the statement's month moves with the address", (tester) async {
       final server = await pumpAccounts(
@@ -140,6 +191,7 @@ void main() {
       await pumpAccounts(
         tester,
         location: '/accounts/acc-savings?month=2027-03',
+        server: ProfileServer(recurrences: []),
         size: _tall,
       );
       expect(find.text(pt.transactionsEmptyTitle('Março de 2027')), findsOne);
@@ -227,6 +279,38 @@ void main() {
         tester.appLocation.toString(),
         '/transactions?account=acc-card&invoice=2026-12',
       );
+    });
+
+    testWidgets(
+      'the open invoice lists the charges still to come, with a note',
+      (tester) async {
+        await pumpAccounts(tester, location: '/accounts/acc-card', size: _tall);
+        // The course starts on December 1st, before the invoice closes on
+        // the 3rd; January's falls on the next one.
+        final course = find.descendant(
+          of: find.ancestor(
+            of: find.text(pt.recurrencesProjected),
+            matching: find.byType(TransactionRow),
+          ),
+          matching: find.text('Curso de inglês'),
+        );
+        expect(course, findsOneWidget);
+        expect(findAmount(pt.invoiceScheduled(brl(19000))), findsOneWidget);
+        // The total stays what is recorded.
+        expect(find.text(pt.invoiceTotal), findsOneWidget);
+      },
+    );
+
+    testWidgets('an invoice with nothing still to come has no note', (
+      tester,
+    ) async {
+      await pumpAccounts(
+        tester,
+        location: '/accounts/acc-card?invoice=2026-11',
+        size: _tall,
+      );
+      expect(find.text(pt.recurrencesProjected), findsNothing);
+      expect(find.textContaining('previsto'), findsNothing);
     });
 
     testWidgets('another invoice lists its own entries', (tester) async {
