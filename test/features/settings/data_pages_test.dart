@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:monthra/app/routes.dart';
+import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/files/file_saver.dart';
 import 'package:monthra/features/auth/application/auth_controller.dart';
 import 'package:monthra/features/auth/application/auth_state.dart';
@@ -270,6 +271,34 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('the button spins once the question is answered', (
+      tester,
+    ) async {
+      final server = await pumpData(
+        tester,
+        location: AppRoutes.settingsDeleteAccount,
+        saver: FakeFileSaver(),
+      );
+      await tester.enterText(password(), testPassword);
+      await tapAndSettle(tester, button(deleteSubmit));
+      // Waiting on the person, not on the server.
+      expect(find.text(dialogTitle), findsOneWidget);
+      expect(find.byType(ButtonSpinner), findsNothing);
+
+      final gate = server.hold('DELETE');
+      await tapAndSettle(tester, button(dialogConfirm));
+      expect(
+        find.descendant(
+          of: button(deleteSubmit),
+          matching: find.byType(ButtonSpinner),
+        ),
+        findsOneWidget,
+      );
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(server.deleted, isTrue);
     });
 
     testWidgets('a wrong password deletes nothing', (tester) async {

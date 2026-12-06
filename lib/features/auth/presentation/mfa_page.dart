@@ -115,7 +115,7 @@ class _MfaPageState extends ConsumerState<MfaPage> {
               child: ShadButton(
                 enabled: !_busy && !_locked.running,
                 onPressed: _submit,
-                child: ButtonLabel(l10n.authMfaVerifyButton),
+                child: ButtonLabel(l10n.authMfaVerifyButton, busy: _busy),
               ),
             ),
           ),

@@ -122,7 +122,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             child: ShadButton(
               enabled: !_busy,
               onPressed: _submit,
-              child: ButtonLabel(l10n.authForgotButton),
+              child: ButtonLabel(l10n.authForgotButton, busy: _busy),
             ),
           ),
           const SizedBox(height: MonthraSpacing.x4),

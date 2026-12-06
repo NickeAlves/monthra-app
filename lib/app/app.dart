@@ -86,11 +86,15 @@ class _MonthraAppState extends ConsumerState<MonthraApp> {
       supportedLocales: AppLocale.supportedLocales,
       // ShadApp adds the shadcn, Material, Cupertino and Widgets ones.
       localizationsDelegates: const [AppLocalizations.delegate],
-      builder: (context, child) => switch (gate) {
-        _Gate.booting => const BootScreen(),
-        _Gate.unavailable => const BootUnavailable(),
-        _Gate.open => child ?? const SizedBox.shrink(),
-      },
+      // Below the localizations: what a working button is read as.
+      builder: (context, child) => MonthraBusyLabel(
+        label: context.l10n.appLoading,
+        child: switch (gate) {
+          _Gate.booting => const BootScreen(),
+          _Gate.unavailable => const BootUnavailable(),
+          _Gate.open => child ?? const SizedBox.shrink(),
+        },
+      ),
     );
   }
 }

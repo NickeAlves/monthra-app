@@ -152,7 +152,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
             child: ShadButton(
               enabled: !_busy,
               onPressed: _submit,
-              child: ButtonLabel(l10n.authResetButton),
+              child: ButtonLabel(l10n.authResetButton, busy: _busy),
             ),
           ),
         ],

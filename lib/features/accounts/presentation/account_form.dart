@@ -265,6 +265,7 @@ class _AccountFormState extends ConsumerState<AccountForm> {
             onPressed: _submit,
             child: ButtonLabel(
               _editing ? l10n.accountFormSave : l10n.accountFormCreate,
+              busy: _busy,
             ),
           ),
         ),

@@ -181,7 +181,7 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
             child: ShadButton(
               enabled: !_busy && seconds == 0,
               onPressed: _resend,
-              leading: const Icon(LucideIcons.mail300),
+              leading: ButtonIcon(LucideIcons.mail300, busy: _busy),
               child: ButtonLabel(
                 seconds > 0
                     ? l10n.authResendIn(seconds)

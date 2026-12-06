@@ -31,17 +31,17 @@ class DeleteAccountPage extends ConsumerWidget {
     );
     void back() => context.go(AppRoutes.settings);
 
+    Future<bool> confirm() => showMonthraConfirm(
+      context,
+      title: l10n.deleteAccountDialogTitle,
+      description: l10n.deleteAccountDialogDescription,
+      confirmLabel: l10n.deleteAccountDialogConfirm,
+      cancelLabel: l10n.appCancel,
+      barrierLabel: l10n.appClose,
+      destructive: true,
+    );
+
     Future<void> delete(String password, String code) async {
-      final confirmed = await showMonthraConfirm(
-        context,
-        title: l10n.deleteAccountDialogTitle,
-        description: l10n.deleteAccountDialogDescription,
-        confirmLabel: l10n.deleteAccountDialogConfirm,
-        cancelLabel: l10n.appCancel,
-        barrierLabel: l10n.appClose,
-        destructive: true,
-      );
-      if (!confirmed || !context.mounted) return;
       final auth = ref.read(authControllerProvider.notifier);
       try {
         await ref
@@ -129,6 +129,7 @@ class DeleteAccountPage extends ConsumerWidget {
                 askCode: watchMfaEnabled(ref),
                 submitLabel: l10n.deleteAccountSubmit,
                 destructive: true,
+                confirm: confirm,
                 onSubmit: delete,
               ),
             ),
