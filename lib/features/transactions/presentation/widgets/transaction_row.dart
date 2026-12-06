@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/format/display_format.dart';
+import 'package:monthra/core/money/money_format.dart';
 import 'package:monthra/features/accounts/data/models/account.dart';
 import 'package:monthra/features/categories/data/models/category.dart';
 import 'package:monthra/features/transactions/data/models/transaction.dart';
@@ -13,6 +14,11 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// then the category, the account (from -> to for a transfer), the
 /// installment, "Repeats", what a transfer between currencies added and
 /// the tags; a day after [today] reads "Scheduled".
+///
+/// Seen from one account ([perspective], an account's statement) the
+/// amount is what it moved there ([Transaction.signedFor], in that leg's
+/// currency): a transfer keeps the text color with its sign (out `−`, in
+/// `+`), and the account's own name leaves the details.
 class TransactionRow extends StatelessWidget {
   const new({
     required this.transaction,
@@ -20,6 +26,7 @@ class TransactionRow extends StatelessWidget {
     required this.categories,
     required this.today,
     required this.onPressed,
+    this.perspective,
     super.key,
   });
 
@@ -28,6 +35,10 @@ class TransactionRow extends StatelessWidget {
   final Map<String, Category> categories;
   final DateTime today;
   final VoidCallback onPressed;
+
+  /// The account whose statement shows the row; null in the transactions
+  /// list.
+  final String? perspective;
 
   @override
   Widget build(BuildContext context) {
@@ -48,9 +59,18 @@ class TransactionRow extends StatelessWidget {
       title = category?.name ?? l10n.transactionsUncategorized;
     }
 
+    final perspective = this.perspective;
+    // Seen from the transfer's destination, the other leg is what left.
+    final incoming =
+        perspective != null &&
+        t.isTransfer &&
+        t.toAccountId == perspective &&
+        t.accountId != perspective;
     final toCurrency = t.toCurrency;
     final toAmount = t.toAmount;
     final installment = t.installment;
+    final crossCurrency =
+        toCurrency != null && toAmount != null && toCurrency != t.currency;
     final details = [
       if (description.isNotEmpty && !t.isTransfer)
         category?.name ?? l10n.transactionsUncategorized,
@@ -59,7 +79,7 @@ class TransactionRow extends StatelessWidget {
           accountName(t.accountId),
           accountName(t.toAccountId),
         )
-      else
+      else if (perspective == null)
         accountName(t.accountId),
       if (installment != null)
         l10n.transactionsInstallmentShort(
@@ -67,7 +87,9 @@ class TransactionRow extends StatelessWidget {
           installment.count,
         ),
       if (t.recurrence != null) l10n.transactionsRepeats,
-      if (toCurrency != null && toAmount != null && toCurrency != t.currency)
+      if (crossCurrency && incoming)
+        l10n.transactionsSent(format.money(t.amount, t.currency))
+      else if (crossCurrency)
         l10n.transactionsReceived(format.money(toAmount, toCurrency)),
       if (t.tags.isNotEmpty) t.tags.map((tag) => '#$tag').join(' '),
     ].join(' · ');
@@ -83,14 +105,17 @@ class TransactionRow extends StatelessWidget {
       },
       title: title,
       details: details,
-      amount: t.amount,
-      currency: t.currency,
+      amount: perspective != null && t.isTransfer
+          ? t.signedFor(perspective)
+          : t.amount,
+      currency: perspective == null ? t.currency : t.currencyFor(perspective),
       kind: switch (t.kind) {
         TransactionKind.expense => AmountKind.expense,
         TransactionKind.income => AmountKind.income,
         TransactionKind.transfer ||
         TransactionKind.unknown => AmountKind.neutral,
       },
+      sign: perspective != null && t.isTransfer ? MoneySign.always : null,
       badges: [
         if (scheduled)
           ShadBadge.outline(child: Text(l10n.transactionsScheduled)),

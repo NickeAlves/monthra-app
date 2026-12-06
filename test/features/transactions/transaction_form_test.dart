@@ -1,5 +1,13 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/core/forms/money_field.dart';
+import 'package:monthra/features/transactions/application/transactions_providers.dart';
+import 'package:monthra/features/transactions/data/models/transaction.dart';
+import 'package:monthra/features/transactions/presentation/transaction_form.dart';
+import 'package:monthra/features/transactions/presentation/transactions_page.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../helpers/app.dart';
@@ -9,6 +17,26 @@ import '../../helpers/transaction_store.dart';
 import 'transactions_test_helpers.dart';
 
 const _path = '/api/v1/transactions';
+
+/// "Pay invoice" of the demo card's open invoice (December 2026).
+const _payment = TransactionPreset(
+  kind: TransactionKind.transfer,
+  toAccountId: 'acc-card',
+  amount: 85089,
+  toInvoiceMonth: YearMonth(2026, 12),
+);
+
+/// Opens the form of a new transaction from [preset] over the page.
+Future<void> _openPreset(WidgetTester tester, TransactionPreset preset) async {
+  final context = tester.element(find.byType(TransactionsPage));
+  unawaited(showTransactionForm(context, preset: preset));
+  await tester.settle();
+  expect(find.text(pt.transactionFormCreate), findsOneWidget);
+}
+
+/// Whether [select] shows [text].
+Finder _shows(Finder select, String text) =>
+    find.descendant(of: select, matching: find.text(text));
 
 void main() {
   group('a new transaction', () {
@@ -404,6 +432,98 @@ void main() {
             .enabled,
         false,
       );
+    });
+  });
+
+  group('a preset', () {
+    testWidgets('pays the invoice from an account that is not a card', (
+      tester,
+    ) async {
+      final server = await pumpTransactions(tester);
+      // The card was used last: it still never pays itself.
+      ProviderScope.containerOf(tester.element(find.byType(TransactionsPage)))
+          .read(lastTransactionAccountProvider.notifier)
+          .remember('acc-card');
+      await _openPreset(tester, _payment);
+      expect(
+        _shows(selectOf(pt.transactionFormFromAccount), 'Banco Azul'),
+        findsOne,
+      );
+      expect(
+        _shows(selectOf(pt.transactionFormToAccount), 'Cartão Roxo'),
+        findsOne,
+      );
+      expect(
+        _shows(selectOf(pt.transactionFormToInvoice), 'Dezembro de 2026'),
+        findsOne,
+      );
+
+      // Another day keeps the invoice being paid.
+      await tester.tap(find.byType(ShadDatePicker));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('13').last);
+      await tester.pumpAndSettle();
+      expect(
+        _shows(selectOf(pt.transactionFormToInvoice), 'Dezembro de 2026'),
+        findsOne,
+      );
+
+      await tester.tap(find.text(pt.transactionFormCreate));
+      await tester.settle();
+      final body = sentTo(server, 'POST', _path).single.data! as Map;
+      expect(body['kind'], 'transfer');
+      expect(body['accountId'], 'acc-checking');
+      expect(body['toAccountId'], 'acc-card');
+      expect(body['amount'], 85089);
+      expect(body['date'], '2026-11-13');
+      expect(body['toInvoiceMonth'], '2026-12');
+      expect(find.text(pt.transactionCreated), findsOneWidget);
+    });
+
+    testWidgets('another destination drops the invoice', (tester) async {
+      final server = await pumpTransactions(tester);
+      await _openPreset(tester, _payment);
+      await tester.pick(selectOf(pt.transactionFormToAccount), 'Reserva');
+      expect(find.text(pt.transactionFormToInvoice), findsNothing);
+      await tester.pick(selectOf(pt.transactionFormToAccount), 'Cartão Roxo');
+      // Back to the invoice the day pays: the last one closed.
+      expect(
+        _shows(selectOf(pt.transactionFormToInvoice), 'Novembro de 2026'),
+        findsOne,
+      );
+
+      await tester.tap(find.text(pt.transactionFormCreate));
+      await tester.settle();
+      final body = sentTo(server, 'POST', _path).single.data! as Map;
+      expect(body.containsKey('toInvoiceMonth'), isFalse);
+    });
+
+    testWidgets('from another currency the amount is what arrives', (
+      tester,
+    ) async {
+      final server = await pumpTransactions(tester);
+      await _openPreset(
+        tester,
+        const TransactionPreset(
+          kind: TransactionKind.transfer,
+          accountId: 'acc-usd',
+          toAccountId: 'acc-card',
+          amount: 85089,
+          toInvoiceMonth: YearMonth(2026, 12),
+        ),
+      );
+      expect(
+        _shows(selectOf(pt.transactionFormFromAccount), 'Conta em dólar'),
+        findsOne,
+      );
+      await tester.type(pt.transactionFormAmount, '16000');
+      await tester.tap(find.text(pt.transactionFormCreate));
+      await tester.settle();
+      final body = sentTo(server, 'POST', _path).single.data! as Map;
+      expect(body['accountId'], 'acc-usd');
+      expect(body['amount'], 16000);
+      expect(body['toAmount'], 85089);
+      expect(body['toInvoiceMonth'], '2026-12');
     });
   });
 }

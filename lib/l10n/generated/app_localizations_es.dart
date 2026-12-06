@@ -1309,6 +1309,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoiceCredit => 'Crédito para la siguiente factura';
 
   @override
+  String get invoicePay => 'Pagar factura';
+
+  @override
+  String get invoiceEntriesTitle => 'Movimientos de la factura';
+
+  @override
+  String get invoiceEntriesEmptyTitle => 'Ningún movimiento en esta factura';
+
+  @override
+  String get invoiceEntriesEmptyMessage =>
+      'Las compras, los créditos y los pagos de esta factura aparecen aquí.';
+
+  @override
+  String get accountStatementTitle => 'Extracto';
+
+  @override
+  String get accountStatementOpening => 'Saldo inicial';
+
+  @override
+  String get accountStatementClosing => 'Saldo final';
+
+  @override
+  String accountStatementDayBalance(String amount) {
+    return 'Saldo $amount';
+  }
+
+  @override
+  String accountStatementDayBalanceSemantics(String amount) {
+    return 'Saldo al final del día: $amount';
+  }
+
+  @override
+  String get accountStatementEmptyMessage =>
+      'Las transacciones de esta cuenta en el mes aparecen aquí.';
+
+  @override
+  String get accountStatementSeeAll => 'Ver en Transacciones';
+
+  @override
+  String get accountStatementLoading => 'Cargando el extracto';
+
+  @override
+  String get accountStatementLoadError => 'No se pudo cargar el extracto';
+
+  @override
   String get navCategories => 'Categorías';
 
   @override
@@ -1784,6 +1829,21 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String transactionsReceived(String amount) {
     return '$amount recibidos';
+  }
+
+  @override
+  String transactionsSent(String amount) {
+    return '$amount enviados';
+  }
+
+  @override
+  String transactionsInvoiceChip(String month) {
+    return 'Factura $month';
+  }
+
+  @override
+  String transactionsInvoiceEmptyTitle(String month) {
+    return 'Nada en la factura de $month';
   }
 
   @override

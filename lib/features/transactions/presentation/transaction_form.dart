@@ -37,7 +37,9 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 enum TransactionFormResult { created, saved, deleted }
 
 /// What a new transaction starts with ("Pay invoice": a transfer to the
-/// card of the invoice's remaining amount).
+/// card of the invoice's remaining amount). With a [toAccountId], [amount]
+/// is in that account's currency, and [toInvoiceMonth] stays when the day
+/// changes.
 @immutable
 final class TransactionPreset {
   const new({
@@ -170,10 +172,10 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
 
   late TransactionKind _kind = _before?.kind ?? widget.preset.kind;
   late final MoneyController _amount = MoneyController(
-    minor: _before?.amount ?? widget.preset.amount,
+    minor: _before?.amount ?? (_presetArrives ? null : widget.preset.amount),
   );
   late final MoneyController _toAmount = MoneyController(
-    minor: _before?.toAmount,
+    minor: _before?.toAmount ?? (_presetArrives ? widget.preset.amount : null),
   );
   late final TextEditingController _description = TextEditingController(
     text: _before?.description ?? '',
@@ -189,6 +191,10 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   /// The invoices the person picked; null follows the day.
   YearMonth? _invoice;
   late YearMonth? _toInvoice = widget.preset.toInvoiceMonth;
+
+  /// [_toInvoice] is the preset's: the invoice being paid, which a change
+  /// of day keeps.
+  late bool _toInvoiceFromPreset = _toInvoice != null;
   late List<String> _tags = [...?_before?.tags];
 
   late final _Snapshot _opened = _snapshot();
@@ -229,19 +235,42 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       ref.read(accountsProvider).value ?? const [];
 
   /// The preset's account, else the last one used, else the first one
-  /// open.
+  /// open; never the preset's destination. Paying into an account ("Pay
+  /// invoice"), the last one used or the first open one counts only when
+  /// it is not a card, in the destination's currency first.
   String? _defaultAccount() {
+    final preset = widget.preset;
     final open = [
       for (final a in _allAccounts)
-        if (!a.archived) a.id,
+        if (!a.archived && a.id != preset.toAccountId) a,
     ];
-    for (final id in [
-      widget.preset.accountId,
-      ref.read(lastTransactionAccountProvider),
-    ]) {
-      if (id != null && open.contains(id)) return id;
+    Account? openOne(String? id) => open.where((a) => a.id == id).firstOrNull;
+    if (openOne(preset.accountId) case final chosen?) return chosen.id;
+    final last = openOne(ref.read(lastTransactionAccountProvider));
+    final to = _accountOf(preset.toAccountId);
+    if (to == null) return (last ?? open.firstOrNull)?.id;
+    for (final sameCurrency in [true, false]) {
+      bool fits(Account a) =>
+          !a.isCard && (!sameCurrency || a.currency == to.currency);
+      if (last != null && fits(last)) return last.id;
+      if (open.where(fits).firstOrNull case final first?) return first.id;
     }
-    return open.firstOrNull;
+    return open.firstOrNull?.id;
+  }
+
+  /// A preset's amount with a destination is in the destination's
+  /// currency (an invoice's remaining): from an account in another
+  /// currency it is what arrives, and what leaves starts empty.
+  bool get _presetArrives {
+    final preset = widget.preset;
+    if (_before != null ||
+        preset.amount == null ||
+        preset.kind != TransactionKind.transfer) {
+      return false;
+    }
+    final from = _accountOf(_accountId);
+    final to = _accountOf(preset.toAccountId);
+    return from != null && to != null && from.currency != to.currency;
   }
 
   Account? _accountOf(String? id) {
@@ -511,6 +540,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   void _toAccountChanged(String? id) => setState(() {
     _toAccountId = id;
     _toInvoice = null;
+    _toInvoiceFromPreset = false;
   });
 
   @override
@@ -755,7 +785,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
               onChanged: (day) => setState(() {
                 _date = day;
                 _invoice = null;
-                _toInvoice = null;
+                if (!_toInvoiceFromPreset) _toInvoice = null;
               }),
             ),
             if (split) ...[
@@ -820,7 +850,10 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
                 before: 12,
                 after: 3,
                 serverError: _fieldError('toInvoiceMonth'),
-                onChanged: (month) => setState(() => _toInvoice = month),
+                onChanged: (month) => setState(() {
+                  _toInvoice = month;
+                  _toInvoiceFromPreset = false;
+                }),
               ),
             ],
             gap,

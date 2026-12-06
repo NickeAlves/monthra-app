@@ -164,11 +164,11 @@ List<Map<String, Object?>> demoTransactions() => [
 ];
 
 /// The transaction routes of a fake API, on a list it keeps ([items]):
-/// pages of [pageSize] (filters by days, account on either leg, category,
-/// kind, tag and text, newest day first), creation (installments split as
-/// the server does, card invoices by `CardCycle`), changes and deletions
-/// with `?scope=`, and the tags in use. [accounts] gives currencies and
-/// card cycles.
+/// pages of [pageSize] (filters by days, account on either leg, a card's
+/// invoice, category, kind, tag and text, newest day first), creation
+/// (installments split as the server does, card invoices by `CardCycle`),
+/// changes and deletions with `?scope=`, and the tags in use. [accounts]
+/// gives currencies and card cycles.
 final class TransactionStore {
   new({required this.accounts, List<Map<String, Object?>>? items})
     : items = items ?? demoTransactions();
@@ -248,6 +248,25 @@ final class TransactionStore {
     return null;
   }
 
+  /// What the entries dated after [after] up to [until] (civil days,
+  /// `YYYY-MM-DD`, either bound open when null) moved on account [id]:
+  /// the server's balance rule (`signedLegs`).
+  int movedOn(String id, {String? after, String? until}) {
+    var sum = 0;
+    for (final t in items) {
+      final date = t['date']! as String;
+      if (after != null && date.compareTo(after) <= 0) continue;
+      if (until != null && date.compareTo(until) > 0) continue;
+      final amount = t['amount']! as int;
+      if (t['accountId'] == id) {
+        sum += t['kind'] == 'income' ? amount : -amount;
+      } else if (t['toAccountId'] == id) {
+        sum += (t['toAmount'] as int?) ?? amount;
+      }
+    }
+    return sum;
+  }
+
   Map<String, Object?>? _find(String id) {
     for (final t in items) {
       if (t['id'] == id) return t;
@@ -259,6 +278,10 @@ final class TransactionStore {
     final from = query['from'];
     final to = query['to'];
     final account = query['accountId'];
+    final invoice = query['invoice'];
+    if (invoice != null && account == null) {
+      return _invalid('accountId', 'required');
+    }
     final category = query['categoryId'];
     final kind = query['kind'];
     final tag = query['tag'];
@@ -271,6 +294,13 @@ final class TransactionStore {
                 (account == null ||
                     t['accountId'] == account ||
                     t['toAccountId'] == account) &&
+                // A card's invoice: its charges and credits, and the
+                // payments made to it.
+                (invoice == null ||
+                    (t['accountId'] == account &&
+                        t['invoiceMonth'] == invoice) ||
+                    (t['toAccountId'] == account &&
+                        t['toInvoiceMonth'] == invoice)) &&
                 (category == null || t['categoryId'] == category) &&
                 (kind == null || t['kind'] == kind) &&
                 (tag == null || (t['tags']! as List).contains(tag)) &&

@@ -25,6 +25,10 @@ List<Map<String, Object?>> _many(int count) => [
     ),
 ];
 
+/// A month as the invoice chip writes it.
+String _month(int year, int month) =>
+    DateFormat.yMMM('pt_BR').format(DateTime(year, month));
+
 String _weekday(DateTime day) =>
     toBeginningOfSentenceCase(DateFormat.MMMEd('pt_BR').format(day), 'pt');
 
@@ -120,6 +124,75 @@ void main() {
 
     await tester.tapLabel(pt.transactionsFilterRemove('Banco Azul'));
     expect(tester.appLocation.toString(), '/transactions');
+  });
+
+  testWidgets("a card's invoice takes the month's place", (tester) async {
+    final server = ProfileServer(
+      transactions: [
+        ...demoTransactions(),
+        transactionJson(
+          id: 't-pay',
+          kind: 'transfer',
+          accountId: 'acc-checking',
+          toAccountId: 'acc-card',
+          toCurrency: 'BRL',
+          amount: 30000,
+          toAmount: 30000,
+          date: '2026-11-20',
+          toInvoiceMonth: '2026-12',
+          description: 'Pagamento do cartão',
+        ),
+      ],
+    );
+    await pumpTransactions(
+      tester,
+      server: server,
+      location: '/transactions?account=acc-card&invoice=2026-12',
+    );
+    expect(sentTo(server, 'GET', '/api/v1/transactions').single.query, {
+      'invoice': '2026-12',
+      'accountId': 'acc-card',
+      'asOf': '2026-11-23',
+    });
+    // Its charges and the payment to it, whatever their month.
+    expect(find.text('Jantar'), findsOneWidget);
+    expect(find.text('TV'), findsOneWidget);
+    expect(find.text('Pagamento do cartão'), findsOneWidget);
+    expect(find.text('Supermercado'), findsNothing);
+    expect(find.bySemanticsLabel(pt.dashboardPreviousMonth), findsNothing);
+    expect(find.bySemanticsLabel(pt.transactionsFiltersActive(2)), findsOne);
+
+    final chip = pt.transactionsInvoiceChip(_month(2026, 12));
+    await tester.tapLabel(pt.transactionsFilterRemove(chip));
+    expect(
+      tester.appLocation.toString(),
+      '/transactions?month=2026-12&account=acc-card',
+    );
+    expect(find.bySemanticsLabel(pt.dashboardPreviousMonth), findsOneWidget);
+    expect(find.text('Pagamento do cartão'), findsNothing);
+    expect(find.text('Jantar'), findsNothing);
+    expect(find.text('TV'), findsOneWidget);
+  });
+
+  testWidgets('without its card the invoice goes too', (tester) async {
+    await pumpTransactions(
+      tester,
+      location: '/transactions?account=acc-card&invoice=2026-12',
+    );
+    await tester.tapLabel(pt.transactionsFilterRemove('Cartão Roxo'));
+    expect(tester.appLocation.toString(), '/transactions?month=2026-12');
+  });
+
+  testWidgets('an empty invoice says so', (tester) async {
+    await pumpTransactions(
+      tester,
+      location: '/transactions?account=acc-card&invoice=2027-06',
+    );
+    expect(
+      find.text(pt.transactionsInvoiceEmptyTitle(_month(2027, 6))),
+      findsOneWidget,
+    );
+    expect(find.text(pt.transactionsNoMatchTitle), findsNothing);
   });
 
   testWidgets('the categories follow the type in the filters', (tester) async {

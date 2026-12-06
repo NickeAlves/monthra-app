@@ -37,6 +37,36 @@ void main() {
       expect(stream.recurrence?.occurrenceDate, DateTime(2026, 11, 12));
     });
 
+    test("signs each leg from an account's side", () {
+      final salary = _demo('t-salary');
+      expect(salary.signedFor('acc-checking'), 850000);
+      expect(salary.signedFor('acc-savings'), 0);
+      expect(_demo('t-rent').signedFor('acc-checking'), -250000);
+
+      final savings = _demo('t-savings');
+      expect(savings.signedFor('acc-checking'), -100000);
+      expect(savings.signedFor('acc-savings'), 100000);
+
+      // Between currencies each side counts its own leg.
+      final exchange = _demo('t-exchange');
+      expect(exchange.signedFor('acc-usd'), -20000);
+      expect(exchange.currencyFor('acc-usd'), Currency.usd);
+      expect(exchange.signedFor('acc-checking'), 104000);
+      expect(exchange.currencyFor('acc-checking'), Currency.brl);
+      expect(exchange.signedFor('acc-card'), 0);
+
+      final unknown = Transaction.fromJson(
+        transactionJson(
+          id: 't1',
+          kind: 'adjustment',
+          accountId: 'a',
+          amount: 1,
+          date: '2026-11-01',
+        ),
+      );
+      expect(unknown.signedFor('a'), 0);
+    });
+
     test('an unknown kind or source still reads; no description in logs', () {
       final t = Transaction.fromJson({
         ...transactionJson(
@@ -265,6 +295,49 @@ void main() {
       );
     });
 
+    test('takes an invoice only with its card', () {
+      final query = TransactionsQuery.fromUri(
+        Uri.parse(
+          '/transactions?account=acc-card&invoice=2026-12&month=2026-10',
+        ),
+        testMonth,
+      );
+      expect(query.invoice, const YearMonth(2026, 12));
+      expect(query.filterCount, 2);
+      // The invoice stands for the month in the address.
+      expect(
+        query.location(testMonth),
+        '/transactions?account=acc-card&invoice=2026-12',
+      );
+      expect(
+        TransactionsQuery.fromUri(
+          Uri.parse(query.location(testMonth)),
+          testMonth,
+        ),
+        query.copyWith(month: testMonth),
+      );
+      expect(query.toApi(), {'invoice': '2026-12', 'accountId': 'acc-card'});
+      expect(
+        query.cleared,
+        const TransactionsQuery(month: YearMonth(2026, 12)),
+      );
+
+      expect(
+        TransactionsQuery.fromUri(
+          Uri.parse('/transactions?invoice=2026-12'),
+          testMonth,
+        ).invoice,
+        isNull,
+      );
+      expect(
+        TransactionsQuery.fromUri(
+          Uri.parse('/transactions?account=acc-card&invoice=2026-13'),
+          testMonth,
+        ).invoice,
+        isNull,
+      );
+    });
+
     test("asks the API for the month's days", () {
       const query = TransactionsQuery(
         month: YearMonth(2027, 2),
@@ -366,6 +439,50 @@ void main() {
           ),
         ),
         every,
+      );
+    });
+  });
+
+  group('endOfDayBalances', () {
+    Transaction t(
+      String id,
+      String date,
+      int amount, {
+      String kind = 'expense',
+    }) => Transaction.fromJson(
+      transactionJson(
+        id: id,
+        kind: kind,
+        accountId: 'a',
+        amount: amount,
+        date: date,
+      ),
+    );
+
+    // Newest first, as the API lists them; two on the 10th.
+    final items = [
+      t('t4', '2026-11-20', 500),
+      t('t3', '2026-11-10', 200),
+      t('t2', '2026-11-10', 1000, kind: 'income'),
+      t('t1', '2026-11-02', 300),
+    ];
+
+    test("each day's balance is the closing less the later days", () {
+      expect(endOfDayBalances(items, accountId: 'a', closing: 10000), {
+        DateTime(2026, 11, 20): 10000,
+        DateTime(2026, 11, 10): 10500,
+        DateTime(2026, 11, 2): 9700,
+      });
+    });
+
+    test('a day cut by the page end is already right', () {
+      expect(
+        endOfDayBalances(
+          items.take(2).toList(),
+          accountId: 'a',
+          closing: 10000,
+        ),
+        {DateTime(2026, 11, 20): 10000, DateTime(2026, 11, 10): 10500},
       );
     });
   });

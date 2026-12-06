@@ -31,6 +31,10 @@ final class DisplayFormat {
     _tag,
   );
 
+  /// `dez. de 2026`, a month inside a sentence or a chip.
+  String monthCompact(YearMonth month) =>
+      DateFormat.yMMM(_tag).format(month.firstDay);
+
   /// `nov.`, under a chart's bar.
   String monthShort(YearMonth month) =>
       DateFormat.MMM(_tag).format(month.firstDay);

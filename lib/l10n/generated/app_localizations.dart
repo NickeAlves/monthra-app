@@ -2343,6 +2343,84 @@ abstract class AppLocalizations {
   /// **'Credit for the next invoice'**
   String get invoiceCredit;
 
+  /// Button that opens a transfer to the card paying what is left of the invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay invoice'**
+  String get invoicePay;
+
+  /// Title of the list of an invoice's purchases, credits and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice entries'**
+  String get invoiceEntriesTitle;
+
+  /// Title shown when an invoice has no entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this invoice'**
+  String get invoiceEntriesEmptyTitle;
+
+  /// Text under the title of an invoice without entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases, credits and payments of this invoice show up here.'**
+  String get invoiceEntriesEmptyMessage;
+
+  /// Title of an account's transactions in a month, on the account page.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get accountStatementTitle;
+
+  /// The account's balance at the end of the month before.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get accountStatementOpening;
+
+  /// The account's balance on the month's last day, scheduled transactions of the month included.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get accountStatementClosing;
+
+  /// Beside a day's heading in the statement: the account's balance at the end of that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String accountStatementDayBalance(String amount);
+
+  /// What a screen reader says for the balance beside a day's heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance at the end of the day: {amount}'**
+  String accountStatementDayBalanceSemantics(String amount);
+
+  /// Text under the title of a month without transactions in the statement.
+  ///
+  /// In en, this message translates to:
+  /// **'This account\'s transactions in the month show up here.'**
+  String get accountStatementEmptyMessage;
+
+  /// Link to the transactions page filtered by the account (and the month or the invoice), to search and filter.
+  ///
+  /// In en, this message translates to:
+  /// **'See in Transactions'**
+  String get accountStatementSeeAll;
+
+  /// Said while the statement loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the statement'**
+  String get accountStatementLoading;
+
+  /// Title when the statement could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the statement'**
+  String get accountStatementLoadError;
+
   /// Navigation entry of the categories page.
   ///
   /// In en, this message translates to:
@@ -2912,6 +2990,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} received'**
   String transactionsReceived(String amount);
+
+  /// On the receiving account's statement: what a transfer between currencies took from its source.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} sent'**
+  String transactionsSent(String amount);
+
+  /// Filter chip of a card's invoice (the month abbreviated, e.g. Dec 2026); pressing it turns the filter off.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} invoice'**
+  String transactionsInvoiceChip(String month);
+
+  /// Title of an empty list filtered by a card's invoice (the month abbreviated).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on the {month} invoice'**
+  String transactionsInvoiceEmptyTitle(String month);
 
   /// Title of an expense or income without description whose category is gone.
   ///

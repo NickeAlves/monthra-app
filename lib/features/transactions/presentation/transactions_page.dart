@@ -17,12 +17,12 @@ import 'package:monthra/features/categories/application/categories_provider.dart
 import 'package:monthra/features/categories/data/models/category.dart';
 import 'package:monthra/features/transactions/application/transactions_providers.dart';
 import 'package:monthra/features/transactions/data/models/transaction.dart';
-import 'package:monthra/features/transactions/domain/transaction_rules.dart';
 import 'package:monthra/features/transactions/domain/transactions_query.dart';
+import 'package:monthra/features/transactions/presentation/feed_pager.dart';
 import 'package:monthra/features/transactions/presentation/transaction_filters.dart';
 import 'package:monthra/features/transactions/presentation/transaction_form.dart';
 import 'package:monthra/features/transactions/presentation/transaction_labels.dart';
-import 'package:monthra/features/transactions/presentation/widgets/transaction_row.dart';
+import 'package:monthra/features/transactions/presentation/widgets/transaction_day_list.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -35,6 +35,8 @@ typedef _Lookups = ({
 /// The transactions of a month (§1.3), newest day first, under the
 /// filters of the address (`/transactions?month&account&category&kind&tag&q`,
 /// see [TransactionsQuery]): a link or the browser's back moves them too.
+/// A card's invoice (`&invoice=`, from the account page) takes the month's
+/// place: a chip instead of the month switcher.
 /// Fifty at a time, the next ones read as the end of the list comes into
 /// view (or through "Load more"). While another month or filter loads, the
 /// last list stays on screen, dimmed. A row opens the transaction's form.
@@ -43,9 +45,6 @@ class TransactionsPage extends ConsumerStatefulWidget {
 
   /// The page's address, whose query says what shows.
   final Uri uri;
-
-  /// How close to the end of the list (in pixels) the next page is read.
-  static const double loadAhead = 480;
 
   /// How long the search waits for the typing to stop.
   static const Duration searchDelay = Duration(milliseconds: 300);
@@ -56,6 +55,7 @@ class TransactionsPage extends ConsumerStatefulWidget {
 
 class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   final ScrollController _scroll = ScrollController();
+  late final FeedPager _pager;
   late final TextEditingController _search = TextEditingController(
     text: _query.search ?? '',
   );
@@ -63,9 +63,6 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
 
   /// What showed last, kept on screen (dimmed) while another query loads.
   ({TransactionsFeedState feed, _Lookups lookups})? _shown;
-
-  /// A check for a list too short to scroll is waiting for the frame.
-  bool _fillScheduled = false;
 
   YearMonth get _current => YearMonth.of(ref.read(clockProvider)());
 
@@ -75,7 +72,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   @override
   void initState() {
     super.initState();
-    _scroll.addListener(_nearEnd);
+    _pager = FeedPager(_scroll, _loadMore);
   }
 
   @override
@@ -94,35 +91,16 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   @override
   void dispose() {
     _searchTimer?.cancel();
-    _scroll
-      ..removeListener(_nearEnd)
-      ..dispose();
+    _pager.dispose();
+    _scroll.dispose();
     _search.dispose();
     super.dispose();
   }
 
   void _go(TransactionsQuery query) => context.go(query.location(_current));
 
-  void _nearEnd() {
-    if (!_scroll.hasClients) return;
-    if (_scroll.position.extentAfter < TransactionsPage.loadAhead) {
-      _loadMore();
-    }
-  }
-
   void _loadMore() =>
       unawaited(ref.read(transactionsFeedProvider(_query).notifier).loadMore());
-
-  /// After a page comes in, a list that still does not reach
-  /// [TransactionsPage.loadAhead] past the screen reads the next one.
-  void _fillScreen() {
-    if (_fillScheduled) return;
-    _fillScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fillScheduled = false;
-      if (mounted) _nearEnd();
-    });
-  }
 
   void _searchChanged(String text) {
     _searchTimer?.cancel();
@@ -202,7 +180,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
       );
     } else if ((feed.value, lookups) case (final f?, final l?)) {
       _shown = (feed: f, lookups: l);
-      if (f.hasMore && !f.loadingMore && f.moreError == null) _fillScreen();
+      if (f.hasMore && !f.loadingMore && f.moreError == null) _pager.fill();
       body = _list(query, f, l, current);
     } else if (_shown case final shown?
         when feed.isLoading || accounts.isLoading || categories.isLoading) {
@@ -230,7 +208,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         retryLabel: l10n.appRetry,
       );
     } else {
-      body = const _ListSkeleton();
+      body = TransactionListSkeleton(label: l10n.transactionsLoading);
     }
 
     final mobile = context.monthraBreakpoint == MonthraBreakpoint.mobile;
@@ -238,16 +216,18 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
       title: l10n.navTransactions,
       controller: _scroll,
       actions: [
-        MonthSwitcher(
-          month: query.month,
-          current: current,
-          onChanged: (month) => _go(query.copyWith(month: month)),
-          labels: (
-            previous: l10n.dashboardPreviousMonth,
-            next: l10n.dashboardNextMonth,
-            current: l10n.dashboardThisMonth,
+        // An invoice spans its own days: its chip stands for the month.
+        if (query.invoice == null)
+          MonthSwitcher(
+            month: query.month,
+            current: current,
+            onChanged: (month) => _go(query.copyWith(month: month)),
+            labels: (
+              previous: l10n.dashboardPreviousMonth,
+              next: l10n.dashboardNextMonth,
+              current: l10n.dashboardThisMonth,
+            ),
           ),
-        ),
         // On a phone the bar's (+) does it.
         if (!mobile && accounts.value?.isNotEmpty == true)
           MonthraTapTarget(
@@ -289,7 +269,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   ) {
     final l10n = context.l10n;
     if (feed.items.isEmpty) {
-      if (query.hasFilters) {
+      // An invoice comes with its card: those two alone narrow nothing.
+      if (query.filterCount > (query.invoice == null ? 0 : 2)) {
         return EmptyState(
           icon: LucideIcons.searchX300,
           title: l10n.transactionsNoMatchTitle,
@@ -302,11 +283,15 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           ),
         );
       }
+      final format = DisplayFormat.of(context);
       return EmptyState(
         icon: LucideIcons.arrowLeftRight300,
-        title: l10n.transactionsEmptyTitle(
-          DisplayFormat.of(context).month(query.month),
-        ),
+        title: switch (query.invoice) {
+          final invoice? => l10n.transactionsInvoiceEmptyTitle(
+            format.monthCompact(invoice),
+          ),
+          null => l10n.transactionsEmptyTitle(format.month(query.month)),
+        },
         message: l10n.transactionsEmptyMessage,
         action: MonthraTapTarget(
           child: ShadButton(
@@ -317,41 +302,12 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
         ),
       );
     }
-    final today = ref.read(clockProvider)();
-    final days = groupByDay(feed.items);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (i, day) in days.indexed) ...[
-          if (i > 0) const SizedBox(height: MonthraSpacing.x6),
-          MonthraSection(
-            divider: i > 0,
-            title: Semantics(
-              header: true,
-              child: Text(dayHeading(context, day.day, today)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final t in day.items)
-                  TransactionRow(
-                    key: ValueKey(t.id),
-                    transaction: t,
-                    accounts: lookups.accounts,
-                    categories: lookups.categories,
-                    today: today,
-                    onPressed: () =>
-                        showTransactionForm(context, transaction: t),
-                  ),
-              ],
-            ),
-          ),
-        ],
-        if (feed.hasMore) ...[
-          const SizedBox(height: MonthraSpacing.x6),
-          _MoreFooter(feed: feed, onLoad: _loadMore),
-        ],
-      ],
+    return TransactionDayList(
+      feed: feed,
+      accounts: lookups.accounts,
+      categories: lookups.categories,
+      today: ref.read(clockProvider)(),
+      onLoadMore: _loadMore,
     );
   }
 }
@@ -386,10 +342,22 @@ class _Toolbar extends StatelessWidget {
     final chips = <(String, TransactionsQuery)>[
       if (query.kind case final kind?)
         (transactionKindPluralLabel(l10n, kind), query.copyWith(kind: null)),
+      // Without its card the invoice goes too, back to its month.
       if (query.accountId != null)
         (
           accountName ?? l10n.transactionsFilterAccount,
-          query.copyWith(accountId: null),
+          query.copyWith(
+            accountId: null,
+            invoice: null,
+            month: query.invoice ?? query.month,
+          ),
+        ),
+      if (query.invoice case final invoice?)
+        (
+          l10n.transactionsInvoiceChip(
+            DisplayFormat.of(context).monthCompact(invoice),
+          ),
+          query.copyWith(invoice: null, month: invoice),
         ),
       if (query.categoryId != null)
         (
@@ -493,91 +461,6 @@ class _Toolbar extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-/// The end of a list with more to read: "Load more" (spinning while a page
-/// comes), or what failed and a retry.
-class _MoreFooter extends StatelessWidget {
-  const new({required this.feed, required this.onLoad});
-
-  final TransactionsFeedState feed;
-  final VoidCallback onLoad;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = ShadTheme.of(context);
-    final failed = feed.moreError != null;
-    return Column(
-      children: [
-        if (failed) ...[
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              l10n.transactionsLoadMoreError,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.small.copyWith(
-                color: theme.colorScheme.destructive,
-              ),
-            ),
-          ),
-          const SizedBox(height: MonthraSpacing.x2),
-        ],
-        MonthraTapTarget(
-          child: ShadButton.outline(
-            enabled: !feed.loadingMore,
-            onPressed: onLoad,
-            child: ButtonLabel(
-              failed ? l10n.appRetry : l10n.transactionsLoadMore,
-              busy: feed.loadingMore,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The first load: a few day sections of rows.
-class _ListSkeleton extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    Widget row() => Padding(
-      padding: const EdgeInsets.symmetric(vertical: MonthraSpacing.x2),
-      child: Row(
-        children: [
-          Skeleton(
-            width: CategoryIconSize.md.box,
-            height: CategoryIconSize.md.box,
-            radius: MonthraRadii.mdAll,
-          ),
-          const SizedBox(width: MonthraSpacing.x3),
-          const Expanded(child: SkeletonText(lines: 2)),
-          const SizedBox(width: MonthraSpacing.x6),
-          const Skeleton(width: 72),
-        ],
-      ),
-    );
-    return Semantics(
-      container: true,
-      label: context.l10n.transactionsLoading,
-      child: ExcludeSemantics(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var day = 0; day < 2; day++) ...[
-              if (day > 0) const SizedBox(height: MonthraSpacing.x6),
-              const Skeleton(width: 120),
-              const SizedBox(height: MonthraSpacing.x3),
-              for (var i = 0; i < 3; i++) row(),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }
