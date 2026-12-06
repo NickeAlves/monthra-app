@@ -15,6 +15,11 @@ abstract final class AppRoutes {
   static const verifyEmail = '/verify-email';
   static const designSystem = '/design-system';
   static const transactions = '/transactions';
+  static const recurrences = '/recurrences';
+
+  /// The page of recurrence [id].
+  static String recurrence(String id) =>
+      '$recurrences/${Uri.encodeComponent(id)}';
   static const accounts = '/accounts';
 
   /// The page of account [id].
