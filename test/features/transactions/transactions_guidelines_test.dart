@@ -22,6 +22,10 @@ void main() {
       selectOf(pt.transactionFormInstallments),
       pt.transactionFormInstallmentsCount(3),
     );
+    // The form's end in view: a control half out of the scrolled sheet
+    // reads as a short tap target.
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -2000));
+    await tester.settle();
   }
 
   /// The question of how far a change to the TV's installment goes.

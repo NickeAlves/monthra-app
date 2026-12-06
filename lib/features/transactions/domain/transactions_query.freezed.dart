@@ -20,7 +20,9 @@ mixin _$TransactionsQuery {
  String? get search;/// A card's invoice: its entries (charges, credits and payments to
 /// it) in place of [month]'s days. Only with [accountId], as the API
 /// asks.
- YearMonth? get invoice;
+ YearMonth? get invoice;/// One recurrence's occurrences, every day (a recurrence's page): not
+/// part of the address.
+ String? get recurrenceId;
 /// Create a copy of TransactionsQuery
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +34,20 @@ $TransactionsQueryCopyWith<TransactionsQuery> get copyWith => _$TransactionsQuer
 @override
 bool operator ==(Object other) {
   final _this = this as TransactionsQuery;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsQuery&&(identical(other.month, _this.month) || other.month == _this.month)&&(identical(other.accountId, _this.accountId) || other.accountId == _this.accountId)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.tag, _this.tag) || other.tag == _this.tag)&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.invoice, _this.invoice) || other.invoice == _this.invoice));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TransactionsQuery&&(identical(other.month, _this.month) || other.month == _this.month)&&(identical(other.accountId, _this.accountId) || other.accountId == _this.accountId)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.tag, _this.tag) || other.tag == _this.tag)&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.invoice, _this.invoice) || other.invoice == _this.invoice)&&(identical(other.recurrenceId, _this.recurrenceId) || other.recurrenceId == _this.recurrenceId));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TransactionsQuery;
-  return Object.hash(runtimeType,_this.month,_this.accountId,_this.categoryId,_this.kind,_this.tag,_this.search,_this.invoice);
+  return Object.hash(runtimeType,_this.month,_this.accountId,_this.categoryId,_this.kind,_this.tag,_this.search,_this.invoice,_this.recurrenceId);
 }
 
 @override
 String toString() {
   final _this = this as TransactionsQuery;
-  return 'TransactionsQuery(month: ${_this.month}, accountId: ${_this.accountId}, categoryId: ${_this.categoryId}, kind: ${_this.kind}, tag: ${_this.tag}, search: ${_this.search}, invoice: ${_this.invoice})';
+  return 'TransactionsQuery(month: ${_this.month}, accountId: ${_this.accountId}, categoryId: ${_this.categoryId}, kind: ${_this.kind}, tag: ${_this.tag}, search: ${_this.search}, invoice: ${_this.invoice}, recurrenceId: ${_this.recurrenceId})';
 }
 
 
@@ -56,7 +58,7 @@ abstract mixin class $TransactionsQueryCopyWith<$Res>  {
   factory $TransactionsQueryCopyWith(TransactionsQuery value, $Res Function(TransactionsQuery) _then) = _$TransactionsQueryCopyWithImpl;
 @useResult
 $Res call({
- YearMonth month, String? accountId, String? categoryId, TransactionKind? kind, String? tag, String? search, YearMonth? invoice
+ YearMonth month, String? accountId, String? categoryId, TransactionKind? kind, String? tag, String? search, YearMonth? invoice, String? recurrenceId
 });
 
 
@@ -73,7 +75,7 @@ class _$TransactionsQueryCopyWithImpl<$Res>
 
 /// Create a copy of TransactionsQuery
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? month = null,Object? accountId = freezed,Object? categoryId = freezed,Object? kind = freezed,Object? tag = freezed,Object? search = freezed,Object? invoice = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? month = null,Object? accountId = freezed,Object? categoryId = freezed,Object? kind = freezed,Object? tag = freezed,Object? search = freezed,Object? invoice = freezed,Object? recurrenceId = freezed,}) {
   return _then(TransactionsQuery(
 month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
 as YearMonth,accountId: freezed == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
@@ -82,7 +84,8 @@ as String?,kind: freezed == kind ? _self.kind : kind // ignore: cast_nullable_to
 as TransactionKind?,tag: freezed == tag ? _self.tag : tag // ignore: cast_nullable_to_non_nullable
 as String?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
 as String?,invoice: freezed == invoice ? _self.invoice : invoice // ignore: cast_nullable_to_non_nullable
-as YearMonth?,
+as YearMonth?,recurrenceId: freezed == recurrenceId ? _self.recurrenceId : recurrenceId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -167,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( YearMonth month,  String? accountId,  String? categoryId,  TransactionKind? kind,  String? tag,  String? search,  YearMonth? invoice)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( YearMonth month,  String? accountId,  String? categoryId,  TransactionKind? kind,  String? tag,  String? search,  YearMonth? invoice,  String? recurrenceId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TransactionsQuery() when $default != null:
-return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.tag,_that.search,_that.invoice);case _:
+return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.tag,_that.search,_that.invoice,_that.recurrenceId);case _:
   return orElse();
 
 }
@@ -188,10 +191,10 @@ return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.ta
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( YearMonth month,  String? accountId,  String? categoryId,  TransactionKind? kind,  String? tag,  String? search,  YearMonth? invoice)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( YearMonth month,  String? accountId,  String? categoryId,  TransactionKind? kind,  String? tag,  String? search,  YearMonth? invoice,  String? recurrenceId)  $default,) {final _that = this;
 switch (_that) {
 case _TransactionsQuery():
-return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.tag,_that.search,_that.invoice);case _:
+return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.tag,_that.search,_that.invoice,_that.recurrenceId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +211,10 @@ return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.ta
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( YearMonth month,  String? accountId,  String? categoryId,  TransactionKind? kind,  String? tag,  String? search,  YearMonth? invoice)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( YearMonth month,  String? accountId,  String? categoryId,  TransactionKind? kind,  String? tag,  String? search,  YearMonth? invoice,  String? recurrenceId)?  $default,) {final _that = this;
 switch (_that) {
 case _TransactionsQuery() when $default != null:
-return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.tag,_that.search,_that.invoice);case _:
+return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.tag,_that.search,_that.invoice,_that.recurrenceId);case _:
   return null;
 
 }
@@ -223,7 +226,7 @@ return $default(_that.month,_that.accountId,_that.categoryId,_that.kind,_that.ta
 
 
 class _TransactionsQuery extends TransactionsQuery {
-  const _TransactionsQuery({required this.month, this.accountId, this.categoryId, this.kind, this.tag, this.search, this.invoice}): super._();
+  const _TransactionsQuery({required this.month, this.accountId, this.categoryId, this.kind, this.tag, this.search, this.invoice, this.recurrenceId}): super._();
   
 
 @override final  YearMonth month;
@@ -238,6 +241,9 @@ class _TransactionsQuery extends TransactionsQuery {
 /// it) in place of [month]'s days. Only with [accountId], as the API
 /// asks.
 @override final  YearMonth? invoice;
+/// One recurrence's occurrences, every day (a recurrence's page): not
+/// part of the address.
+@override final  String? recurrenceId;
 
 /// Create a copy of TransactionsQuery
 /// with the given fields replaced by the non-null parameter values.
@@ -249,18 +255,18 @@ _$TransactionsQueryCopyWith<_TransactionsQuery> get copyWith => __$TransactionsQ
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionsQuery&&(identical(other.month, month) || other.month == month)&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.tag, tag) || other.tag == tag)&&(identical(other.search, search) || other.search == search)&&(identical(other.invoice, invoice) || other.invoice == invoice));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransactionsQuery&&(identical(other.month, month) || other.month == month)&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.tag, tag) || other.tag == tag)&&(identical(other.search, search) || other.search == search)&&(identical(other.invoice, invoice) || other.invoice == invoice)&&(identical(other.recurrenceId, recurrenceId) || other.recurrenceId == recurrenceId));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,month,accountId,categoryId,kind,tag,search,invoice);
+    return Object.hash(runtimeType,month,accountId,categoryId,kind,tag,search,invoice,recurrenceId);
 }
 
 @override
 String toString() {
-    return 'TransactionsQuery(month: $month, accountId: $accountId, categoryId: $categoryId, kind: $kind, tag: $tag, search: $search, invoice: $invoice)';
+    return 'TransactionsQuery(month: $month, accountId: $accountId, categoryId: $categoryId, kind: $kind, tag: $tag, search: $search, invoice: $invoice, recurrenceId: $recurrenceId)';
 }
 
 
@@ -271,7 +277,7 @@ abstract mixin class _$TransactionsQueryCopyWith<$Res> implements $TransactionsQ
   factory _$TransactionsQueryCopyWith(_TransactionsQuery value, $Res Function(_TransactionsQuery) _then) = __$TransactionsQueryCopyWithImpl;
 @override @useResult
 $Res call({
- YearMonth month, String? accountId, String? categoryId, TransactionKind? kind, String? tag, String? search, YearMonth? invoice
+ YearMonth month, String? accountId, String? categoryId, TransactionKind? kind, String? tag, String? search, YearMonth? invoice, String? recurrenceId
 });
 
 
@@ -288,7 +294,7 @@ class __$TransactionsQueryCopyWithImpl<$Res>
 
 /// Create a copy of TransactionsQuery
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? month = null,Object? accountId = freezed,Object? categoryId = freezed,Object? kind = freezed,Object? tag = freezed,Object? search = freezed,Object? invoice = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? month = null,Object? accountId = freezed,Object? categoryId = freezed,Object? kind = freezed,Object? tag = freezed,Object? search = freezed,Object? invoice = freezed,Object? recurrenceId = freezed,}) {
   return _then(_TransactionsQuery(
 month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
 as YearMonth,accountId: freezed == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
@@ -297,7 +303,8 @@ as String?,kind: freezed == kind ? _self.kind : kind // ignore: cast_nullable_to
 as TransactionKind?,tag: freezed == tag ? _self.tag : tag // ignore: cast_nullable_to_non_nullable
 as String?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
 as String?,invoice: freezed == invoice ? _self.invoice : invoice // ignore: cast_nullable_to_non_nullable
-as YearMonth?,
+as YearMonth?,recurrenceId: freezed == recurrenceId ? _self.recurrenceId : recurrenceId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

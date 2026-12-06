@@ -42,6 +42,16 @@ final class DisplayFormat {
   /// `23 de nov. de 2026`.
   String day(DateTime day) => DateFormat.yMMMd(_tag).format(day);
 
+  /// `23 de nov.`: a day of no year in particular (a yearly rule's).
+  String dayMonth(DateTime day) => DateFormat.MMMd(_tag).format(day);
+
+  /// `10 de dez.` in [today]'s year, else `10 de dez. de 2027`.
+  String dayShort(DateTime day, {required DateTime today}) =>
+      day.year == today.year ? dayMonth(day) : this.day(day);
+
+  /// `domingo`, `Sunday`: the weekday's name, as the language writes it.
+  String weekday(DateTime day) => DateFormat.EEEE(_tag).format(day);
+
   /// `qua., 3 de dez.`, a list's day heading; with the year
   /// (`qua., 3 de dez. de 2025`) when [withYear].
   String weekdayDay(DateTime day, {bool withYear = false}) =>

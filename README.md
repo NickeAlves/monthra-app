@@ -167,7 +167,7 @@ Every signed-in page lives in the app shell (`lib/app/shell/`), one navigation b
 - **Tablet** (640 to 1024 px): the same sidebar with icons only; each shows its name on hover, long press or keyboard focus.
 - **Phone:** a bottom bar with the main destinations, the **(+)** new-transaction button in the middle, and **More**, a sheet with the account, the other destinations, the catalog link and sign-out.
 
-On a tablet or a desktop the sidebar has "New transaction" under the logo (an icon on the tablet's rail). The menu lists only the pages that exist: today the dashboard, Transactions, Accounts, Categories and Settings. On a phone the bar reads Painel, Transações, (+), Contas, Mais; Accounts sits in the bar until Budgets exists, then goes back to More. A feature adds its page to `ShellDestination` (`lib/app/shell/shell_destinations.dart`), choosing the bar or More for phones.
+On a tablet or a desktop the sidebar has "New transaction" under the logo (an icon on the tablet's rail). The menu lists only the pages that exist: today the dashboard, Transactions, Recurring, Accounts, Categories and Settings. On a phone the bar reads Painel, Transações, (+), Contas, Mais (which lists Recorrências, Categorias and Configurações); Accounts sits in the bar until Budgets exists, then goes back to More. A feature adds its page to `ShellDestination` (`lib/app/shell/shell_destinations.dart`), choosing the bar or More for phones.
 
 **Settings** (`/settings`, `lib/features/settings/`) holds the profile (the display name; the email is read-only, the server has no email change yet) and the preferences: language, theme, default currency (suggested when adding an account; amounts are never converted) and the budget alert emails. Language and theme apply at once; every change is saved to the profile (`PATCH /me/preferences`), one request at a time, so quick changes cost two requests at most and the last one wins. A change the server refuses goes back to the saved value and a message says so, wherever the person is in the app.
 
@@ -240,6 +240,19 @@ The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashb
 - Every write bumps the data revision: the list, the accounts, the invoices and the dashboard read again.
 
 **Try it locally:** the tag suggestions come from monthra-server's `GET /transactions/tags` (PR #27). With the seeded demo account, buy something in 3 installments on the card and compare the three invoices on the card's page; change the second installment "and the next ones"; move it to another account (only "All" is offered); filter by a tag, then share the address.
+
+## Recurring transactions
+
+`/recurrences` (`lib/features/recurrences/`) lists every recurrence from `GET /recurrences?asOf` (at most 200, ended ones included; `asOf`, the device's today, makes the server create the occurrences due first):
+
+- **On top:** what the active recurring expenses and income come to in an average month, per currency (a weekly one counts about 4.35 times, a yearly one a twelfth; transfers are left out), then the occurrences of the **next 30 days** (`GET /recurrences/upcoming?to&asOf`), by day, marked "Projected": the first ten, then "Show all".
+- **The list:** the active ones by type (Expenses, Income, Transfers), each sorted by its next day, with the rule in words ("Every month · day 10", "Every 2 weeks · Friday"), the account (or "from → to") and the next day; the ended ones last. At the cap (200, ended ones included) "New recurring" is off and a notice says why.
+- **A recurrence's page** (`/recurrences/:id`): the amount, the account(s), the category, the rule, the start, the end and the next day; its next five occurrences within a year (a card leg names its invoice); then the transactions it already recorded (`GET /transactions?recurrenceId=`, 50 a page). **Edit** opens its form; **End** (while it runs and has started) sets its last day to today, so it stays listed as ended and comes back when its end is edited; **Delete** removes it, and the transactions it recorded stay.
+- **Creating one:** "Repeat" in the new transaction form (or "New recurring", which opens it on): the day becomes the first one, the installments and the invoice leave (the server picks each occurrence's invoice by its day), and the rule follows: frequency (daily, weekly, monthly, yearly), every how many (1 to 99) and the end (never, on a day, or after 1 to 1000 times), with a preview of the next days, the last one, and how a day past the 28th falls in shorter months. A start in the past records its history at once. `POST /recurrences?asOf`.
+- **Editing one:** the same fields with the type fixed, the end as never or a day, and the **next occurrence**, which follows the rule until a day is picked: a picked day re-anchors the series there (sent as `startDate`, after the last one recorded). Only what changed goes out (`PATCH /recurrences/{id}`; an end removed is `endDate: ""`); the transactions already recorded stay as they are. An ended one has no next day: a later end, or none, brings it back (on open accounts only).
+- An occurrence's form ("Repeats" on top) links to its recurrence with "See recurring". Every write bumps the data revision, so the transactions, the accounts, the invoices and the dashboard read again.
+
+**Try it locally:** with the seeded demo account (Salary, Rent, Streaming on the card, Savings and Card payment, monthly from six months ago), compare the totals and the next 30 days with `GET /recurrences/upcoming`; add a weekly expense that started three weeks ago and ends after six times, and watch its first occurrences land in Transactions; move the rent to another day; end one and bring it back.
 
 ## Routes and sign-in
 
