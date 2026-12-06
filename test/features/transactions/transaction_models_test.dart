@@ -443,6 +443,50 @@ void main() {
     });
   });
 
+  group('endOfDayBalances', () {
+    Transaction t(
+      String id,
+      String date,
+      int amount, {
+      String kind = 'expense',
+    }) => Transaction.fromJson(
+      transactionJson(
+        id: id,
+        kind: kind,
+        accountId: 'a',
+        amount: amount,
+        date: date,
+      ),
+    );
+
+    // Newest first, as the API lists them; two on the 10th.
+    final items = [
+      t('t4', '2026-11-20', 500),
+      t('t3', '2026-11-10', 200),
+      t('t2', '2026-11-10', 1000, kind: 'income'),
+      t('t1', '2026-11-02', 300),
+    ];
+
+    test("each day's balance is the closing less the later days", () {
+      expect(endOfDayBalances(items, accountId: 'a', closing: 10000), {
+        DateTime(2026, 11, 20): 10000,
+        DateTime(2026, 11, 10): 10500,
+        DateTime(2026, 11, 2): 9700,
+      });
+    });
+
+    test('a day cut by the page end is already right', () {
+      expect(
+        endOfDayBalances(
+          items.take(2).toList(),
+          accountId: 'a',
+          closing: 10000,
+        ),
+        {DateTime(2026, 11, 20): 10000, DateTime(2026, 11, 10): 10500},
+      );
+    });
+  });
+
   test('groupByDay keeps the order and splits by civil day', () {
     final days = groupByDay([
       _demo('t-tv-2'),

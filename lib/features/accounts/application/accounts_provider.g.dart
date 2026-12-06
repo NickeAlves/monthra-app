@@ -159,6 +159,111 @@ final class InvoicesFamily extends $Family
   String toString() => r'invoicesProvider';
 }
 
+/// Account [accountId]'s balance at the end of the month before [month]
+/// (`opening`) and at the end of [month] (`closing`, its scheduled
+/// transactions included): the edges of its statement. Reset with the
+/// signed-in person, read again after a write.
+
+@ProviderFor(statementBalances)
+final statementBalancesProvider = StatementBalancesFamily._();
+
+/// Account [accountId]'s balance at the end of the month before [month]
+/// (`opening`) and at the end of [month] (`closing`, its scheduled
+/// transactions included): the edges of its statement. Reset with the
+/// signed-in person, read again after a write.
+
+final class StatementBalancesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<({int closing, int opening})>,
+          ({int closing, int opening}),
+          FutureOr<({int closing, int opening})>
+        >
+    with
+        $FutureModifier<({int closing, int opening})>,
+        $FutureProvider<({int closing, int opening})> {
+  /// Account [accountId]'s balance at the end of the month before [month]
+  /// (`opening`) and at the end of [month] (`closing`, its scheduled
+  /// transactions included): the edges of its statement. Reset with the
+  /// signed-in person, read again after a write.
+  StatementBalancesProvider._({
+    required StatementBalancesFamily super.from,
+    required (String, YearMonth) super.argument,
+  }) : super(
+         retry: noProviderRetry,
+         name: r'statementBalancesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$statementBalancesHash();
+
+  @override
+  String toString() {
+    return r'statementBalancesProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<({int closing, int opening})> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<({int closing, int opening})> create(Ref ref) {
+    final argument = this.argument as (String, YearMonth);
+    return statementBalances(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is StatementBalancesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$statementBalancesHash() => r'283dd4bf10b8287027effd2da1a3ea129979ddc6';
+
+/// Account [accountId]'s balance at the end of the month before [month]
+/// (`opening`) and at the end of [month] (`closing`, its scheduled
+/// transactions included): the edges of its statement. Reset with the
+/// signed-in person, read again after a write.
+
+final class StatementBalancesFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<({int closing, int opening})>,
+          (String, YearMonth)
+        > {
+  StatementBalancesFamily._()
+    : super(
+        retry: noProviderRetry,
+        name: r'statementBalancesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Account [accountId]'s balance at the end of the month before [month]
+  /// (`opening`) and at the end of [month] (`closing`, its scheduled
+  /// transactions included): the edges of its statement. Reset with the
+  /// signed-in person, read again after a write.
+
+  StatementBalancesProvider call(String accountId, YearMonth month) =>
+      StatementBalancesProvider._(argument: (accountId, month), from: this);
+
+  @override
+  String toString() => r'statementBalancesProvider';
+}
+
 /// The account writes of the screens. Each one tells the readers of sums
 /// ([dataRevisionProvider]) once the server answered, so the lists, the
 /// invoices and the dashboard read again.

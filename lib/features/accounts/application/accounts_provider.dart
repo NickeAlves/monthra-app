@@ -51,6 +51,30 @@ Future<List<Invoice>> invoices(
       .invoices(accountId, from: from, to: to, today: today);
 }
 
+/// Account [accountId]'s balance at the end of the month before [month]
+/// (`opening`) and at the end of [month] (`closing`, its scheduled
+/// transactions included): the edges of its statement. Reset with the
+/// signed-in person, read again after a write.
+@Riverpod(retry: noProviderRetry)
+Future<({int opening, int closing})> statementBalances(
+  Ref ref,
+  String accountId,
+  YearMonth month,
+) async {
+  final userId = ref.watch(
+    authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
+  );
+  ref.watch(dataRevisionProvider);
+  if (userId == null) return (opening: 0, closing: 0);
+  final api = ref.watch(accountsApiProvider);
+  final before = month.addMonths(-1);
+  final (opening, closing) = await (
+    api.balanceOn(accountId, before.day(before.length)),
+    api.balanceOn(accountId, month.day(month.length)),
+  ).wait;
+  return (opening: opening, closing: closing);
+}
+
 /// The account writes of the screens. Each one tells the readers of sums
 /// ([dataRevisionProvider]) once the server answered, so the lists, the
 /// invoices and the dashboard read again.

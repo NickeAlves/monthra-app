@@ -75,6 +75,7 @@ enum ShellDestination {
         builder: (_, state) => AccountDetailPage(
           id: state.pathParameters['id']!,
           invoice: AccountDetailPage.invoiceOf(state.uri),
+          month: AccountDetailPage.monthOf(state.uri),
         ),
       ),
     ],

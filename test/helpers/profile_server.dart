@@ -441,6 +441,24 @@ final class ProfileServer {
     return const Reply(204);
   }
 
+  /// Account [id] with its balance as of `?asOf`: the one it holds on
+  /// [testNow], moved by what [transactions] dated between that day and
+  /// `asOf` moved on it (so statements add up).
+  Reply _accountOn(String id, Map<String, String> query) {
+    final i = _index(id);
+    if (i < 0) return Reply.problem(404, 'not_found');
+    final account = accounts[i];
+    final today = civilDate(testNow);
+    final asOf = query['asOf'] ?? today;
+    final balance = account['balance']! as int;
+    return Reply.json({
+      ...account,
+      'balance': asOf.compareTo(today) >= 0
+          ? balance + transactions.movedOn(id, after: today, until: asOf)
+          : balance - transactions.movedOn(id, after: asOf, until: today),
+    });
+  }
+
   Reply _invoices(String id, Map<String, String> query) {
     final i = _index(id);
     if (i < 0 || accounts[i]['type'] != 'credit_card') {
@@ -589,6 +607,8 @@ final class ProfileServer {
           when path.startsWith('/api/v1/accounts/') &&
               path.endsWith('/invoices'):
         return _invoices(Uri.decodeComponent(path.split('/')[4]), r.query);
+      case ('GET', final path) when path.startsWith('/api/v1/accounts/'):
+        return _accountOn(Uri.decodeComponent(path.split('/').last), r.query);
       case ('PATCH', final path) when path.startsWith('/api/v1/accounts/'):
         return _updateAccount(Uri.decodeComponent(path.split('/').last), body);
       case ('DELETE', final path) when path.startsWith('/api/v1/accounts/'):

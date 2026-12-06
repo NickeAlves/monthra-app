@@ -85,3 +85,26 @@ List<({DateTime day, List<Transaction> items})> groupByDay(
   }
   return out;
 }
+
+/// Account [accountId]'s balance at the end of each day of [items]
+/// (newest first, as `GET /transactions` lists them), given [closing], its
+/// balance at the end of the last day they cover: each day's is [closing]
+/// less what the later days moved there ([Transaction.signedFor]). Every
+/// day listed is right while more pages are still to come, since the
+/// later days are all in.
+Map<DateTime, int> endOfDayBalances(
+  List<Transaction> items, {
+  required String accountId,
+  required int closing,
+}) {
+  final balances = <DateTime, int>{};
+  var running = closing;
+  for (final t in items) {
+    balances.putIfAbsent(
+      DateTime(t.date.year, t.date.month, t.date.day),
+      () => running,
+    );
+    running -= t.signedFor(accountId);
+  }
+  return balances;
+}
