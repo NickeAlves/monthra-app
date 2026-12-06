@@ -2423,4 +2423,175 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get transactionFormSeeRecurrence => 'Ver recorrência';
+
+  @override
+  String get navBudgets => 'Orçamentos';
+
+  @override
+  String get budgetsTitle => 'Orçamentos';
+
+  @override
+  String get budgetsDescription =>
+      'Um limite por mês para cada categoria de despesa, com um aviso antes de ele acabar.';
+
+  @override
+  String get budgetsNew => 'Novo orçamento';
+
+  @override
+  String get budgetsScopeCurrent =>
+      'Mudanças valem para este mês e os próximos.';
+
+  @override
+  String budgetsScopePast(String month) {
+    return 'Mudanças valem só para $month.';
+  }
+
+  @override
+  String budgetsScopeProjected(String month) {
+    return 'Projeção: os orçamentos de $month são copiados quando este mês começar.';
+  }
+
+  @override
+  String budgetsEmptyTitle(String month) {
+    return 'Nenhum orçamento em $month';
+  }
+
+  @override
+  String get budgetsEmptyMessage =>
+      'Defina um limite para uma categoria e veja quanto as despesas do mês já usaram dele.';
+
+  @override
+  String get budgetsEmptyProjectedTitle => 'Nada para copiar ainda';
+
+  @override
+  String budgetsEmptyProjectedMessage(String month) {
+    return 'Os orçamentos criados em $month seguem para os próximos meses.';
+  }
+
+  @override
+  String get budgetsAllBudgeted =>
+      'Toda categoria de despesa já tem orçamento neste mês.';
+
+  @override
+  String get budgetsLoadError => 'Não foi possível carregar seus orçamentos';
+
+  @override
+  String get budgetsLoading => 'Carregando os orçamentos';
+
+  @override
+  String get budgetsTotal => 'Total';
+
+  @override
+  String budgetsSpentOf(String spent, String limit) {
+    return '$spent de $limit';
+  }
+
+  @override
+  String budgetsRemaining(String amount) {
+    return '$amount restantes';
+  }
+
+  @override
+  String budgetsOver(String amount) {
+    return '$amount acima do limite';
+  }
+
+  @override
+  String budgetsScheduled(String amount) {
+    return '+ $amount previsto';
+  }
+
+  @override
+  String get budgetStatusWarning => 'Perto do limite';
+
+  @override
+  String get budgetStatusExceeded => 'Acima do limite';
+
+  @override
+  String get budgetsCategoryGone => 'Categoria excluída';
+
+  @override
+  String get budgetSeeTransactions => 'Ver lançamentos';
+
+  @override
+  String get budgetFormEditTitle => 'Editar orçamento';
+
+  @override
+  String budgetFormMonth(String month) {
+    return 'Para $month.';
+  }
+
+  @override
+  String get budgetFormCategory => 'Categoria';
+
+  @override
+  String get budgetFormCategoryPlaceholder =>
+      'Escolha uma categoria de despesa';
+
+  @override
+  String get budgetFormCurrency => 'Moeda';
+
+  @override
+  String get budgetFormCurrencyHint => 'Só contam as despesas nessa moeda.';
+
+  @override
+  String get budgetFormLimit => 'Limite do mês';
+
+  @override
+  String get budgetFormWarnAt => 'Avisar em';
+
+  @override
+  String get budgetFormWarnAtHint =>
+      'A partir dessa parte do limite o orçamento fica “Perto do limite”, e sai um e-mail se os alertas de orçamento estiverem ligados.';
+
+  @override
+  String budgetFormWarnAtOption(String percent) {
+    return '$percent do limite';
+  }
+
+  @override
+  String get budgetFormCreate => 'Criar orçamento';
+
+  @override
+  String get budgetFormSave => 'Salvar';
+
+  @override
+  String get budgetFormDelete => 'Excluir orçamento';
+
+  @override
+  String get budgetDeleteTitle => 'Excluir este orçamento?';
+
+  @override
+  String get budgetDeleteMessageCurrent =>
+      'Ele sai deste mês e dos próximos. As despesas continuam.';
+
+  @override
+  String budgetDeleteMessagePast(String month) {
+    return 'Ele sai só de $month. As despesas continuam.';
+  }
+
+  @override
+  String get budgetDeleteConfirm => 'Excluir';
+
+  @override
+  String get budgetCreatedToast => 'Orçamento criado';
+
+  @override
+  String get budgetSavedToast => 'Orçamento salvo';
+
+  @override
+  String get budgetDeletedToast => 'Orçamento excluído';
+
+  @override
+  String get budgetExists =>
+      'Essa categoria já tem orçamento neste mês. Mude o limite dele.';
+
+  @override
+  String get budgetGone => 'Esse orçamento não existe mais.';
+
+  @override
+  String get dashboardBudgetsTitle => 'Orçamentos em alerta';
+
+  @override
+  String get dashboardBudgetsSeeAll => 'Ver todos';
 }

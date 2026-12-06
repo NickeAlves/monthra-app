@@ -3116,5 +3116,263 @@
   "transactionFormSeeRecurrence": "See recurring",
   "@transactionFormSeeRecurrence": {
     "description": "Link from an occurrence's form to its recurring transaction."
+  },
+  "navBudgets": "Budgets",
+  "@navBudgets": {
+    "description": "Navigation label of the budgets page."
+  },
+  "budgetsTitle": "Budgets",
+  "@budgetsTitle": {
+    "description": "Title of the budgets page."
+  },
+  "budgetsDescription": "A monthly limit for each expense category, with a warning before it runs out.",
+  "@budgetsDescription": {
+    "description": "Description under the budgets page title."
+  },
+  "budgetsNew": "New budget",
+  "@budgetsNew": {
+    "description": "Button that opens the form of a new budget, and that form's title."
+  },
+  "budgetsScopeCurrent": "Changes apply to this month and the next ones.",
+  "@budgetsScopeCurrent": {
+    "description": "What an edit of the current month's budgets reaches: each month gets a copy of the previous month's budgets when it starts."
+  },
+  "budgetsScopePast": "Changes apply to {month} only.",
+  "@budgetsScopePast": {
+    "description": "What an edit of a past month's budgets reaches: that month alone.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "novembro de 2026"
+      }
+    }
+  },
+  "budgetsScopeProjected": "A projection: {month}'s budgets are copied here when this month starts.",
+  "@budgetsScopeProjected": {
+    "description": "Notice on a future month, which shows the current month's budgets read-only. {month} is the current month.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "novembro de 2026"
+      }
+    }
+  },
+  "budgetsEmptyTitle": "No budgets in {month}",
+  "@budgetsEmptyTitle": {
+    "description": "Title of the empty state of a month without budgets.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "novembro de 2026"
+      }
+    }
+  },
+  "budgetsEmptyMessage": "Set a limit for a category and see how much of it the month's expenses take.",
+  "@budgetsEmptyMessage": {
+    "description": "Message of the empty state of a month without budgets."
+  },
+  "budgetsEmptyProjectedTitle": "Nothing to copy yet",
+  "@budgetsEmptyProjectedTitle": {
+    "description": "Title of the empty state of a future month when the current month has no budgets to copy."
+  },
+  "budgetsEmptyProjectedMessage": "Budgets created in {month} carry over to the next months.",
+  "@budgetsEmptyProjectedMessage": {
+    "description": "Message of the empty state of a future month. {month} is the current month.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "novembro de 2026"
+      }
+    }
+  },
+  "budgetsAllBudgeted": "Every expense category has a budget this month.",
+  "@budgetsAllBudgeted": {
+    "description": "Why there is no New budget button: each category takes one budget per month."
+  },
+  "budgetsLoadError": "Couldn't load your budgets",
+  "@budgetsLoadError": {
+    "description": "Title of the error state of the budgets page."
+  },
+  "budgetsLoading": "Loading the budgets",
+  "@budgetsLoading": {
+    "description": "Read by screen readers while the budgets load."
+  },
+  "budgetsTotal": "Total",
+  "@budgetsTotal": {
+    "description": "Heading of a month's budgets added up (one currency)."
+  },
+  "budgetsSpentOf": "{spent} of {limit}",
+  "@budgetsSpentOf": {
+    "description": "A budget's expenses so far out of its limit.",
+    "placeholders": {
+      "spent": {
+        "type": "String",
+        "example": "R$ 820,00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "R$ 1.000,00"
+      }
+    }
+  },
+  "budgetsRemaining": "{amount} left",
+  "@budgetsRemaining": {
+    "description": "What a budget still allows this month.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 180,00"
+      }
+    }
+  },
+  "budgetsOver": "{amount} over the limit",
+  "@budgetsOver": {
+    "description": "How much a budget's expenses passed its limit.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 50,00"
+      }
+    }
+  },
+  "budgetsScheduled": "+ {amount} projected",
+  "@budgetsScheduled": {
+    "description": "Expenses the recurring entries will still add to a budget this month (not counted in its status).",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 120,00"
+      }
+    }
+  },
+  "budgetStatusWarning": "Near the limit",
+  "@budgetStatusWarning": {
+    "description": "Badge of a budget whose expenses reached its warning share."
+  },
+  "budgetStatusExceeded": "Over the limit",
+  "@budgetStatusExceeded": {
+    "description": "Badge of a budget whose expenses passed its limit."
+  },
+  "budgetsCategoryGone": "Deleted category",
+  "@budgetsCategoryGone": {
+    "description": "Name shown for a budget whose category is not in the list."
+  },
+  "budgetSeeTransactions": "See entries",
+  "@budgetSeeTransactions": {
+    "description": "Link in the budget form to the month's transactions of its category."
+  },
+  "budgetFormEditTitle": "Edit budget",
+  "@budgetFormEditTitle": {
+    "description": "Title of the budget form when editing."
+  },
+  "budgetFormMonth": "For {month}.",
+  "@budgetFormMonth": {
+    "description": "First sentence of the budget form's description: the month it is for.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "novembro de 2026"
+      }
+    }
+  },
+  "budgetFormCategory": "Category",
+  "@budgetFormCategory": {
+    "description": "Label of the budget form's category field."
+  },
+  "budgetFormCategoryPlaceholder": "Pick an expense category",
+  "@budgetFormCategoryPlaceholder": {
+    "description": "Placeholder of the budget form's category field."
+  },
+  "budgetFormCurrency": "Currency",
+  "@budgetFormCurrency": {
+    "description": "Label of the budget form's currency field."
+  },
+  "budgetFormCurrencyHint": "Only expenses in this currency count.",
+  "@budgetFormCurrencyHint": {
+    "description": "Under the budget form's currency field: nothing is converted."
+  },
+  "budgetFormLimit": "Monthly limit",
+  "@budgetFormLimit": {
+    "description": "Label of the budget form's limit field."
+  },
+  "budgetFormWarnAt": "Warn at",
+  "@budgetFormWarnAt": {
+    "description": "Label of the budget form's warning share field."
+  },
+  "budgetFormWarnAtHint": "From this share of the limit the budget reads “Near the limit”, and one email goes out if budget alerts are on.",
+  "@budgetFormWarnAtHint": {
+    "description": "Under the budget form's warning share field."
+  },
+  "budgetFormWarnAtOption": "{percent} of the limit",
+  "@budgetFormWarnAtOption": {
+    "description": "One choice of the warning share.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "80%"
+      }
+    }
+  },
+  "budgetFormCreate": "Create budget",
+  "@budgetFormCreate": {
+    "description": "Button that creates a budget (form and empty state)."
+  },
+  "budgetFormSave": "Save",
+  "@budgetFormSave": {
+    "description": "Button that saves a budget's changes."
+  },
+  "budgetFormDelete": "Delete budget",
+  "@budgetFormDelete": {
+    "description": "Button that deletes a budget."
+  },
+  "budgetDeleteTitle": "Delete this budget?",
+  "@budgetDeleteTitle": {
+    "description": "Title of the question before a budget is deleted."
+  },
+  "budgetDeleteMessageCurrent": "It leaves this month and the next ones. Its expenses stay.",
+  "@budgetDeleteMessageCurrent": {
+    "description": "Before deleting a budget of the current month."
+  },
+  "budgetDeleteMessagePast": "It leaves {month} only. Its expenses stay.",
+  "@budgetDeleteMessagePast": {
+    "description": "Before deleting a budget of a past month.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "outubro de 2026"
+      }
+    }
+  },
+  "budgetDeleteConfirm": "Delete",
+  "@budgetDeleteConfirm": {
+    "description": "Confirms a budget's deletion."
+  },
+  "budgetCreatedToast": "Budget created",
+  "@budgetCreatedToast": {
+    "description": "Toast after a budget is created."
+  },
+  "budgetSavedToast": "Budget saved",
+  "@budgetSavedToast": {
+    "description": "Toast after a budget's changes are saved."
+  },
+  "budgetDeletedToast": "Budget deleted",
+  "@budgetDeletedToast": {
+    "description": "Toast after a budget is deleted."
+  },
+  "budgetExists": "This category already has a budget this month. Change its limit instead.",
+  "@budgetExists": {
+    "description": "The server refused a second budget for a category in the same month."
+  },
+  "budgetGone": "This budget no longer exists.",
+  "@budgetGone": {
+    "description": "Toast when a budget was deleted elsewhere while its form was open."
+  },
+  "dashboardBudgetsTitle": "Budgets on alert",
+  "@dashboardBudgetsTitle": {
+    "description": "Title of the dashboard section listing the budgets near or over their limit."
+  },
+  "dashboardBudgetsSeeAll": "See all",
+  "@dashboardBudgetsSeeAll": {
+    "description": "Link from the dashboard's budgets section to the budgets page."
   }
 }
