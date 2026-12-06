@@ -98,6 +98,38 @@ void main() {
       expect(second.nextCursor, isNull);
     });
 
+    test('between reads every page of a stretch of days', () async {
+      // 130 expenses in November: two pages of 100.
+      final server = ProfileServer(transactions: _many(130));
+      final api = TransactionsApi(fakeApi(server.adapter).api);
+
+      final items = await api.between(
+        DateTime(2026, 11, 2),
+        DateTime(2026, 11, 30),
+        today: testNow,
+      );
+
+      final sent = server.adapter.sent;
+      expect(sent.map((r) => r.query), [
+        {
+          'from': '2026-11-02',
+          'to': '2026-11-30',
+          'limit': '100',
+          'asOf': '2026-11-23',
+        },
+        {
+          'from': '2026-11-02',
+          'to': '2026-11-30',
+          'limit': '100',
+          'cursor': '100',
+          'asOf': '2026-11-23',
+        },
+      ]);
+      // Every day but the 1st (five of the 130 fall on it).
+      expect(items, hasLength(125));
+      expect(items.first.date.isAfter(items.last.date), isTrue);
+    });
+
     test('create posts the draft and answers the first installment', () async {
       final server = ProfileServer();
       final api = TransactionsApi(fakeApi(server.adapter).api);

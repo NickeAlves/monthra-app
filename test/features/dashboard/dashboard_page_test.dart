@@ -6,10 +6,14 @@ import 'package:monthra/core/money/currency.dart';
 import 'package:monthra/core/money/money_format.dart';
 import 'package:monthra/core/security/token_store.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
+import 'package:monthra/features/dashboard/presentation/widgets/category_card.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/dashboard_skeleton.dart';
+import 'package:monthra/features/dashboard/presentation/widgets/kpi_tiles.dart';
+import 'package:monthra/features/dashboard/presentation/widgets/upcoming_section.dart';
 import 'package:monthra/features/settings/preferences/data/preferences_store.dart';
 import 'package:monthra/features/settings/preferences/domain/app_locale.dart';
 import 'package:monthra/features/settings/preferences/domain/app_preferences.dart';
+import 'package:monthra/features/transactions/presentation/widgets/transaction_row.dart';
 import 'package:monthra/l10n/generated/app_localizations_pt.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -19,7 +23,9 @@ import '../../helpers/fake_api.dart';
 import '../../helpers/finance_fixtures.dart';
 import '../../helpers/frame.dart';
 import '../../helpers/profile_server.dart';
+import '../../helpers/transaction_store.dart';
 import '../settings/security_test_helpers.dart' show expectGuidelines;
+import '../transactions/transactions_test_helpers.dart' show sentTo;
 
 final pt = AppLocalizationsPt();
 const ptBR = Locale('pt', 'BR');
@@ -63,6 +69,10 @@ Iterable<Map<String, String>> summaryQueries(ProfileServer server) => server
     .where((r) => r.path == '/api/v1/dashboard/summary')
     .map((r) => r.query);
 
+/// [finder] within the primary currency's figures.
+Finder inFigures(Finder finder) =>
+    find.descendant(of: find.byType(KpiTiles).first, matching: finder);
+
 /// The icon button labeled [label] (a ShadIconButton holds a ShadButton).
 Finder button(String label) => find
     .ancestor(
@@ -105,9 +115,9 @@ void main() {
       {'includeArchived': 'true', 'asOf': '2026-11-23'},
     );
 
-    // The four figures in reais.
+    // The four figures in reais (the salary also comes up next month).
     expect(find.text(brl(demoNetWorth)), findsOneWidget);
-    expect(find.text(brl(850000, MoneySign.always)), findsOneWidget);
+    expect(inFigures(find.text(brl(850000, MoneySign.always))), findsOne);
     expect(find.text(brl(-412345, MoneySign.always)), findsOneWidget);
     expect(find.text(brl(850000 - 412345, MoneySign.always)), findsOneWidget);
     expect(find.text(pt.dashboardScheduled(brl(15990))), findsOneWidget);
@@ -175,12 +185,16 @@ void main() {
 
   testWidgets('the category card switches to income', (tester) async {
     await pumpDashboard(tester);
-    expect(find.text('Salário'), findsNothing);
+    Finder inCategories(String text) => find.descendant(
+      of: find.byType(CategoryCard),
+      matching: find.text(text),
+    );
+    expect(inCategories('Salário'), findsNothing);
 
     await tester.tapLabel(pt.dashboardIncome);
 
-    expect(find.text('Salário'), findsOneWidget);
-    expect(find.text('Moradia'), findsNothing);
+    expect(inCategories('Salário'), findsOneWidget);
+    expect(inCategories('Moradia'), findsNothing);
   });
 
   testWidgets('loads behind a skeleton, read once', (tester) async {
@@ -325,6 +339,9 @@ void main() {
     expect(server.adapter.count('GET', '/api/v1/dashboard/summary'), 2);
     expect(server.adapter.count('GET', '/api/v1/accounts'), 2);
     expect(server.adapter.count('GET', '/api/v1/categories'), 2);
+    // What comes next too.
+    expect(server.adapter.count('GET', '/api/v1/transactions'), 2);
+    expect(server.adapter.count('GET', '/api/v1/recurrences/upcoming'), 2);
   });
 
   testWidgets('the refresh button spins while the dashboard reads again', (
@@ -427,5 +444,112 @@ void main() {
       const YearMonth(2026, 3),
     );
     expect(DashboardPage.monthOf(Uri.parse('/')), isNull);
+  });
+
+  group('coming up', () {
+    Finder inSection(Finder finder) =>
+        find.descendant(of: find.byType(UpcomingSection), matching: finder);
+
+    testWidgets("lists the next days' first entries, both kinds", (
+      tester,
+    ) async {
+      final server = await pumpDashboard(tester, size: const Size(1280, 2400));
+      expect(find.text(pt.dashboardUpcomingTitle), findsOneWidget);
+      expect(find.text(pt.dashboardUpcomingDescription(30)), findsOneWidget);
+      // The 30 days after today, recorded and projected.
+      expect(sentTo(server, 'GET', '/api/v1/transactions').single.query, {
+        'from': '2026-11-24',
+        'to': '2026-12-23',
+        'limit': '100',
+        'asOf': '2026-11-23',
+      });
+      expect(
+        sentTo(server, 'GET', '/api/v1/recurrences/upcoming').single.query,
+        {'from': '2026-11-24', 'to': '2026-12-23', 'asOf': '2026-11-23'},
+      );
+
+      // Friday's transfer, the gym fee dated the 28th, the course, the next
+      // transfer and the salary; the rent on the 10th waits.
+      final rows = tester.widgetList<TransactionRow>(
+        inSection(find.byType(TransactionRow)),
+      );
+      expect(
+        [for (final r in rows) (r.transaction.id, r.projected)],
+        [
+          ('upcoming:r-savings:2026-11-27', true),
+          ('t-gym', false),
+          ('upcoming:r-course:2026-12-01', true),
+          ('upcoming:r-savings:2026-12-04', true),
+          ('upcoming:r-salary:2026-12-05', true),
+        ],
+      );
+      expect(inSection(find.text(pt.transactionsScheduled)), findsOneWidget);
+      expect(inSection(find.text(pt.recurrencesProjected)), findsNWidgets(4));
+      expect(inSection(find.text('Aluguel')), findsNothing);
+      // Under small day headings.
+      expect(inSection(find.text('Sex., 27 de nov.')), findsOneWidget);
+    });
+
+    testWidgets('only on the current month', (tester) async {
+      final server = await pumpDashboard(tester, location: '/?month=2026-10');
+      expect(find.text(pt.dashboardUpcomingTitle), findsNothing);
+      expect(sentTo(server, 'GET', '/api/v1/recurrences/upcoming'), isEmpty);
+    });
+
+    testWidgets('a projected row opens its recurrence', (tester) async {
+      await pumpDashboard(tester, size: const Size(1280, 2400));
+      await tester.tap(inSection(find.text('Salário')));
+      await tester.settle();
+      expect(tester.appLocation.toString(), '/recurrences/r-salary');
+    });
+
+    testWidgets('"See all" opens the transactions', (tester) async {
+      await pumpDashboard(tester, size: const Size(1280, 2400));
+      await tester.tap(find.text(pt.dashboardUpcomingSeeAll));
+      await tester.settle();
+      expect(tester.appLocation.toString(), '/transactions');
+    });
+
+    testWidgets('nothing ahead says so', (tester) async {
+      await pumpDashboard(
+        tester,
+        server: ProfileServer(
+          recurrences: [],
+          transactions: [
+            for (final t in demoTransactions())
+              if ((t['date']! as String).compareTo('2026-11-23') <= 0) t,
+          ],
+        ),
+        size: const Size(1280, 2400),
+      );
+      expect(find.text(pt.dashboardUpcomingEmpty(30)), findsOneWidget);
+    });
+
+    testWidgets('a failure stays in the section, with a retry', (tester) async {
+      final server = ProfileServer()
+        ..fail('/api/v1/recurrences/upcoming', Reply.problem(500, 'internal'));
+      await pumpDashboard(tester, server: server, size: const Size(1280, 2400));
+      expect(find.text(pt.dashboardUpcomingLoadError), findsOneWidget);
+      // The rest of the dashboard is there.
+      expect(find.text(brl(demoNetWorth)), findsOneWidget);
+
+      await tester.tap(inSection(find.text(pt.appRetry)));
+      await tester.settle();
+      expect(inSection(find.text('Salário')), findsOneWidget);
+    });
+
+    testWidgets('a skeleton while it loads', (tester) async {
+      final server = ProfileServer();
+      final gate = server.recurrences.holdUpcoming();
+      await pumpDashboard(tester, server: server, settle: false);
+      await tester.settle();
+      expect(
+        find.bySemanticsLabel(pt.dashboardUpcomingLoading),
+        findsOneWidget,
+      );
+      gate.complete();
+      await tester.settle();
+      expect(inSection(find.text('Salário')), findsOneWidget);
+    });
   });
 }

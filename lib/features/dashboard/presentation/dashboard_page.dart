@@ -16,6 +16,7 @@ import 'package:monthra/features/dashboard/application/dashboard_providers.dart'
 import 'package:monthra/features/dashboard/domain/dashboard_view.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/dashboard_layout.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/dashboard_skeleton.dart';
+import 'package:monthra/features/recurrences/application/recurrences_providers.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -57,7 +58,9 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
     ref
       ..invalidate(dashboardSummaryProvider(month))
       ..invalidate(accountsProvider)
-      ..invalidate(categoriesProvider);
+      ..invalidate(categoriesProvider)
+      ..invalidate(upcomingEntriesProvider)
+      ..invalidate(upcomingBetweenProvider);
   }
 
   @override
@@ -165,6 +168,10 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         ),
       );
     }
-    return DashboardLayout(view: view);
+    return DashboardLayout(
+      view: view,
+      // What comes next belongs to this month's dashboard only.
+      upcoming: view.month == YearMonth.of(ref.read(clockProvider)()),
+    );
   }
 }

@@ -14,6 +14,9 @@ import 'package:monthra/features/categories/data/models/category.dart';
 import 'package:monthra/features/dashboard/data/dashboard_api.dart';
 import 'package:monthra/features/dashboard/data/models/summary.dart';
 import 'package:monthra/features/dashboard/domain/dashboard_view.dart';
+import 'package:monthra/features/recurrences/application/recurrences_providers.dart';
+import 'package:monthra/features/transactions/data/transactions_api.dart';
+import 'package:monthra/features/transactions/domain/transaction_rules.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'dashboard_providers.g.dart';
@@ -58,4 +61,32 @@ Future<DashboardView?> dashboardView(Ref ref, YearMonth month) async {
     categories: results[2]! as List<Category>,
     preferred: preferred,
   );
+}
+
+/// How many days after today the dashboard's "Coming up" covers.
+const int upcomingDays = 30;
+
+/// What comes in the [upcomingDays] days after today, the earliest first:
+/// the transactions already recorded for those days ("Scheduled":
+/// installments, entries dated ahead) and what the recurrences will
+/// record on them ("Projected"). Reset with the signed-in person, read
+/// again after a write; empty signed out.
+@Riverpod(retry: noProviderRetry)
+Future<List<ListEntry>> upcomingEntries(Ref ref) async {
+  final userId = ref.watch(
+    authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
+  );
+  ref.watch(dataRevisionProvider);
+  if (userId == null) return const [];
+  final now = ref.read(clockProvider)();
+  final today = DateTime(now.year, now.month, now.day);
+  final from = DateTime(today.year, today.month, today.day + 1);
+  final to = DateTime(today.year, today.month, today.day + upcomingDays);
+  final (recorded, projected) = await (
+    ref.watch(transactionsApiProvider).between(from, to, today: today),
+    ref.watch(upcomingBetweenProvider(from, to).future),
+  ).wait;
+  return chronological(recorded, [
+    for (final o in projected) o.asTransaction(),
+  ]);
 }

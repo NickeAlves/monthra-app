@@ -43,17 +43,52 @@ class TransactionsApi {
         if (today != null) 'asOf': civilDate(today),
       },
     );
-    return readJson<TransactionPage>(
-      response.data,
-      (json) => (
-        items: [
-          for (final t in json['transactions']! as List<Object?>)
-            Transaction.fromJson(t! as Map<String, Object?>),
-        ],
-        nextCursor: json['nextCursor'] as String?,
-      ),
-    );
+    return _page(response.data);
   }
+
+  /// Every transaction from [from] through [to] (civil days), newest day
+  /// first: page after page of [pageSize] (the API's most, 100) until the
+  /// last, since the earliest come last. For a short stretch, as the
+  /// dashboard's coming days.
+  Future<List<Transaction>> between(
+    DateTime from,
+    DateTime to, {
+    DateTime? today,
+  }) async {
+    final out = <Transaction>[];
+    String? cursor;
+    do {
+      final response = await _api.get<Map<String, Object?>>(
+        _root,
+        query: {
+          'from': civilDate(from),
+          'to': civilDate(to),
+          'limit': pageSize,
+          'cursor': ?cursor,
+          if (today != null) 'asOf': civilDate(today),
+        },
+      );
+      final page = _page(response.data);
+      out.addAll(page.items);
+      cursor = page.nextCursor;
+    } while (cursor != null);
+    return out;
+  }
+
+  /// The most transactions one page of `GET /transactions` holds.
+  static const int pageSize = 100;
+
+  static TransactionPage _page(Map<String, Object?>? data) =>
+      readJson<TransactionPage>(
+        data,
+        (json) => (
+          items: [
+            for (final t in json['transactions']! as List<Object?>)
+              Transaction.fromJson(t! as Map<String, Object?>),
+          ],
+          nextCursor: json['nextCursor'] as String?,
+        ),
+      );
 
   /// Creates [draft]; a purchase in installments answers its first one.
   Future<Transaction> create(TransactionDraft draft) async {
