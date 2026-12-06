@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/auth_fixtures.dart';
 import '../../helpers/budget_store.dart';
 import '../../helpers/profile_server.dart';
 import '../transactions/transactions_test_helpers.dart';
@@ -9,7 +10,8 @@ export '../../helpers/budget_store.dart';
 export '../transactions/transactions_test_helpers.dart';
 
 /// The app signed in on the budgets page (or [location]), with
-/// [demoBudgets] unless [server] says otherwise.
+/// [demoBudgets] unless [server] says otherwise; the default profile
+/// keeps [brightness] (the profile's theme wins once it loads).
 Future<ProfileServer> pumpBudgets(
   WidgetTester tester, {
   ProfileServer? server,
@@ -18,7 +20,12 @@ Future<ProfileServer> pumpBudgets(
   Brightness brightness = Brightness.light,
 }) => pumpAccounts(
   tester,
-  server: server ?? ProfileServer(budgets: demoBudgets()),
+  server:
+      server ??
+      ProfileServer(
+        me: meJson(theme: brightness.name),
+        budgets: demoBudgets(),
+      ),
   location: location,
   size: size,
   brightness: brightness,
