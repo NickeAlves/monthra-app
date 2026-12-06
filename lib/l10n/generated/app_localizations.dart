@@ -3338,6 +3338,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{scope, select, this{Only this one} future{This one and the next} all{All of them} other{Only this one}}'**
   String transactionScope(String scope);
+
+  /// Navigation entry of the recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get navRecurrences;
+
+  /// Title of the recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurrencesTitle;
+
+  /// Description under the recurring transactions page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, salary, subscriptions: what repeats is recorded by itself on its day.'**
+  String get recurrencesDescription;
+
+  /// Button that opens the form of a new recurring transaction, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring'**
+  String get recurrencesNew;
+
+  /// Title of the empty recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing repeats yet'**
+  String get recurrencesEmptyTitle;
+
+  /// Message of the empty recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a transaction that repeats, such as the rent or the salary, and each one is recorded on its day.'**
+  String get recurrencesEmptyMessage;
+
+  /// Notice when the recurring transactions cap is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit of {max} recurring transactions, ended ones included. Delete one to create another.'**
+  String recurrencesLimitReached(int max);
+
+  /// Error title of the recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the recurring transactions'**
+  String get recurrencesLoadError;
+
+  /// Heading of the active recurring transactions of one type.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, expense{Expenses} income{Income} transfer{Transfers} other{Others}}'**
+  String recurrencesSection(String kind);
+
+  /// Heading of the recurring transactions that ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get recurrencesEndedSection;
+
+  /// Label of the monthly total of the active recurring expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring expenses'**
+  String get recurrencesTotalsExpense;
+
+  /// Label of the monthly total of the active recurring income.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring income'**
+  String get recurrencesTotalsIncome;
+
+  /// A monthly average amount (weekly ones count about 4.35 times, yearly ones a twelfth).
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String recurrencesPerMonth(String amount);
+
+  /// Screen reader form of a monthly average amount.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a month'**
+  String recurrencesPerMonthSemantics(String amount);
+
+  /// Note under the monthly totals of recurring transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly average of the active ones.'**
+  String get recurrencesTotalsHint;
+
+  /// Heading of the occurrences the recurring transactions will record soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {days} days'**
+  String recurrencesUpcomingTitle(int days);
+
+  /// Shown when no occurrence comes soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled in the next {days} days.'**
+  String recurrencesUpcomingEmpty(int days);
+
+  /// Button that shows every upcoming occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String recurrencesUpcomingShowAll(int count);
+
+  /// Badge of an occurrence a recurring transaction will record (not recorded yet).
+  ///
+  /// In en, this message translates to:
+  /// **'Projected'**
+  String get recurrencesProjected;
+
+  /// The day of a recurring transaction's next occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String recurrencesNext(String date);
+
+  /// A recurring transaction that records nothing else.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get recurrencesEnded;
+
+  /// The last day of a recurring transaction that ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String recurrencesEndedOn(String date);
+
+  /// Name of a recurring transfer without a description.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to {account}'**
+  String recurrenceTransferTitle(String account);
+
+  /// How often a daily rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String recurrenceEveryDay(int count);
+
+  /// How often a weekly rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every week} other{Every {count} weeks}}'**
+  String recurrenceEveryWeek(int count);
+
+  /// How often a monthly rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every month} other{Every {count} months}}'**
+  String recurrenceEveryMonth(int count);
+
+  /// How often a yearly rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every year} other{Every {count} years}}'**
+  String recurrenceEveryYear(int count);
+
+  /// The day of the month a monthly rule falls on, after the frequency (Every month · day 10).
+  ///
+  /// In en, this message translates to:
+  /// **'day {day}'**
+  String recurrenceOnDay(int day);
+
+  /// A frequency option of the recurrence form.
+  ///
+  /// In en, this message translates to:
+  /// **'{frequency, select, daily{Daily} weekly{Weekly} monthly{Monthly} yearly{Yearly} other{Other}}'**
+  String recurrenceFrequency(String frequency);
+
+  /// Unit after the interval field of a daily rule (Every 2 days).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String recurrenceUnitDays(int count);
+
+  /// Unit after the interval field of a weekly rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{week} other{weeks}}'**
+  String recurrenceUnitWeeks(int count);
+
+  /// Unit after the interval field of a monthly rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{month} other{months}}'**
+  String recurrenceUnitMonths(int count);
+
+  /// Unit after the interval field of a yearly rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{year} other{years}}'**
+  String recurrenceUnitYears(int count);
+
+  /// Button that opens the form of a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get recurrenceEdit;
+
+  /// Button that ends a recurring transaction today.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get recurrenceStop;
+
+  /// Title of the dialog before ending a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'End this recurring transaction?'**
+  String get recurrenceStopTitle;
+
+  /// Message of the dialog before ending a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new is recorded from tomorrow on; what\'s already recorded stays. You can start it again by editing its end.'**
+  String get recurrenceStopMessage;
+
+  /// Toast after a recurring transaction is ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction ended'**
+  String get recurrenceStoppedToast;
+
+  /// Button that deletes a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get recurrenceDelete;
+
+  /// Title of the dialog before deleting a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recurring transaction?'**
+  String get recurrenceDeleteTitle;
+
+  /// Message of the dialog before deleting a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves your list and records nothing else. The transactions it already recorded stay.'**
+  String get recurrenceDeleteMessage;
+
+  /// Toast after a recurring transaction is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction deleted'**
+  String get recurrenceDeletedToast;
+
+  /// Toast title when ending or deleting a recurring transaction fails; the reason follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the recurring transaction'**
+  String get recurrenceActionFailed;
+
+  /// Toast after a recurring transaction is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction added'**
+  String get recurrenceCreatedToast;
+
+  /// Toast after a recurring transaction's changes are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction saved'**
+  String get recurrenceSavedToast;
+
+  /// Label of a recurring transaction's rule on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get recurrenceDetailRule;
+
+  /// Label of a recurring transaction's first day on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get recurrenceDetailStart;
+
+  /// Label of a recurring transaction's last day on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get recurrenceDetailEnd;
+
+  /// A recurring transaction with no last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get recurrenceDetailNoEnd;
+
+  /// Label of a recurring transaction's next occurrence on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get recurrenceDetailNext;
+
+  /// Heading of the next days a recurring transaction will record.
+  ///
+  /// In en, this message translates to:
+  /// **'Next occurrences'**
+  String get recurrenceDetailUpcoming;
+
+  /// Shown when a recurring transaction records nothing in the coming year.
+  ///
+  /// In en, this message translates to:
+  /// **'No occurrence in the next year.'**
+  String get recurrenceDetailUpcomingEmpty;
+
+  /// Heading of the transactions a recurring transaction recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Already recorded'**
+  String get recurrenceDetailCreated;
+
+  /// Shown when a recurring transaction recorded nothing yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet.'**
+  String get recurrenceDetailCreatedEmpty;
+
+  /// Title when the recurring transaction of a page no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction not found'**
+  String get recurrenceNotFoundTitle;
+
+  /// Message when the recurring transaction of a page no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get recurrenceNotFoundMessage;
+
+  /// Switch of the new transaction form that makes it a recurring one.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get transactionFormRepeat;
+
+  /// Under the repeat switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by itself on each day of the rule.'**
+  String get transactionFormRepeatHint;
+
+  /// Label of the first day of a new recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on'**
+  String get transactionFormStartsOn;
+
+  /// Label of the day of a recurring transaction's next occurrence while it is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Next occurrence'**
+  String get transactionFormNextOccurrence;
+
+  /// Label of the frequency of a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get transactionFormFrequency;
+
+  /// Label of the interval of a recurring transaction (every 2 months).
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get transactionFormEvery;
+
+  /// Label of how a recurring transaction ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get transactionFormEnds;
+
+  /// An option of how a recurring transaction ends.
+  ///
+  /// In en, this message translates to:
+  /// **'{end, select, never{Never} onDay{On a day} afterCount{After a number of times} other{Never}}'**
+  String transactionFormEnd(String end);
+
+  /// Label of the last day a recurring transaction may record on.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get transactionFormEndDate;
+
+  /// Label of how many times a recurring transaction records before it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of times'**
+  String get transactionFormCount;
+
+  /// Error when a recurring transaction ends before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day can\'t come before the start.'**
+  String get transactionFormEndBeforeStart;
+
+  /// The next days a rule gives, as a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {dates}'**
+  String transactionFormRulePreview(String dates);
+
+  /// The last day a rule with an end gives (the preview ends the sentence).
+  ///
+  /// In en, this message translates to:
+  /// **'The last one on {date}'**
+  String transactionFormRuleLast(String date);
+
+  /// When a rule gives no day from the start shown.
+  ///
+  /// In en, this message translates to:
+  /// **'No occurrence is left with these choices.'**
+  String get transactionFormRuleNone;
+
+  /// Note of a monthly or yearly rule on a day past the 28th.
+  ///
+  /// In en, this message translates to:
+  /// **'In shorter months, on the last day.'**
+  String get transactionFormShortMonths;
+
+  /// Error when the next occurrence picked is not after the last one recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day after {date}, the last one recorded.'**
+  String transactionFormAfterLast(String date);
+
+  /// Banner of the recurring transaction form while editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes reach the next occurrences; the ones already recorded stay as they are.'**
+  String get transactionFormRecurrenceHint;
+
+  /// Banner of the form of a recurring transaction that ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This recurring transaction ended. Pick a later last day, or Never, to start it again.'**
+  String get transactionFormRecurrenceEnded;
+
+  /// Title of the form of a recurring transaction being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring'**
+  String get transactionFormEditRecurrence;
+
+  /// Button that creates a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring'**
+  String get transactionFormCreateRecurrence;
+
+  /// Link from an occurrence's form to its recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'See recurring'**
+  String get transactionFormSeeRecurrence;
 }
 
 class _AppLocalizationsDelegate

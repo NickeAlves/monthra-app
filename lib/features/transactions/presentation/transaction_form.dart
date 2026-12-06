@@ -26,15 +26,20 @@ import 'package:monthra/features/auth/data/models/me.dart';
 import 'package:monthra/features/categories/application/categories_provider.dart';
 import 'package:monthra/features/categories/data/models/category.dart';
 import 'package:monthra/features/categories/presentation/widgets/category_choices.dart';
+import 'package:monthra/features/recurrences/application/recurrences_providers.dart';
+import 'package:monthra/features/recurrences/data/models/recurrence.dart';
+import 'package:monthra/features/recurrences/domain/recurrence_rule.dart';
 import 'package:monthra/features/transactions/application/transactions_providers.dart';
 import 'package:monthra/features/transactions/data/models/transaction.dart';
 import 'package:monthra/features/transactions/domain/transaction_rules.dart';
 import 'package:monthra/features/transactions/presentation/transaction_labels.dart';
+import 'package:monthra/features/transactions/presentation/widgets/repeat_fields.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// What a transaction form did before it closed.
-enum TransactionFormResult { created, saved, deleted }
+/// What a transaction form did before it closed ([recurrenceCreated]:
+/// "Repeat" was on).
+enum TransactionFormResult { created, saved, deleted, recurrenceCreated }
 
 /// What a new transaction starts with ("Pay invoice": a transfer to the
 /// card of the invoice's remaining amount). With a [toAccountId], [amount]
@@ -48,6 +53,7 @@ final class TransactionPreset {
     this.toAccountId,
     this.amount,
     this.toInvoiceMonth,
+    this.repeat = false,
   });
 
   final TransactionKind kind;
@@ -55,6 +61,9 @@ final class TransactionPreset {
   final String? toAccountId;
   final int? amount;
   final YearMonth? toInvoiceMonth;
+
+  /// Starts with "Repeat" on: a new recurrence ("New recurring").
+  final bool repeat;
 }
 
 /// Opens the transaction form over the page: a new transaction (from
@@ -85,7 +94,32 @@ Future<TransactionFormResult?> showTransactionForm(
         TransactionFormResult.created => l10n.transactionCreated,
         TransactionFormResult.saved => l10n.transactionSaved,
         TransactionFormResult.deleted => l10n.transactionDeleted,
+        TransactionFormResult.recurrenceCreated => l10n.recurrenceCreatedToast,
       },
+      closeLabel: l10n.appClose,
+    );
+  }
+  return result;
+}
+
+/// Opens [recurrence]'s form over the page: the transaction fields, its
+/// rule and end, and while it runs the day of its next occurrence. Shows a
+/// toast when saved and answers [TransactionFormResult.saved], or null
+/// when the form was closed (or nothing changed).
+Future<TransactionFormResult?> showRecurrenceForm(
+  BuildContext context, {
+  required Recurrence recurrence,
+}) async {
+  final l10n = context.l10n;
+  final result = await showMonthraFormSheet<TransactionFormResult>(
+    context,
+    barrierLabel: l10n.appClose,
+    builder: (_) => TransactionForm(recurrence: recurrence),
+  );
+  if (result != null && context.mounted) {
+    showMonthraToast(
+      context,
+      title: l10n.recurrenceSavedToast,
       closeLabel: l10n.appClose,
     );
   }
@@ -132,16 +166,30 @@ Future<TransactionScope?> showTransactionScope(
 /// the installments of a new purchase and the tags. A change to an
 /// installment or an occurrence asks how far it goes. The server stays the
 /// judge: its field errors show under the fields.
+///
+/// "Repeat" (on a new one) makes it a recurrence (`POST /recurrences`):
+/// the day is the first, the rule and the end follow, installments and
+/// invoices leave (the server picks each occurrence's invoice by its day).
+/// With [recurrence] the form edits that recurrence
+/// (`PATCH /recurrences/{id}`): its fields, rule and end, and the day of
+/// its next occurrence, which follows the rule until picked.
 class TransactionForm extends ConsumerStatefulWidget {
   const new({
     this.transaction,
+    this.recurrence,
     this.preset = const TransactionPreset(),
     this.onInstallments,
     super.key,
-  });
+  }) : assert(
+         transaction == null || recurrence == null,
+         'a transaction or a recurrence',
+       );
 
   /// The transaction being changed; null for a new one.
   final Transaction? transaction;
+
+  /// The recurrence being changed.
+  final Recurrence? recurrence;
   final TransactionPreset preset;
 
   /// Told the installments of a purchase created, for the toast.
@@ -164,26 +212,51 @@ typedef _Snapshot = ({
   YearMonth? invoice,
   YearMonth? toInvoice,
   List<String> tags,
+  bool repeat,
+  RecurrenceFrequency frequency,
+  String interval,
+  RepeatEnd end,
+  DateTime? endDate,
+  String count,
+  DateTime? pickedNext,
 });
 
 class _TransactionFormState extends ConsumerState<TransactionForm> {
   final _form = GlobalKey<ShadFormState>();
   late final Transaction? _before = widget.transaction;
+  late final Recurrence? _recurrence = widget.recurrence;
 
-  late TransactionKind _kind = _before?.kind ?? widget.preset.kind;
+  late TransactionKind _kind =
+      _before?.kind ?? _recurrence?.kind ?? widget.preset.kind;
   late final MoneyController _amount = MoneyController(
-    minor: _before?.amount ?? (_presetArrives ? null : widget.preset.amount),
+    minor:
+        _before?.amount ??
+        _recurrence?.amount ??
+        (_presetArrives ? null : widget.preset.amount),
   );
   late final MoneyController _toAmount = MoneyController(
-    minor: _before?.toAmount ?? (_presetArrives ? widget.preset.amount : null),
+    minor:
+        _before?.toAmount ??
+        _recurrence?.toAmount ??
+        (_presetArrives ? widget.preset.amount : null),
   );
   late final TextEditingController _description = TextEditingController(
-    text: _before?.description ?? '',
+    text: _before?.description ?? _recurrence?.description ?? '',
   );
-  late String? _categoryId = _before?.categoryId;
-  late String? _accountId = _before?.accountId ?? _defaultAccount();
-  late String? _toAccountId = _before?.toAccountId ?? widget.preset.toAccountId;
-  late DateTime _date = _before?.date ?? _today;
+  late String? _categoryId = _before?.categoryId ?? _recurrence?.categoryId;
+  late String? _accountId =
+      _before?.accountId ?? _recurrence?.accountId ?? _defaultAccount();
+  late String? _toAccountId =
+      _before?.toAccountId ??
+      _recurrence?.toAccountId ??
+      widget.preset.toAccountId;
+
+  /// The day of a transaction, or the first of a new recurrence.
+  late DateTime _date =
+      _before?.date ??
+      _recurrence?.nextDate ??
+      _recurrence?.startDate ??
+      _today;
 
   /// 1 for a purchase paid at once.
   int _installments = 1;
@@ -195,7 +268,25 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   /// [_toInvoice] is the preset's: the invoice being paid, which a change
   /// of day keeps.
   late bool _toInvoiceFromPreset = _toInvoice != null;
-  late List<String> _tags = [...?_before?.tags];
+  late List<String> _tags = [...?_before?.tags ?? _recurrence?.tags];
+
+  /// "Repeat": the form makes a recurrence (or edits [_recurrence]).
+  late bool _repeat =
+      _recurrence != null || (_before == null && widget.preset.repeat);
+  late RecurrenceFrequency _frequency =
+      _recurrence?.frequency ?? RecurrenceFrequency.monthly;
+  late final TextEditingController _interval = TextEditingController(
+    text: '${_recurrence?.interval ?? 1}',
+  );
+  late RepeatEnd _end = _recurrence?.endDate == null
+      ? RepeatEnd.never
+      : RepeatEnd.onDay;
+  late DateTime? _endDate = _recurrence?.endDate;
+  final TextEditingController _count = TextEditingController();
+
+  /// The day of [_recurrence]'s next occurrence the person picked: sent
+  /// as its new start. Null follows the rule.
+  DateTime? _pickedNext;
 
   late final _Snapshot _opened = _snapshot();
 
@@ -204,7 +295,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   ApiException? _error;
 
   bool get _busy => _saving || _deleting;
-  bool get _editing => _before != null;
+  bool get _editing => _before != null || _recurrence != null;
   bool get _transfer => _kind == TransactionKind.transfer;
   bool get _imported => _before?.imported ?? false;
 
@@ -226,6 +317,8 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       ..dispose();
     _amount.dispose();
     _toAmount.dispose();
+    _interval.dispose();
+    _count.dispose();
     super.dispose();
   }
 
@@ -263,7 +356,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   /// currency it is what arrives, and what leaves starts empty.
   bool get _presetArrives {
     final preset = widget.preset;
-    if (_before != null ||
+    if (_editing ||
         preset.amount == null ||
         preset.kind != TransactionKind.transfer) {
       return false;
@@ -345,7 +438,17 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     invoice: _invoice,
     toInvoice: _toInvoice,
     tags: _tags,
+    repeat: _repeat,
+    frequency: _frequency,
+    interval: _interval.text,
+    end: _end,
+    endDate: _endDate,
+    count: _count.text,
+    pickedNext: _pickedNext,
   );
+
+  bool _sameOptionalDay(DateTime? a, DateTime? b) =>
+      a == null || b == null ? a == b : _sameDay(a, b);
 
   bool get _dirty {
     final now = _snapshot();
@@ -361,8 +464,87 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         now.installments != opened.installments ||
         now.invoice != opened.invoice ||
         now.toInvoice != opened.toInvoice ||
-        now.tags.join('\n') != opened.tags.join('\n');
+        now.tags.join('\n') != opened.tags.join('\n') ||
+        now.repeat != opened.repeat ||
+        (now.repeat &&
+            (now.frequency != opened.frequency ||
+                now.interval != opened.interval ||
+                now.end != opened.end ||
+                !_sameOptionalDay(now.endDate, opened.endDate) ||
+                now.count != opened.count ||
+                !_sameOptionalDay(now.pickedNext, opened.pickedNext)));
   }
+
+  int get _intervalValue => (int.tryParse(_interval.text) ?? 1).clamp(
+    RecurrenceLimits.minInterval,
+    RecurrenceLimits.maxInterval,
+  );
+
+  int? get _countValue => switch (int.tryParse(_count.text)) {
+    final n?
+        when n >= RecurrenceLimits.minCount && n <= RecurrenceLimits.maxCount =>
+      n,
+    _ => null,
+  };
+
+  /// The rule the fields describe: from the day picked (a new one's first,
+  /// or the next occurrence picked while editing), else the recurrence's
+  /// start. [followRule] ignores a picked next day.
+  RecurrenceRule _rule({bool followRule = false}) {
+    final before = _recurrence;
+    final picked = followRule ? null : _pickedNext;
+    final start = before == null ? _date : (picked ?? before.startDate);
+    final unbounded = RecurrenceRule(
+      frequency: _frequency,
+      interval: _intervalValue,
+      start: start,
+    );
+    return RecurrenceRule(
+      frequency: _frequency,
+      interval: _intervalValue,
+      start: start,
+      end: switch (_end) {
+        RepeatEnd.never => null,
+        RepeatEnd.onDay => _endDate,
+        RepeatEnd.afterCount => switch (_countValue) {
+          final n? => unbounded.endAfter(n),
+          null => null,
+        },
+      },
+    );
+  }
+
+  /// The first day [rule] may still give: after the last occurrence a
+  /// recurrence created (the server never gives a day twice).
+  DateTime _ruleFrom(RecurrenceRule rule) {
+    final last = _recurrence?.lastDate;
+    if (last == null || _pickedNext != null) return rule.start;
+    final after = DateTime(last.year, last.month, last.day + 1);
+    return after.isAfter(rule.start) ? after : rule.start;
+  }
+
+  /// The next occurrence's day the rule gives while editing (none when it
+  /// ends before).
+  DateTime? _followedNext() {
+    final rule = _rule(followRule: true);
+    return rule.nextOn(_ruleFrom(rule));
+  }
+
+  RecurrenceDraft _recurrenceDraft() => RecurrenceDraft(
+    kind: _kind,
+    accountId: _accountId!,
+    amount: _amount.minor ?? 0,
+    startDate: _date,
+    frequency: _frequency,
+    interval: _intervalValue,
+    categoryId: _transfer ? null : _categoryId,
+    toAccountId: _transfer ? _toAccountId : null,
+    toAmount: _crossCurrency ? _toAmount.minor : null,
+    description: _description.text.trim(),
+    tags: _tags,
+    endDate: _end == RepeatEnd.onDay ? _endDate : null,
+    count: _end == RepeatEnd.afterCount ? _countValue : null,
+  );
 
   TransactionDraft _draft() => TransactionDraft(
     kind: _kind,
@@ -385,6 +567,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     if (_busy) return;
     setState(() => _error = null);
     if (!(_form.currentState?.validate() ?? false)) return;
+    if (_repeat) return await _submitRecurrence();
     final before = _before;
     final writes = ref.read(transactionWritesProvider);
     final navigator = Navigator.of(context);
@@ -421,6 +604,51 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       navigator.pop(
         before == null
             ? TransactionFormResult.created
+            : TransactionFormResult.saved,
+      );
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _error = e;
+        });
+      }
+    }
+  }
+
+  Future<void> _submitRecurrence() async {
+    final before = _recurrence;
+    final writes = ref.read(recurrenceWritesProvider);
+    final navigator = Navigator.of(context);
+    final draft = _recurrenceDraft();
+    RecurrenceChanges? changes;
+    if (before != null) {
+      // A picked day the rule gives anyway re-anchors nothing.
+      final picked = _pickedNext;
+      final followed = _followedNext();
+      changes = RecurrenceChanges.between(
+        before: before,
+        after: draft,
+        startDate: picked == null || _sameOptionalDay(picked, followed)
+            ? null
+            : picked,
+      );
+      if (changes.isEmpty) {
+        navigator.pop();
+        return;
+      }
+    }
+    setState(() => _saving = true);
+    try {
+      if (before == null) {
+        await writes.create(draft);
+      } else {
+        await writes.update(before.id, changes!);
+      }
+      if (mounted) setState(() => _saving = false);
+      navigator.pop(
+        before == null
+            ? TransactionFormResult.recurrenceCreated
             : TransactionFormResult.saved,
       );
     } on ApiException catch (e) {
@@ -491,6 +719,23 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     return context.l10n.serverFieldError(problem, field, max: max);
   }
 
+  /// The server's word on the day: a recurrence's next day not after the
+  /// last one created says which day that was.
+  String? _dayError() {
+    final last = _recurrence?.lastDate;
+    final refused =
+        _problem?.errors.any(
+          (e) => e.field == 'startDate' && e.knownCode == FieldCode.outOfRange,
+        ) ??
+        false;
+    if (last != null && refused) {
+      return context.l10n.transactionFormAfterLast(
+        DisplayFormat.of(context).day(last),
+      );
+    }
+    return _fieldError('date') ?? _fieldError('startDate');
+  }
+
   static const List<String> _fields = [
     'amount',
     'toAmount',
@@ -503,6 +748,11 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     'toInvoiceMonth',
     'installments',
     'tags',
+    'startDate',
+    'frequency',
+    'interval',
+    'endDate',
+    'count',
   ];
 
   Widget? _alert(AppLocalizations l10n) {
@@ -547,19 +797,21 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final before = _before;
+    final recurrence = _recurrence;
     final alert = _alert(l10n);
     const gap = SizedBox(height: MonthraSpacing.x4);
 
     final loaded = ref.watch(accountsProvider).value;
     final accounts = loaded ?? const <Account>[];
+    final heldId = before?.accountId ?? recurrence?.accountId;
+    final heldToId = before?.toAccountId ?? recurrence?.toAccountId;
     final open = [
       for (final a in accounts)
-        if (!a.archived || a.id == before?.accountId) a,
+        if (!a.archived || a.id == heldId) a,
     ];
     final toOpen = [
       for (final a in accounts)
-        if ((!a.archived || a.id == before?.toAccountId) && a.id != _accountId)
-          a,
+        if ((!a.archived || a.id == heldToId) && a.id != _accountId) a,
     ];
     final account = _accountOf(_accountId);
     final to = _accountOf(_toAccountId);
@@ -573,15 +825,41 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
           in ref.watch(transactionTagsProvider).value ?? const <TagUse>[])
         use.tag,
     ];
-    final invoice = _shownInvoice(account);
-    final toInvoice = _shownToInvoice(to);
-    final split = _kind == TransactionKind.expense && !_editing;
+    final invoice = _repeat ? null : _shownInvoice(account);
+    final toInvoice = _repeat ? null : _shownToInvoice(to);
+    final split = _kind == TransactionKind.expense && !_editing && !_repeat;
+    final today = _today;
+    final rule = _rule();
+    final ruleFrom = _ruleFrom(rule);
+    // Editing: the next day the rule gives, unless one was picked; an
+    // ended recurrence has none (its end brings it back).
+    final showsDay = recurrence == null || recurrence.active;
+    final day = recurrence == null
+        ? _date
+        : _pickedNext ??
+              _followedNext() ??
+              recurrence.nextDate ??
+              recurrence.startDate;
+    final occurrenceOf = before?.recurrence?.id;
+    final knownRecurrence =
+        occurrenceOf != null &&
+        (ref
+                .watch(recurrencesProvider)
+                .value
+                ?.any((r) => r.id == occurrenceOf) ??
+            false);
     final plan = split && _installments >= 2
         ? InstallmentPlan.split(_amount.minor ?? 0, _installments, _date)
         : null;
 
     final installment = before?.installment;
     final Widget? banner = switch (before) {
+      null when recurrence != null => FormAlert(
+        icon: LucideIcons.repeat300,
+        message: recurrence.active
+            ? l10n.transactionFormRecurrenceHint
+            : l10n.transactionFormRecurrenceEnded,
+      ),
       null => null,
       _ when _imported => FormAlert(message: l10n.transactionFormImported),
       _ when installment != null => FormAlert(
@@ -599,6 +877,14 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
         message:
             '${l10n.transactionFormRecurring}. '
             '${l10n.transactionFormRecurringHint}',
+        action: knownRecurrence
+            ? MonthraTapTarget(
+                child: ShadButton.link(
+                  onPressed: _goTo(AppRoutes.recurrence(occurrenceOf)),
+                  child: ButtonLabel(l10n.transactionFormSeeRecurrence),
+                ),
+              )
+            : null,
       ),
       _ => null,
     };
@@ -608,8 +894,12 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     }
 
     return MonthraFormSheet(
-      title: _editing
+      title: recurrence != null
+          ? l10n.transactionFormEditRecurrence
+          : _editing
           ? l10n.transactionFormEditTitle
+          : _repeat
+          ? l10n.recurrencesNew
           : l10n.shellNewTransaction,
       labels: (
         close: l10n.appClose,
@@ -620,7 +910,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       dirty: _dirty,
       busy: _busy,
       actions: [
-        if (_editing)
+        if (before != null)
           MonthraTapTarget(
             child: ShadButton.destructive(
               enabled: !_busy,
@@ -642,7 +932,11 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
             enabled: !_busy,
             onPressed: _submit,
             child: ButtonLabel(
-              _editing ? l10n.transactionFormSave : l10n.transactionFormCreate,
+              _editing
+                  ? l10n.transactionFormSave
+                  : _repeat
+                  ? l10n.transactionFormCreateRecurrence
+                  : l10n.transactionFormCreate,
               busy: _saving,
             ),
           ),
@@ -775,19 +1069,77 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
                 ),
               ],
             ],
-            gap,
-            DateField(
-              id: 'date',
-              label: l10n.transactionFormDate,
-              value: _date,
-              enabled: !_imported,
-              serverError: _fieldError('date'),
-              onChanged: (day) => setState(() {
-                _date = day;
-                _invoice = null;
-                if (!_toInvoiceFromPreset) _toInvoice = null;
-              }),
-            ),
+            if (showsDay) ...[
+              gap,
+              DateField(
+                // Editing a recurrence, the day follows the rule's fields.
+                key: recurrence == null ? null : ValueKey(('next', day)),
+                id: 'date',
+                label: recurrence != null
+                    ? l10n.transactionFormNextOccurrence
+                    : _repeat
+                    ? l10n.transactionFormStartsOn
+                    : l10n.transactionFormDate,
+                value: day,
+                enabled: !_imported,
+                serverError: _dayError(),
+                validator: (picked) => switch (recurrence?.lastDate) {
+                  final last? when picked != null && !picked.isAfter(last) =>
+                    l10n.transactionFormAfterLast(
+                      DisplayFormat.of(context).day(last),
+                    ),
+                  _ => null,
+                },
+                onChanged: (picked) => setState(() {
+                  if (recurrence != null) {
+                    _pickedNext = picked;
+                    return;
+                  }
+                  _date = picked;
+                  _invoice = null;
+                  if (!_toInvoiceFromPreset) _toInvoice = null;
+                }),
+              ),
+            ],
+            if (!_editing) ...[
+              gap,
+              ShadSwitch(
+                value: _repeat,
+                onChanged: (on) => setState(() {
+                  _repeat = on;
+                  _installments = 1;
+                }),
+                label: Text(l10n.transactionFormRepeat),
+                sublabel: Text(l10n.transactionFormRepeatHint),
+              ),
+            ],
+            if (_repeat) ...[
+              gap,
+              RepeatFields(
+                frequency: _frequency,
+                onFrequency: (f) => setState(() => _frequency = f),
+                interval: _interval,
+                end: _end,
+                onEnd: (end) => setState(() {
+                  _end = end;
+                  if (end == RepeatEnd.onDay) {
+                    _endDate ??= YearMonth.of(rule.start)
+                        .addMonths(12)
+                        .day(rule.start.day);
+                  }
+                }),
+                endDate: _endDate,
+                onEndDate: (end) => setState(() => _endDate = end),
+                count: _count,
+                allowCount: recurrence == null,
+                start: rule.start,
+                rule: rule,
+                from: ruleFrom,
+                today: today,
+                onChanged: _changed,
+                serverError: _fieldError,
+              ),
+            ],
             if (split) ...[
               gap,
               SelectField(

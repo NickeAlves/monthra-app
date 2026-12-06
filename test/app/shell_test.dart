@@ -122,6 +122,14 @@ void main() {
       );
       expect(selected(tester, 'Painel'), isTrue);
       expect(selected(tester, 'Configurações'), isFalse);
+      expectInOrder(tester, within: find.byType(ShellSidebar), const [
+        'Painel',
+        'Transações',
+        'Recorrências',
+        'Contas',
+        'Categorias',
+        'Configurações',
+      ]);
       semantics.dispose();
     });
 
@@ -362,6 +370,7 @@ void main() {
       expect(find.text('Painel'), findsOneWidget);
       expect(find.text('Mais'), findsOneWidget);
       expect(find.text('Configurações'), findsNothing);
+      expect(find.text('Recorrências'), findsNothing);
       expect(selected(tester, 'Painel'), isTrue);
       expect(selected(tester, 'Mais'), isFalse);
       semantics.dispose();
@@ -376,7 +385,11 @@ void main() {
       await tester.tap(find.text('Mais'));
       await tester.pumpAndSettle();
       expect(find.text('ana@example.com'), findsOneWidget);
-      expect(find.text('Configurações'), findsOneWidget);
+      expectInOrder(tester, const [
+        'Recorrências',
+        'Categorias',
+        'Configurações',
+      ]);
       expect(find.text('Design system'), findsOneWidget);
       expect(find.text('Sair'), findsOneWidget);
 
@@ -503,4 +516,14 @@ extension on WidgetTester {
     Focus.of(element).requestFocus();
     await pump();
   }
+}
+
+/// Expects [labels] to show once each (in [within], when given), top to
+/// bottom in this order.
+void expectInOrder(WidgetTester tester, List<String> labels, {Finder? within}) {
+  Finder text(String label) => within == null
+      ? find.text(label)
+      : find.descendant(of: within, matching: find.text(label));
+  final tops = [for (final label in labels) tester.getTopLeft(text(label)).dy];
+  expect(tops, orderedEquals([...tops]..sort()), reason: '$labels');
 }
