@@ -149,7 +149,19 @@ class MonthraFormSheet extends StatelessWidget {
         closeIcon: close,
         titlePinned: true,
         descriptionPinned: true,
-        actions: actions,
+        // A row, like shadcn's (gap 8, at the end), that wraps when long
+        // labels or a large text size leave no room: shadcn's overflows.
+        actions: [
+          if (actions.isNotEmpty)
+            Flexible(
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                spacing: MonthraSpacing.x2,
+                runSpacing: MonthraSpacing.x2,
+                children: actions,
+              ),
+            ),
+        ],
         child: content,
       );
     }

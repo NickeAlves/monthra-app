@@ -17,7 +17,9 @@ final class MonthraPageBack {
 
 /// A screen of the app shell: its title (and [description], [actions])
 /// over [child], scrolling, centered at [maxWidth] with the gutter of the
-/// breakpoint, on the app background. A page under another has a [back].
+/// breakpoint, on the app background. A page under another has a [back];
+/// one that reads more as it scrolls (a list in pages) passes a
+/// [controller].
 class MonthraPage extends StatelessWidget {
   const new({
     required this.title,
@@ -26,6 +28,7 @@ class MonthraPage extends StatelessWidget {
     this.actions = const [],
     this.back,
     this.maxWidth = MonthraLayout.maxContentWidth,
+    this.controller,
     super.key,
   });
 
@@ -34,6 +37,7 @@ class MonthraPage extends StatelessWidget {
   final List<Widget> actions;
   final MonthraPageBack? back;
   final double maxWidth;
+  final ScrollController? controller;
   final Widget child;
 
   /// The gutter around a page at [breakpoint].
@@ -52,6 +56,7 @@ class MonthraPage extends StatelessWidget {
       child: DefaultTextStyle(
         style: theme.textTheme.p.copyWith(color: theme.colorScheme.foreground),
         child: SingleChildScrollView(
+          controller: controller,
           padding: EdgeInsets.all(gutter(breakpoint)),
           child: Align(
             alignment: Alignment.topCenter,

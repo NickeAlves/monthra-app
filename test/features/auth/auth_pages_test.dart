@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monthra/app/not_found_page.dart';
 import 'package:monthra/app/router.dart';
+import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_providers.dart';
 import 'package:monthra/core/network/session_refresher.dart';
@@ -171,6 +174,47 @@ void main() {
         find.text(en.authVerificationSent('ana@example.com')),
         findsOneWidget,
       );
+    });
+
+    testWidgets('the button that sent the request spins until it answers', (
+      tester,
+    ) async {
+      Finder spinnerIn(String label) => find.descendant(
+        of: button(label),
+        matching: find.byType(ButtonSpinner),
+      );
+      Completer<void>? gate;
+      final api = FakeAdapter((r) async {
+        await gate?.future;
+        return r.path.endsWith('/resend')
+            ? const Reply(202)
+            : Reply.problem(403, 'email_not_verified');
+      });
+      await tester.pumpMonthraApp(api: api);
+      await tester.pumpAndSettle();
+      await tester.enterText(field(en.authEmailLabel), 'ana@example.com');
+      await tester.enterText(field(en.authPasswordLabel), 'a long password');
+
+      gate = Completer<void>();
+      await tester.tap(button(en.authSignInButton));
+      await tester.pump();
+      expect(spinnerIn(en.authSignInButton), findsOneWidget);
+      expect(enabled(tester, en.authSignInButton), isFalse);
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ButtonSpinner), findsNothing);
+      expect(find.text(en.authEmailNotVerified), findsOneWidget);
+
+      gate = Completer<void>();
+      await tester.ensureVisible(button(en.authResendVerification));
+      await tester.tap(button(en.authResendVerification));
+      await tester.pump();
+      expect(spinnerIn(en.authResendVerification), findsOneWidget);
+      expect(spinnerIn(en.authSignInButton), findsNothing);
+      expect(enabled(tester, en.authSignInButton), isFalse);
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ButtonSpinner), findsNothing);
     });
 
     testWidgets('a rate limit locks the button and counts down', (

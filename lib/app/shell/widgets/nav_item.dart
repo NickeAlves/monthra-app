@@ -6,7 +6,8 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// icon alone ([compact], the tablet's rail) with the label in a tooltip
 /// (hover, long press or keyboard focus) and for screen readers. A
 /// destination says whether it is [selected]; an action (sign out) leaves
-/// it null.
+/// it null. The app's main action (a new transaction) is [primary]: filled
+/// in ink.
 class ShellNavItem extends StatefulWidget {
   const new({
     required this.icon,
@@ -15,6 +16,7 @@ class ShellNavItem extends StatefulWidget {
     this.selected,
     this.compact = false,
     this.enabled = true,
+    this.primary = false,
     super.key,
   });
 
@@ -24,6 +26,7 @@ class ShellNavItem extends StatefulWidget {
   final bool? selected;
   final bool compact;
   final bool enabled;
+  final bool primary;
 
   /// A compact entry's tooltip: to its right, centered on it.
   static const ShadAnchorAuto besideAnchor = ShadAnchorAuto(
@@ -49,10 +52,26 @@ class _ShellNavItemState extends State<ShellNavItem> {
   Widget build(BuildContext context) {
     final scheme = ShadTheme.of(context).colorScheme;
     final selected = widget.selected ?? false;
-    final iconColor = selected ? scheme.accentText : scheme.mutedForeground;
+    final iconColor = widget.primary
+        ? scheme.primaryForeground
+        : (selected ? scheme.accentText : scheme.mutedForeground);
     final labelColor = selected ? scheme.foreground : scheme.mutedForeground;
     const size = MonthraLayout.minTouchTarget;
-    Widget button(Widget? child, {required Widget icon}) => selected
+    Widget button(Widget? child, {required Widget icon}) => widget.primary
+        ? ShadButton(
+            focusNode: _focus,
+            enabled: widget.enabled,
+            width: widget.compact ? size : double.infinity,
+            height: size,
+            padding: widget.compact ? EdgeInsets.zero : null,
+            mainAxisAlignment: widget.compact
+                ? MainAxisAlignment.center
+                : MainAxisAlignment.start,
+            onPressed: widget.onPressed,
+            leading: child == null ? null : icon,
+            child: child ?? icon,
+          )
+        : selected
         ? ShadButton.secondary(
             focusNode: _focus,
             enabled: widget.enabled,

@@ -176,7 +176,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                   child: ShadButton(
                     enabled: !_busy && !_locked.running,
                     onPressed: _submit,
-                    child: ButtonLabel(l10n.passwordSubmit),
+                    child: ButtonLabel(l10n.passwordSubmit, busy: _busy),
                   ),
                 ),
               ),

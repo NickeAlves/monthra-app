@@ -217,7 +217,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           child: ShadButton(
             enabled: !_busy && !_captcha.waitingForToken,
             onPressed: _submit,
-            child: ButtonLabel(l10n.authRegisterButton),
+            child: ButtonLabel(l10n.authRegisterButton, busy: _busy),
           ),
         ),
         const SizedBox(height: MonthraSpacing.x6),
@@ -256,7 +256,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             child: ShadButton.outline(
               enabled: !_busy && seconds == 0,
               onPressed: _resend,
-              leading: const Icon(LucideIcons.mail300),
+              leading: ButtonIcon(LucideIcons.mail300, busy: _busy),
               child: ButtonLabel(
                 seconds > 0
                     ? l10n.authResendIn(seconds)

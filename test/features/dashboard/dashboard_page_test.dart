@@ -327,6 +327,35 @@ void main() {
     expect(server.adapter.count('GET', '/api/v1/categories'), 2);
   });
 
+  testWidgets('the refresh button spins while the dashboard reads again', (
+    tester,
+  ) async {
+    final server = await pumpDashboard(tester);
+    expect(find.byType(ButtonSpinner), findsNothing);
+    final gate = server.holdSummary();
+
+    await tester.tapLabel(pt.dashboardRefresh);
+    expect(
+      find.descendant(
+        of: find.byType(ShadIconButton),
+        matching: find.byType(ButtonSpinner),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byIcon(LucideIcons.refreshCw300), findsNothing);
+    expect(
+      find.bySemanticsLabel(
+        RegExp('^${pt.dashboardRefresh}\n${pt.appLoading}'),
+      ),
+      findsOneWidget,
+    );
+
+    gate.complete();
+    await tester.settle();
+    expect(find.byType(ButtonSpinner), findsNothing);
+    expect(find.byIcon(LucideIcons.refreshCw300), findsOneWidget);
+  });
+
   testWidgets('a refresh that fails keeps the figures and says so', (
     tester,
   ) async {

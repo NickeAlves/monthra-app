@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:monthra/app/routes.dart';
 import 'package:monthra/features/accounts/presentation/account_detail_page.dart';
 import 'package:monthra/features/accounts/presentation/accounts_page.dart';
+import 'package:monthra/features/categories/presentation/categories_page.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
 import 'package:monthra/features/settings/presentation/data/delete_account_page.dart';
 import 'package:monthra/features/settings/presentation/data/export_data_page.dart';
@@ -12,6 +13,7 @@ import 'package:monthra/features/settings/presentation/security/enable_mfa_page.
 import 'package:monthra/features/settings/presentation/security/recovery_codes_exit.dart';
 import 'package:monthra/features/settings/presentation/security/regenerate_recovery_codes_page.dart';
 import 'package:monthra/features/settings/presentation/settings_page.dart';
+import 'package:monthra/features/transactions/presentation/transactions_page.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -24,12 +26,20 @@ enum ShellPlacement { bar, more }
 ///
 /// Only pages that exist are listed (user decision of 2026-11-22). The
 /// order of the values is the order of the sidebar and of the phone's bar,
-/// whose final shape is Dashboard, Transactions, (+), Budgets, More: the
-/// new-transaction button lands with the transactions PR, in the middle of
-/// the bar (`ShellBottomBar.centerAction`).
+/// whose final shape is Dashboard, Transactions, (+), Budgets, More, the
+/// new-transaction button in the middle (`ShellBottomBar.centerAction`).
+/// Until Budgets exists, Accounts holds its place in the bar (user decision
+/// of 2026-12-05) and goes back to More when Budgets comes.
 enum ShellDestination {
   dashboard(AppRoutes.home, LucideIcons.layoutDashboard300, ShellPlacement.bar),
-  accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.more),
+  transactions(
+    AppRoutes.transactions,
+    LucideIcons.arrowLeftRight300,
+    ShellPlacement.bar,
+  ),
+  // In the bar until Budgets takes its place.
+  accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.bar),
+  categories(AppRoutes.categories, LucideIcons.shapes300, ShellPlacement.more),
   settings(AppRoutes.settings, LucideIcons.settings300, ShellPlacement.more);
 
   new(this.path, this.icon, this.mobile);
@@ -41,20 +51,24 @@ enum ShellDestination {
 
   String label(AppLocalizations l10n) => switch (this) {
     dashboard => l10n.navDashboard,
+    transactions => l10n.navTransactions,
     accounts => l10n.navAccounts,
+    categories => l10n.navCategories,
     settings => l10n.navSettings,
   };
 
   Widget page(GoRouterState state) => switch (this) {
     dashboard => DashboardPage(month: DashboardPage.monthOf(state.uri)),
+    transactions => TransactionsPage(uri: state.uri),
     accounts => const AccountsPage(),
+    categories => const CategoriesPage(),
     settings => const SettingsPage(),
   };
 
   /// Pages under [path] (a detail, a flow of its own): the destination
   /// stays selected on them. Their paths are relative to [path].
   List<RouteBase> get routes => switch (this) {
-    dashboard => const [],
+    dashboard || transactions || categories => const [],
     accounts => [
       GoRoute(
         path: ':id',

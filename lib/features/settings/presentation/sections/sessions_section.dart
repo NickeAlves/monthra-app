@@ -113,6 +113,7 @@ class _SessionsSectionState extends ConsumerState<SessionsSection> {
           _SessionRow(
             session: session,
             busy: _busy.contains(session.id) || _busy.contains('*'),
+            revoking: _busy.contains(session.id),
             onRevoke: () => _run(
               session.id,
               () => _controller.revoke(session.id),
@@ -135,7 +136,10 @@ class _SessionsSectionState extends ConsumerState<SessionsSection> {
               child: ShadButton.outline(
                 enabled: _busy.isEmpty,
                 onPressed: _revokeOthers,
-                leading: const Icon(LucideIcons.logOut300),
+                leading: ButtonIcon(
+                  LucideIcons.logOut300,
+                  busy: _busy.contains('*'),
+                ),
                 child: ButtonLabel(l10n.sessionsRevokeOthers),
               ),
             ),
@@ -159,11 +163,16 @@ class _SessionRow extends StatelessWidget {
   const new({
     required this.session,
     required this.busy,
+    required this.revoking,
     required this.onRevoke,
   });
 
   final SessionInfo session;
   final bool busy;
+
+  /// Whether this session's own revoke is running (its button spins); it
+  /// is also [busy] while every other session is being revoked.
+  final bool revoking;
   final VoidCallback onRevoke;
 
   static IconData _icon(DeviceLabel device) => switch (device.os) {
@@ -223,6 +232,7 @@ class _SessionRow extends StatelessWidget {
               child: ButtonLabel(
                 l10n.sessionsRevoke,
                 semanticsLabel: l10n.sessionsRevokeLabel(name),
+                busy: revoking,
               ),
             ),
           );

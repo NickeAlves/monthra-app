@@ -54,8 +54,14 @@ class AccountDetailPage extends ConsumerStatefulWidget {
   ConsumerState<AccountDetailPage> createState() => _AccountDetailPageState();
 }
 
+/// The account page's actions that send a request; the running one's
+/// button spins.
+enum _DetailAction { archive, delete }
+
 class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
-  bool _busy = false;
+  _DetailAction? _running;
+
+  bool get _busy => _running != null;
 
   AppLocalizations get _l10n => context.l10n;
 
@@ -82,20 +88,20 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
     destructive: true,
   );
 
-  Future<void> _run(Future<void> Function() action) async {
+  Future<void> _run(_DetailAction which, Future<void> Function() action) async {
     if (_busy) return;
-    setState(() => _busy = true);
+    setState(() => _running = which);
     try {
       await action();
     } on ApiException catch (e) {
       _failed(e);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) setState(() => _running = null);
     }
   }
 
   Future<void> _archive(Account account, {required bool archived}) =>
-      _run(() async {
+      _run(_DetailAction.archive, () async {
         await ref
             .read(accountWritesProvider)
             .archive(account.id, archived: archived);
@@ -118,13 +124,15 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
       destructive: true,
     );
     if (!confirmed || !mounted) return;
-    await _run(() async {
+    await _run(_DetailAction.delete, () async {
       try {
         await ref.read(accountWritesProvider).delete(account.id);
       } on ApiProblemException catch (e) {
         if (e.code != ProblemCode.accountInUse || account.archived) rethrow;
         if (!mounted) return;
-        // It holds history: offer to archive it instead.
+        // It holds history: offer to archive it instead. Nothing runs while
+        // the question waits, so no button spins.
+        setState(() => _running = null);
         final archive = await showMonthraConfirm(
           context,
           title: l10n.accountInUseTitle,
@@ -133,7 +141,8 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
           cancelLabel: l10n.appCancel,
           barrierLabel: l10n.appClose,
         );
-        if (!archive) return;
+        if (!archive || !mounted) return;
+        setState(() => _running = _DetailAction.archive);
         await ref
             .read(accountWritesProvider)
             .archive(account.id, archived: true);
@@ -212,10 +221,11 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
             enabled: !_busy,
             onPressed: () =>
                 unawaited(_archive(account, archived: !account.archived)),
-            leading: Icon(
+            leading: ButtonIcon(
               account.archived
                   ? LucideIcons.archiveRestore300
                   : LucideIcons.archive300,
+              busy: _running == _DetailAction.archive,
             ),
             child: ButtonLabel(
               account.archived
@@ -230,7 +240,10 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
             onPressed: () => unawaited(_delete(account)),
             foregroundColor: ShadTheme.of(context).colorScheme.destructive,
             hoverForegroundColor: ShadTheme.of(context).colorScheme.destructive,
-            leading: const Icon(LucideIcons.trash2300),
+            leading: ButtonIcon(
+              LucideIcons.trash2300,
+              busy: _running == _DetailAction.delete,
+            ),
             child: ButtonLabel(l10n.accountDetailDelete),
           ),
         ),

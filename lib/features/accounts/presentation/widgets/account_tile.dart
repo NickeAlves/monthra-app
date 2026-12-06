@@ -8,28 +8,14 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// The icon of an account type on a muted square, as lists show it.
 class AccountTypeIcon extends StatelessWidget {
-  const new(this.type, {super.key});
+  const new(this.type, {this.size = CategoryIconSize.md, super.key});
 
   final AccountType type;
+  final CategoryIconSize size;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = ShadTheme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: scheme.muted,
-        borderRadius: MonthraRadii.mdAll,
-      ),
-      child: SizedBox.square(
-        dimension: CategoryIconSize.md.box,
-        child: Icon(
-          accountTypeIcon(type),
-          size: CategoryIconSize.md.glyph,
-          color: scheme.mutedForeground,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      IconTile(accountTypeIcon(type), size: size);
 }
 
 /// One account in a list: its type's icon, name, type (and, for a card,

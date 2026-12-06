@@ -442,6 +442,12 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get appRetry;
 
+  /// Read by screen readers on a button whose request is running, before its label.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get appLoading;
+
   /// Title of the page for an unknown address.
   ///
   /// In en, this message translates to:
@@ -2336,6 +2342,906 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit for the next invoice'**
   String get invoiceCredit;
+
+  /// Navigation entry of the categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get navCategories;
+
+  /// Title of the categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// Description under the categories page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort your expenses and income, each category with an icon and a color.'**
+  String get categoriesDescription;
+
+  /// How many categories the person holds out of the most allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} categories'**
+  String categoriesCount(int count, int max);
+
+  /// Button that opens the form of a new category.
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get categoriesNew;
+
+  /// Title of the section listing the expense categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get categoriesExpenses;
+
+  /// Title of the section listing the income categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get categoriesIncome;
+
+  /// Shown in the expenses section when it has no category.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense categories.'**
+  String get categoriesNoExpense;
+
+  /// Shown in the income section when it has no category.
+  ///
+  /// In en, this message translates to:
+  /// **'No income categories.'**
+  String get categoriesNoIncome;
+
+  /// Title of the empty categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories'**
+  String get categoriesEmptyTitle;
+
+  /// Message of the empty categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Create categories to sort your expenses and income.'**
+  String get categoriesEmptyMessage;
+
+  /// Button of the empty categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Create category'**
+  String get categoriesCreateFirst;
+
+  /// Title shown when the categories could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your categories'**
+  String get categoriesLoadError;
+
+  /// Read by screen readers while the categories load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the categories'**
+  String get categoriesLoading;
+
+  /// Shown when the person holds the most categories allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit of {max} categories. Delete one to create another.'**
+  String categoriesLimitReached(int max);
+
+  /// A category that sorts expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get categoryKindExpense;
+
+  /// A category that sorts income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get categoryKindIncome;
+
+  /// Description of the new category form.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a name, an icon and a color.'**
+  String get categoryFormNewDescription;
+
+  /// Title of the form that changes a category.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get categoryFormEditTitle;
+
+  /// Label of the category name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get categoryFormName;
+
+  /// Label of the expense/income choice of a new category.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get categoryFormKind;
+
+  /// Shown under the type of a category being changed.
+  ///
+  /// In en, this message translates to:
+  /// **'A category\'s type can\'t change.'**
+  String get categoryFormKindFixed;
+
+  /// Label of the category icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get categoryFormIcon;
+
+  /// Button that opens the icon picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Change icon'**
+  String get categoryFormChangeIcon;
+
+  /// Label of the category colors.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get categoryFormColor;
+
+  /// Shown under the name of a default category (the API does not tell whether it was renamed, so it fits both).
+  ///
+  /// In en, this message translates to:
+  /// **'Default categories are named in the app\'s language until renamed; a name you give stays the same in every language.'**
+  String get categoryFormDefaultHint;
+
+  /// Button that creates the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Create category'**
+  String get categoryFormCreate;
+
+  /// Button that saves the category changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get categoryFormSave;
+
+  /// Toast after a category was created.
+  ///
+  /// In en, this message translates to:
+  /// **'Category created'**
+  String get categoryFormCreated;
+
+  /// Toast after a category was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Category saved'**
+  String get categoryFormSaved;
+
+  /// Button in the form that deletes the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category'**
+  String get categoryFormDelete;
+
+  /// Title of the dialog confirming a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this category?'**
+  String get categoryDeleteTitle;
+
+  /// Message of the dialog confirming a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s deleted for good, together with its budgets in every month.'**
+  String get categoryDeleteMessage;
+
+  /// Confirm button of the deletion dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get categoryDeleteConfirm;
+
+  /// Toast after a category was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Category deleted'**
+  String get categoryDeletedToast;
+
+  /// Title of the step that moves the records of a category in use before deleting it.
+  ///
+  /// In en, this message translates to:
+  /// **'Move its records'**
+  String get categoryReassignTitle;
+
+  /// Explains why a category in use needs another one before it is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” has transactions or recurrences. Choose the category that takes them; then “{name}” is deleted with its budgets.'**
+  String categoryReassignMessage(String name);
+
+  /// Label of the category that takes the records.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to'**
+  String get categoryReassignTarget;
+
+  /// Placeholder of the target category select.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get categoryReassignPlaceholder;
+
+  /// Button that moves the records and deletes the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and delete'**
+  String get categoryReassignConfirm;
+
+  /// Shown when a category in use has no other category of its kind (income or expense) to take its records.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, income{There is no other income category to take them. Create one first.} other{There is no other expense category to take them. Create one first.}}'**
+  String categoryReassignNoTarget(String kind);
+
+  /// Shown when the target category was deleted meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'The category you chose no longer exists. Choose another one.'**
+  String get categoryReassignGone;
+
+  /// Title of the icon picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon'**
+  String get categoryIconPickerTitle;
+
+  /// Title of a theme of the icon picker (home, food, ...).
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, home{Home} food{Food and drink} transport{Transport} health{Health and care} leisure{Leisure} shopping{Shopping} work{Work and study} finance{Money} other{Other}}'**
+  String categoryIconGroup(String group);
+
+  /// Accessible name of a category icon (a Lucide name, hyphens as underscores).
+  ///
+  /// In en, this message translates to:
+  /// **'{name, select, house{House} sofa{Sofa} lamp{Lamp} bed{Bed} key_round{Key} hammer{Hammer} wrench{Wrench} plug{Plug} droplets{Water drops} flame{Flame} wifi{Wi-Fi} zap{Lightning bolt} shopping_cart{Shopping cart} utensils{Cutlery} coffee{Coffee} pizza{Pizza} apple{Apple} beer{Beer} wine{Wine} croissant{Croissant} car{Car} bus{Bus} train_front{Train} bike{Bicycle} fuel{Fuel pump} plane{Plane} ship{Ship} square_parking{Parking} heart_pulse{Heartbeat} pill{Pill} stethoscope{Stethoscope} dumbbell{Dumbbell} sparkles{Sparkles} scissors{Scissors} baby{Baby} party_popper{Party} film{Film} music{Music} gamepad_2{Game controller} ticket{Ticket} book_open{Book} tv{TV} palette{Paint palette} camera{Camera} shopping_bag{Shopping bag} shirt{Shirt} gift{Gift} smartphone{Phone} watch{Watch} gem{Gem} briefcase{Briefcase} laptop{Laptop} graduation_cap{Graduation cap} pencil{Pencil} building_2{Office building} landmark{Bank building} wallet{Wallet} piggy_bank{Piggy bank} credit_card{Credit card} banknote{Banknote} coins{Coins} trending_up{Rising chart} receipt{Receipt} percent{Percent} rotate_ccw{Arrow turning back} hand_heart{Hand with a heart} circle_plus{Plus sign} paw_print{Paw print} repeat{Repeat} circle_ellipsis{Ellipsis} tag{Tag} globe{Globe} heart{Heart} star{Star} users{People} leaf{Leaf} other{Icon}}'**
+  String categoryIconName(String name);
+
+  /// Accessible name of a category color.
+  ///
+  /// In en, this message translates to:
+  /// **'{color, select, red{Red} orange{Orange} amber{Amber} brown{Brown} yellow{Yellow} lime{Lime} green{Green} emerald{Emerald} forest{Forest green} teal{Teal} cyan{Cyan} sky{Sky blue} blue{Blue} indigo{Indigo} violet{Violet} purple{Purple} fuchsia{Fuchsia} pink{Pink} rose{Raspberry} slate{Slate} stone{Stone} gray{Gray} other{Custom color}}'**
+  String categoryColorName(String color);
+
+  /// A field error: the value is outside the bounds the server takes (a date, an invoice month).
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the allowed range.'**
+  String get errorFieldOutOfRange;
+
+  /// A field error: the account picked is archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived: pick another one.'**
+  String get errorFieldArchived;
+
+  /// A field error: the category picked is of another type (income for an expense).
+  ///
+  /// In en, this message translates to:
+  /// **'Of another type: pick another one.'**
+  String get errorFieldKindMismatch;
+
+  /// Label of the tags field.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsLabel;
+
+  /// Placeholder of the tags input.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get tagsPlaceholder;
+
+  /// Help under the tags input.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter or a comma adds it. Up to {max} tags.'**
+  String tagsHelp(int max);
+
+  /// Placeholder of the tags input once it holds the most tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit of {max} tags reached'**
+  String tagsFull(int max);
+
+  /// Accessible name of a chosen tag, a button that removes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {tag}'**
+  String tagsRemove(String tag);
+
+  /// Accessible name of a suggested tag, a button that adds it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag {tag}'**
+  String tagsAdd(String tag);
+
+  /// Title above the suggested tags (the ones the person already uses).
+  ///
+  /// In en, this message translates to:
+  /// **'Your tags'**
+  String get tagsSuggested;
+
+  /// A list heading for the current day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dayToday;
+
+  /// A list heading for the day before today.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get dayYesterday;
+
+  /// A list heading for the day after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get dayTomorrow;
+
+  /// Menu entry and title of the transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get navTransactions;
+
+  /// The button that opens the form of a new transaction (the phone bar, the sidebar, the transactions page).
+  ///
+  /// In en, this message translates to:
+  /// **'New transaction'**
+  String get shellNewTransaction;
+
+  /// The type of one transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, expense{Expense} income{Income} transfer{Transfer} other{Transaction}}'**
+  String transactionKind(String kind);
+
+  /// A type of transaction as a filter ("other" is every type).
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, expense{Expenses} income{Income} transfer{Transfers} other{All}}'**
+  String transactionKindPlural(String kind);
+
+  /// Accessible name and placeholder of the search field of the transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Search descriptions'**
+  String get transactionsSearch;
+
+  /// Accessible name of the button that empties the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get transactionsClearSearch;
+
+  /// The button that opens the filters, and the filters sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get transactionsFilters;
+
+  /// Accessible name of the filters button with how many filters are on.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filters} =1{Filters, 1 on} other{Filters, {count} on}}'**
+  String transactionsFiltersActive(int count);
+
+  /// Label of the type filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get transactionsFilterKind;
+
+  /// Label of the account filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get transactionsFilterAccount;
+
+  /// The account filter when off.
+  ///
+  /// In en, this message translates to:
+  /// **'Any account'**
+  String get transactionsFilterAnyAccount;
+
+  /// Label of the category filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get transactionsFilterCategory;
+
+  /// The category filter when off.
+  ///
+  /// In en, this message translates to:
+  /// **'Any category'**
+  String get transactionsFilterAnyCategory;
+
+  /// Why the category filter is off while the type filter says transfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers have no category.'**
+  String get transactionsFilterNoCategory;
+
+  /// Label of the tag filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get transactionsFilterTag;
+
+  /// The tag filter when off.
+  ///
+  /// In en, this message translates to:
+  /// **'Any tag'**
+  String get transactionsFilterAnyTag;
+
+  /// An archived account among the filter choices.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (archived)'**
+  String transactionsFilterArchived(String name);
+
+  /// The button that applies the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get transactionsFiltersApply;
+
+  /// The button that turns every filter off.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get transactionsFiltersClear;
+
+  /// Accessible name of an active filter chip, a button that turns it off.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove filter: {filter}'**
+  String transactionsFilterRemove(String filter);
+
+  /// The chip of the text searched for.
+  ///
+  /// In en, this message translates to:
+  /// **'“{text}”'**
+  String transactionsSearchChip(String text);
+
+  /// Read while another month or filter loads (the last list stays, dimmed).
+  ///
+  /// In en, this message translates to:
+  /// **'Loading transactions'**
+  String get transactionsLoading;
+
+  /// Title of the error state of the transactions page, and the toast of a refresh that failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the transactions'**
+  String get transactionsLoadError;
+
+  /// The button at the end of the list that reads the next page.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get transactionsLoadMore;
+
+  /// Shown above the retry button when the next page failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load more transactions.'**
+  String get transactionsLoadMoreError;
+
+  /// Title of the empty month (the month name, sentence case).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in {month}'**
+  String transactionsEmptyTitle(String month);
+
+  /// Message of the empty month.
+  ///
+  /// In en, this message translates to:
+  /// **'Record an expense, an income or a transfer and it shows up here.'**
+  String get transactionsEmptyMessage;
+
+  /// Title when the filters leave nothing in the month.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get transactionsNoMatchTitle;
+
+  /// Message when the filters leave nothing in the month.
+  ///
+  /// In en, this message translates to:
+  /// **'Change or clear the filters, or look at another month.'**
+  String get transactionsNoMatchMessage;
+
+  /// Title when there is no account to record a transaction in.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account first'**
+  String get transactionsNoAccountsTitle;
+
+  /// Message when there is no account to record a transaction in.
+  ///
+  /// In en, this message translates to:
+  /// **'Every transaction belongs to an account or a wallet.'**
+  String get transactionsNoAccountsMessage;
+
+  /// Badge of a transaction dated after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get transactionsScheduled;
+
+  /// The accounts of a transfer, from one to the other.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String transactionsTransferRoute(String from, String to);
+
+  /// Which installment a row is, short ("3/10").
+  ///
+  /// In en, this message translates to:
+  /// **'{number}/{count}'**
+  String transactionsInstallmentShort(int number, int count);
+
+  /// Detail of a transaction a recurrence created.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get transactionsRepeats;
+
+  /// What a transfer between currencies added to its destination.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received'**
+  String transactionsReceived(String amount);
+
+  /// Title of an expense or income without description whose category is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get transactionsUncategorized;
+
+  /// An account the list no longer knows.
+  ///
+  /// In en, this message translates to:
+  /// **'Account removed'**
+  String get transactionsUnknownAccount;
+
+  /// Title of the form of an existing transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get transactionFormEditTitle;
+
+  /// Accessible name of the type options of a new transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get transactionFormKind;
+
+  /// Label of the amount field.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get transactionFormAmount;
+
+  /// Label of the amount field of a purchase in installments.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get transactionFormTotal;
+
+  /// Label of the description field.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get transactionFormDescription;
+
+  /// Help under the description field.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. What it was, where.'**
+  String get transactionFormDescriptionHint;
+
+  /// Label of the category select.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get transactionFormCategory;
+
+  /// The category select before a choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get transactionFormCategoryPlaceholder;
+
+  /// Shown instead of the category select when no category has the type.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no category of this type yet.'**
+  String get transactionFormNoCategories;
+
+  /// Link from the form to the categories page.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage categories'**
+  String get transactionFormManageCategories;
+
+  /// Label of the account select.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get transactionFormAccount;
+
+  /// Label of the account a transfer leaves.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get transactionFormFromAccount;
+
+  /// Label of the account a transfer reaches.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get transactionFormToAccount;
+
+  /// The account select before a choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get transactionFormAccountPlaceholder;
+
+  /// Error when a transfer goes to the account it leaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another account.'**
+  String get transactionFormSameAccount;
+
+  /// Label of what a transfer between currencies adds to its destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received'**
+  String get transactionFormToAmount;
+
+  /// Help under the amount received.
+  ///
+  /// In en, this message translates to:
+  /// **'The accounts use different currencies: enter what arrived.'**
+  String get transactionFormToAmountHint;
+
+  /// Label of the date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get transactionFormDate;
+
+  /// Label of the installments select of a new expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Installments'**
+  String get transactionFormInstallments;
+
+  /// The installments option of a purchase not split.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid at once'**
+  String get transactionFormInstallmentsOne;
+
+  /// An installments option.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} installments'**
+  String transactionFormInstallmentsCount(int count);
+
+  /// Preview of a purchase split evenly.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} installments of {each}'**
+  String transactionFormPlanEven(int count, String each);
+
+  /// Preview of a purchase whose first installment takes the leftover cents.
+  ///
+  /// In en, this message translates to:
+  /// **'The 1st of {first}, then {rest} of {each}'**
+  String transactionFormPlanUneven(String first, int rest, String each);
+
+  /// When the last installment falls.
+  ///
+  /// In en, this message translates to:
+  /// **'The last one on {date}.'**
+  String transactionFormPlanLast(String date);
+
+  /// Error when the total is smaller than the number of installments.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount must have at least one cent per installment.'**
+  String get transactionFormPlanTooSmall;
+
+  /// Label of the card invoice select.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get transactionFormInvoice;
+
+  /// Label of the card invoice select of a purchase in installments.
+  ///
+  /// In en, this message translates to:
+  /// **'First invoice'**
+  String get transactionFormFirstInvoice;
+
+  /// Help under the card invoice select.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked by the date. Change it if the bank put it in another one.'**
+  String get transactionFormInvoiceHint;
+
+  /// Label of the invoice a transfer to a card pays.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice paid'**
+  String get transactionFormToInvoice;
+
+  /// Help under the invoice a transfer to a card pays.
+  ///
+  /// In en, this message translates to:
+  /// **'The last one closed by the date, unless you choose another.'**
+  String get transactionFormToInvoiceHint;
+
+  /// Banner of an installment being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment {number} of {count}'**
+  String transactionFormInstallmentOf(int number, int count);
+
+  /// Under the installment banner.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, you choose which installments change.'**
+  String get transactionFormInstallmentHint;
+
+  /// Banner of an occurrence of a recurrence being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'A repeating transaction'**
+  String get transactionFormRecurring;
+
+  /// Under the recurrence banner.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, you choose which occurrences change.'**
+  String get transactionFormRecurringHint;
+
+  /// Banner of a transaction imported through Open Finance.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported from your bank: the amount and the date stay as the bank sent them.'**
+  String get transactionFormImported;
+
+  /// Under the type of a transaction being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'A transaction’s type can’t change.'**
+  String get transactionFormKindFixed;
+
+  /// The button that creates the transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get transactionFormCreate;
+
+  /// The button that saves the changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get transactionFormSave;
+
+  /// The button that deletes the transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transaction'**
+  String get transactionFormDelete;
+
+  /// The form when there is no open account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to record transactions in it.'**
+  String get transactionFormNoAccounts;
+
+  /// Toast after a transaction is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction added'**
+  String get transactionCreated;
+
+  /// Toast after a purchase in installments is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase added in {count} installments'**
+  String transactionCreatedInstallments(int count);
+
+  /// Toast after a transaction is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction saved'**
+  String get transactionSaved;
+
+  /// Toast after a transaction is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction deleted'**
+  String get transactionDeleted;
+
+  /// Title of the question before deleting a transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this transaction?'**
+  String get transactionDeleteTitle;
+
+  /// Message of the question before deleting a transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances and invoices are worked out again without it.'**
+  String get transactionDeleteMessage;
+
+  /// The button that confirms a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get transactionDeleteConfirm;
+
+  /// Title of the question of how far a change to a series goes.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ones change?'**
+  String get transactionScopeEditTitle;
+
+  /// Title of the question of how far a deletion in a series goes.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ones to delete?'**
+  String get transactionScopeDeleteTitle;
+
+  /// Message of the scope question for an installment.
+  ///
+  /// In en, this message translates to:
+  /// **'This is installment {number} of {count}.'**
+  String transactionScopeInstallment(int number, int count);
+
+  /// Message of the scope question for an occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction repeats.'**
+  String get transactionScopeRecurring;
+
+  /// Why moving an installment to another account reaches every installment.
+  ///
+  /// In en, this message translates to:
+  /// **'A purchase in installments stays on one account: changing it changes every installment.'**
+  String get transactionScopeAccountMoves;
+
+  /// How far a change or a deletion in a series goes.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope, select, this{Only this one} future{This one and the next} all{All of them} other{Only this one}}'**
+  String transactionScope(String scope);
 }
 
 class _AppLocalizationsDelegate

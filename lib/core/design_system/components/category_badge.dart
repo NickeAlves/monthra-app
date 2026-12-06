@@ -18,6 +18,32 @@ enum CategoryIconSize {
   final double glyph;
 }
 
+/// A glyph on the neutral (`muted`) tile of a [CategoryIcon]: the leading
+/// mark of a row that has no category (a transfer). Decorative.
+class IconTile extends StatelessWidget {
+  const new(this.glyph, {this.size = CategoryIconSize.md, super.key});
+
+  final IconData glyph;
+  final CategoryIconSize size;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = ShadTheme.of(context).colorScheme;
+    return SizedBox.square(
+      dimension: size.box,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: scheme.muted,
+          borderRadius: MonthraRadii.mdAll,
+        ),
+        child: Center(
+          child: Icon(glyph, size: size.glyph, color: scheme.mutedForeground),
+        ),
+      ),
+    );
+  }
+}
+
 /// A category's Lucide icon on a neutral tile ("Silêncio": a category's
 /// color shows only as a [CategoryDot]). Decorative unless [semanticLabel]
 /// is given (lists read the category name next to it).
@@ -36,23 +62,7 @@ class CategoryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = ShadTheme.of(context).colorScheme;
-    final tile = SizedBox.square(
-      dimension: size.box,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: scheme.muted,
-          borderRadius: MonthraRadii.mdAll,
-        ),
-        child: Center(
-          child: Icon(
-            CategoryIcons.resolve(icon),
-            size: size.glyph,
-            color: scheme.mutedForeground,
-          ),
-        ),
-      ),
-    );
+    final tile = IconTile(CategoryIcons.resolve(icon), size: size);
     final label = semanticLabel;
     if (label == null) return ExcludeSemantics(child: tile);
     return Semantics(

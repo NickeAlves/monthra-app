@@ -8,16 +8,26 @@ part of 'categories_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Every category of the signed-in person. Reset when the signed-in person
-/// changes, and read again when the UI language does: the server names the
-/// default categories in the `Accept-Language`. Empty signed out.
+/// Every category of the signed-in person, oldest first (the defaults in
+/// their curated order, then the person's own). Reset when the signed-in
+/// person changes and read again after a write ([dataRevisionProvider]).
+/// The server names the default categories in the language stored in the
+/// profile (on signed-in routes it ignores `Accept-Language`), so the list
+/// reads again when the profile's language changes, once
+/// `PATCH /me/preferences` has answered: reading when the UI switches
+/// would get the old names. Empty signed out.
 
 @ProviderFor(categories)
 final categoriesProvider = CategoriesProvider._();
 
-/// Every category of the signed-in person. Reset when the signed-in person
-/// changes, and read again when the UI language does: the server names the
-/// default categories in the `Accept-Language`. Empty signed out.
+/// Every category of the signed-in person, oldest first (the defaults in
+/// their curated order, then the person's own). Reset when the signed-in
+/// person changes and read again after a write ([dataRevisionProvider]).
+/// The server names the default categories in the language stored in the
+/// profile (on signed-in routes it ignores `Accept-Language`), so the list
+/// reads again when the profile's language changes, once
+/// `PATCH /me/preferences` has answered: reading when the UI switches
+/// would get the old names. Empty signed out.
 
 final class CategoriesProvider
     extends
@@ -27,9 +37,14 @@ final class CategoriesProvider
           FutureOr<List<Category>>
         >
     with $FutureModifier<List<Category>>, $FutureProvider<List<Category>> {
-  /// Every category of the signed-in person. Reset when the signed-in person
-  /// changes, and read again when the UI language does: the server names the
-  /// default categories in the `Accept-Language`. Empty signed out.
+  /// Every category of the signed-in person, oldest first (the defaults in
+  /// their curated order, then the person's own). Reset when the signed-in
+  /// person changes and read again after a write ([dataRevisionProvider]).
+  /// The server names the default categories in the language stored in the
+  /// profile (on signed-in routes it ignores `Accept-Language`), so the list
+  /// reads again when the profile's language changes, once
+  /// `PATCH /me/preferences` has answered: reading when the UI switches
+  /// would get the old names. Empty signed out.
   CategoriesProvider._()
     : super(
         from: null,
@@ -56,4 +71,59 @@ final class CategoriesProvider
   }
 }
 
-String _$categoriesHash() => r'63fae1ea4d8fc8141e7b3e3fa0a5c5065d6d5598';
+String _$categoriesHash() => r'e8c37c38088655959e7c1275f7fc631495bc70f9';
+
+/// The category writes of the screens. Each one tells the readers
+/// ([dataRevisionProvider]) once the server answered: the list reads
+/// again, and so does the dashboard, whose sums move when a deletion
+/// hands a category's transactions to another one.
+
+@ProviderFor(categoryWrites)
+final categoryWritesProvider = CategoryWritesProvider._();
+
+/// The category writes of the screens. Each one tells the readers
+/// ([dataRevisionProvider]) once the server answered: the list reads
+/// again, and so does the dashboard, whose sums move when a deletion
+/// hands a category's transactions to another one.
+
+final class CategoryWritesProvider
+    extends $FunctionalProvider<CategoryWrites, CategoryWrites, CategoryWrites>
+    with $Provider<CategoryWrites> {
+  /// The category writes of the screens. Each one tells the readers
+  /// ([dataRevisionProvider]) once the server answered: the list reads
+  /// again, and so does the dashboard, whose sums move when a deletion
+  /// hands a category's transactions to another one.
+  CategoryWritesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'categoryWritesProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$categoryWritesHash();
+
+  @$internal
+  @override
+  $ProviderElement<CategoryWrites> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  CategoryWrites create(Ref ref) {
+    return categoryWrites(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CategoryWrites value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CategoryWrites>(value),
+    );
+  }
+}
+
+String _$categoryWritesHash() => r'1af78e84d498dac966235d2e9b07c7047b9b8c1b';
