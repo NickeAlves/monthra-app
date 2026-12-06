@@ -27,6 +27,10 @@ abstract class TransactionsQuery with _$TransactionsQuery {
     /// it) in place of [month]'s days. Only with [accountId], as the API
     /// asks.
     YearMonth? invoice,
+
+    /// One recurrence's occurrences, every day (a recurrence's page): not
+    /// part of the address.
+    String? recurrenceId,
   }) = _TransactionsQuery;
 
   const new _();
@@ -95,10 +99,12 @@ abstract class TransactionsQuery with _$TransactionsQuery {
         : Uri(path: AppRoutes.transactions, queryParameters: params).toString();
   }
 
-  /// The query of `GET /transactions`: the month's days (or the invoice)
-  /// and the filters.
+  /// The query of `GET /transactions`: the month's days (or the invoice,
+  /// or a recurrence's occurrences on any day) and the filters.
   Map<String, Object?> toApi() => {
-    if (invoice case final invoice?)
+    if (recurrenceId case final id?)
+      'recurrenceId': id
+    else if (invoice case final invoice?)
       'invoice': invoice.toString()
     else ...{
       'from': civilDate(month.firstDay),

@@ -165,7 +165,8 @@ List<Map<String, Object?>> demoTransactions() => [
 
 /// The transaction routes of a fake API, on a list it keeps ([items]):
 /// pages of [pageSize] (filters by days, account on either leg, a card's
-/// invoice, category, kind, tag and text, newest day first), creation
+/// invoice, category, recurrence, kind, tag and text, newest day first),
+/// creation
 /// (installments split as the server does, card invoices by `CardCycle`),
 /// changes and deletions with `?scope=`, and the tags in use. [accounts]
 /// gives currencies and card cycles.
@@ -283,6 +284,7 @@ final class TransactionStore {
       return _invalid('accountId', 'required');
     }
     final category = query['categoryId'];
+    final recurrence = query['recurrenceId'];
     final kind = query['kind'];
     final tag = query['tag'];
     final text = query['q']?.toLowerCase();
@@ -302,6 +304,8 @@ final class TransactionStore {
                     (t['toAccountId'] == account &&
                         t['toInvoiceMonth'] == invoice)) &&
                 (category == null || t['categoryId'] == category) &&
+                (recurrence == null ||
+                    (t['recurrence'] as Map?)?['id'] == recurrence) &&
                 (kind == null || t['kind'] == kind) &&
                 (tag == null || (t['tags']! as List).contains(tag)) &&
                 (text == null ||
