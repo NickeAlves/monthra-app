@@ -31,6 +31,10 @@ final class DisplayFormat {
     _tag,
   );
 
+  /// `novembro de 2026` (`November 2026`), a month inside a sentence.
+  String monthInline(YearMonth month) =>
+      DateFormat.yMMMM(_tag).format(month.firstDay);
+
   /// `dez. de 2026`, a month inside a sentence or a chip.
   String monthCompact(YearMonth month) =>
       DateFormat.yMMM(_tag).format(month.firstDay);

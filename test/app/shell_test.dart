@@ -9,6 +9,7 @@ import 'package:monthra/app/router.dart';
 import 'package:monthra/app/shell/app_shell.dart';
 import 'package:monthra/app/shell/shell_bottom_bar.dart';
 import 'package:monthra/app/shell/shell_sidebar.dart';
+import 'package:monthra/app/shell/widgets/new_transaction_button.dart';
 import 'package:monthra/core/config/env.dart';
 import 'package:monthra/core/design_system/catalog/design_system_catalog.dart';
 import 'package:monthra/core/design_system/design_system.dart';
@@ -126,6 +127,7 @@ void main() {
         'Painel',
         'Transações',
         'Recorrências',
+        'Orçamentos',
         'Contas',
         'Categorias',
         'Configurações',
@@ -367,10 +369,35 @@ void main() {
 
       expect(find.byType(ShellBottomBar), findsOneWidget);
       expect(find.byType(ShellSidebar), findsNothing);
-      expect(find.text('Painel'), findsOneWidget);
-      expect(find.text('Mais'), findsOneWidget);
+      final lefts = [
+        for (final label in const [
+          'Painel',
+          'Transações',
+          'Orçamentos',
+          'Mais',
+        ])
+          tester
+              .getTopLeft(
+                find.descendant(
+                  of: find.byType(ShellBottomBar),
+                  matching: find.text(label),
+                ),
+              )
+              .dx,
+      ];
+      expect(lefts, orderedEquals([...lefts]..sort()));
+      // The new-transaction button sits between Transações and Orçamentos.
+      final plus = tester.getCenter(find.byType(NewTransactionButton)).dx;
+      expect(plus, inExclusiveRange(lefts[1], lefts[2]));
       expect(find.text('Configurações'), findsNothing);
       expect(find.text('Recorrências'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(ShellBottomBar),
+          matching: find.text('Contas'),
+        ),
+        findsNothing,
+      );
       expect(selected(tester, 'Painel'), isTrue);
       expect(selected(tester, 'Mais'), isFalse);
       semantics.dispose();
@@ -385,8 +412,9 @@ void main() {
       await tester.tap(find.text('Mais'));
       await tester.pumpAndSettle();
       expect(find.text('ana@example.com'), findsOneWidget);
-      expectInOrder(tester, const [
+      expectInOrder(tester, within: find.byType(ShadSheet), const [
         'Recorrências',
+        'Contas',
         'Categorias',
         'Configurações',
       ]);
