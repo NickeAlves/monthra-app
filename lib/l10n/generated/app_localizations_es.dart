@@ -2277,6 +2277,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recurrenceDeletedToast => 'Recurrencia eliminada';
 
   @override
+  String get recurrenceActionFailed => 'No se pudo cambiar la recurrencia';
+
+  @override
   String get recurrenceCreatedToast => 'Recurrencia creada';
 
   @override

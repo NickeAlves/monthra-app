@@ -6,6 +6,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../helpers/app.dart';
 import '../../helpers/auth_fixtures.dart';
+import '../../helpers/fake_api.dart';
 import '../../helpers/profile_server.dart';
 import '../../helpers/transaction_store.dart';
 import 'recurrences_test_helpers.dart';
@@ -115,6 +116,34 @@ void main() {
       );
       // Ended: nothing to end any more.
       expect(_button(pt.recurrenceStop), findsNothing);
+    });
+
+    testWidgets('a refused end says so and stays', (tester) async {
+      final server = await pumpRecurrences(
+        tester,
+        location: '/recurrences/r-rent',
+      );
+      server.fail(
+        '/api/v1/recurrences/r-rent',
+        Reply.problem(
+          422,
+          'validation_failed',
+          errors: [
+            {'field': 'endDate', 'code': 'invalid'},
+          ],
+        ),
+      );
+
+      await tester.tap(find.text(pt.recurrenceStop));
+      await tester.settle();
+      await tester.tap(find.text(pt.recurrenceStop).last);
+      await tester.settle();
+
+      expect(find.text(pt.recurrenceActionFailed), findsOneWidget);
+      expect(find.text(pt.recurrenceStoppedToast), findsNothing);
+      expect(tester.appLocation.path, '/recurrences/r-rent');
+      // Read again, in case it changed elsewhere.
+      expect(sentTo(server, 'GET', '/api/v1/recurrences'), hasLength(2));
     });
 
     testWidgets('one that has not started cannot end', (tester) async {

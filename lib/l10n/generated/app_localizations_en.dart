@@ -2265,6 +2265,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recurrenceDeletedToast => 'Recurring transaction deleted';
 
   @override
+  String get recurrenceActionFailed =>
+      'Couldn\'t change the recurring transaction';
+
+  @override
   String get recurrenceCreatedToast => 'Recurring transaction added';
 
   @override

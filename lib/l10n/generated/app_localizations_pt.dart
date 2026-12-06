@@ -2271,6 +2271,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get recurrenceDeletedToast => 'Recorrência excluída';
 
   @override
+  String get recurrenceActionFailed => 'Não foi possível alterar a recorrência';
+
+  @override
   String get recurrenceCreatedToast => 'Recorrência criada';
 
   @override

@@ -580,6 +580,7 @@
   "recurrenceDeleteTitle": "¿Eliminar esta recurrencia?",
   "recurrenceDeleteMessage": "Sale de tu lista y no registra nada más. Las transacciones que ya registró se quedan.",
   "recurrenceDeletedToast": "Recurrencia eliminada",
+  "recurrenceActionFailed": "No se pudo cambiar la recurrencia",
   "recurrenceCreatedToast": "Recurrencia creada",
   "recurrenceSavedToast": "Recurrencia guardada",
   "recurrenceDetailRule": "Se repite",

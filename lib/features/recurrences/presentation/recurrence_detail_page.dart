@@ -97,7 +97,7 @@ class _RecurrenceDetailPageState extends ConsumerState<RecurrenceDetailPage> {
       await action();
     } on ApiException catch (e) {
       _toast(
-        _l10n.accountDetailActionFailed,
+        _l10n.recurrenceActionFailed,
         description: _l10n.apiError(e).message,
         destructive: true,
       );

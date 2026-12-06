@@ -2911,6 +2911,10 @@
   "@recurrenceDeletedToast": {
     "description": "Toast after a recurring transaction is deleted."
   },
+  "recurrenceActionFailed": "Couldn't change the recurring transaction",
+  "@recurrenceActionFailed": {
+    "description": "Toast title when ending or deleting a recurring transaction fails; the reason follows."
+  },
   "recurrenceCreatedToast": "Recurring transaction added",
   "@recurrenceCreatedToast": {
     "description": "Toast after a recurring transaction is created."

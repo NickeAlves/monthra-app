@@ -580,6 +580,7 @@
   "recurrenceDeleteTitle": "Excluir esta recorrência?",
   "recurrenceDeleteMessage": "Ela sai da sua lista e não lança mais nada. As transações que já lançou ficam.",
   "recurrenceDeletedToast": "Recorrência excluída",
+  "recurrenceActionFailed": "Não foi possível alterar a recorrência",
   "recurrenceCreatedToast": "Recorrência criada",
   "recurrenceSavedToast": "Recorrência salva",
   "recurrenceDetailRule": "Repete",

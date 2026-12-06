@@ -3591,6 +3591,12 @@ abstract class AppLocalizations {
   /// **'Recurring transaction deleted'**
   String get recurrenceDeletedToast;
 
+  /// Toast title when ending or deleting a recurring transaction fails; the reason follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the recurring transaction'**
+  String get recurrenceActionFailed;
+
   /// Toast after a recurring transaction is created.
   ///
   /// In en, this message translates to:
