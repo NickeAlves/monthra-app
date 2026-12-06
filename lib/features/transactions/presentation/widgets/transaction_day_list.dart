@@ -1,8 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:monthra/app/routes.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/features/accounts/data/models/account.dart';
 import 'package:monthra/features/categories/data/models/category.dart';
 import 'package:monthra/features/transactions/application/transactions_providers.dart';
+import 'package:monthra/features/transactions/data/models/transaction.dart';
 import 'package:monthra/features/transactions/domain/transaction_rules.dart';
 import 'package:monthra/features/transactions/presentation/transaction_form.dart';
 import 'package:monthra/features/transactions/presentation/transaction_labels.dart';
@@ -10,10 +13,12 @@ import 'package:monthra/features/transactions/presentation/widgets/transaction_r
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// The pages of a [TransactionsFeed] read so far, one [MonthraSection]
-/// per day (newest first, `dayHeading`), each row opening the
-/// transaction's form; then "Load more" while more pages remain. The
-/// transactions page and an account's statement ([perspective], with
+/// The pages of a [TransactionsFeed] read so far, with the occurrences the
+/// recurrences will still record ([scheduled], merged in by
+/// [mergeScheduled]), one [MonthraSection] per day (newest first,
+/// `dayHeading`); a recorded row opens the transaction's form, a projected
+/// one its recurrence's page. Then "Load more" while more pages remain.
+/// The transactions page and an account's statement ([perspective], with
 /// [dayTrailing] beside each day's heading) share it.
 class TransactionDayList extends StatelessWidget {
   const new({
@@ -22,6 +27,7 @@ class TransactionDayList extends StatelessWidget {
     required this.categories,
     required this.today,
     required this.onLoadMore,
+    this.scheduled = const [],
     this.perspective,
     this.dayTrailing,
     super.key,
@@ -33,6 +39,10 @@ class TransactionDayList extends StatelessWidget {
   final DateTime today;
   final VoidCallback onLoadMore;
 
+  /// The projected occurrences of the same days (newest first), as
+  /// transactions ([scheduledEntriesProvider]).
+  final List<Transaction> scheduled;
+
   /// The account whose statement this is ([TransactionRow.perspective]).
   final String? perspective;
 
@@ -42,7 +52,9 @@ class TransactionDayList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final days = groupByDay(feed.items);
+    final days = groupEntriesByDay(
+      mergeScheduled(feed.items, scheduled, complete: !feed.hasMore),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -58,16 +70,24 @@ class TransactionDayList extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final t in day.items)
+                for (final (:transaction, :projected) in day.items)
                   TransactionRow(
-                    key: ValueKey(t.id),
-                    transaction: t,
+                    key: ValueKey(transaction.id),
+                    transaction: transaction,
                     accounts: accounts,
                     categories: categories,
                     today: today,
                     perspective: perspective,
-                    onPressed: () =>
-                        showTransactionForm(context, transaction: t),
+                    projected: projected,
+                    onPressed: switch ((projected, transaction.recurrence)) {
+                      (true, final link?) => () => context.go(
+                        AppRoutes.recurrence(link.id),
+                      ),
+                      _ => () => showTransactionForm(
+                        context,
+                        transaction: transaction,
+                      ),
+                    },
                   ),
               ],
             ),

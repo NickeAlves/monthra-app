@@ -158,6 +158,116 @@ final class UpcomingOccurrencesFamily extends $Family
   String toString() => r'upcomingOccurrencesProvider';
 }
 
+/// The occurrences the signed-in person's recurrences will create from
+/// [from] through [to] (civil days; only those after today exist), the
+/// earliest first: one request per stretch, which the lists then filter.
+/// Reset with the signed-in person, read again after a write; empty
+/// signed out.
+
+@ProviderFor(upcomingBetween)
+final upcomingBetweenProvider = UpcomingBetweenFamily._();
+
+/// The occurrences the signed-in person's recurrences will create from
+/// [from] through [to] (civil days; only those after today exist), the
+/// earliest first: one request per stretch, which the lists then filter.
+/// Reset with the signed-in person, read again after a write; empty
+/// signed out.
+
+final class UpcomingBetweenProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<UpcomingOccurrence>>,
+          List<UpcomingOccurrence>,
+          FutureOr<List<UpcomingOccurrence>>
+        >
+    with
+        $FutureModifier<List<UpcomingOccurrence>>,
+        $FutureProvider<List<UpcomingOccurrence>> {
+  /// The occurrences the signed-in person's recurrences will create from
+  /// [from] through [to] (civil days; only those after today exist), the
+  /// earliest first: one request per stretch, which the lists then filter.
+  /// Reset with the signed-in person, read again after a write; empty
+  /// signed out.
+  UpcomingBetweenProvider._({
+    required UpcomingBetweenFamily super.from,
+    required (DateTime, DateTime) super.argument,
+  }) : super(
+         retry: noProviderRetry,
+         name: r'upcomingBetweenProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$upcomingBetweenHash();
+
+  @override
+  String toString() {
+    return r'upcomingBetweenProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<UpcomingOccurrence>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<UpcomingOccurrence>> create(Ref ref) {
+    final argument = this.argument as (DateTime, DateTime);
+    return upcomingBetween(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is UpcomingBetweenProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$upcomingBetweenHash() => r'ba3af79ea8f5a80366f897842907f573d9a60528';
+
+/// The occurrences the signed-in person's recurrences will create from
+/// [from] through [to] (civil days; only those after today exist), the
+/// earliest first: one request per stretch, which the lists then filter.
+/// Reset with the signed-in person, read again after a write; empty
+/// signed out.
+
+final class UpcomingBetweenFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<List<UpcomingOccurrence>>,
+          (DateTime, DateTime)
+        > {
+  UpcomingBetweenFamily._()
+    : super(
+        retry: noProviderRetry,
+        name: r'upcomingBetweenProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The occurrences the signed-in person's recurrences will create from
+  /// [from] through [to] (civil days; only those after today exist), the
+  /// earliest first: one request per stretch, which the lists then filter.
+  /// Reset with the signed-in person, read again after a write; empty
+  /// signed out.
+
+  UpcomingBetweenProvider call(DateTime from, DateTime to) =>
+      UpcomingBetweenProvider._(argument: (from, to), from: this);
+
+  @override
+  String toString() => r'upcomingBetweenProvider';
+}
+
 /// The recurrence writes of the screens. Each one tells the readers
 /// ([dataRevisionProvider]) once the server answered: a write may create
 /// occurrences, so the transactions, balances, invoices and dashboard read

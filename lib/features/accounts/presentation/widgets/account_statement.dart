@@ -13,7 +13,9 @@ import 'package:monthra/features/accounts/application/accounts_provider.dart';
 import 'package:monthra/features/accounts/data/models/account.dart';
 import 'package:monthra/features/categories/application/categories_provider.dart';
 import 'package:monthra/features/categories/data/models/category.dart';
+import 'package:monthra/features/recurrences/application/recurrences_providers.dart';
 import 'package:monthra/features/transactions/application/transactions_providers.dart';
+import 'package:monthra/features/transactions/data/models/transaction.dart';
 import 'package:monthra/features/transactions/domain/transaction_rules.dart';
 import 'package:monthra/features/transactions/domain/transactions_query.dart';
 import 'package:monthra/features/transactions/presentation/transaction_form.dart';
@@ -26,11 +28,13 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// and opening its form. A month also shows its opening and closing
 /// balances and each day's balance at its end ([showBalances]); a card's
 /// invoice needs none, its summary goes from the previous balance to what
-/// is left. Fifty at a time: the page reads the next ones as the end comes
-/// into view ([onFill] after a page that may leave the screen unfilled,
-/// [onLoadMore] from "Load more"). While another month loads, the last
-/// one stays, dimmed. "See in Transactions" opens the same entries there,
-/// to search and filter them.
+/// is left. The days after today also list what the recurrences will
+/// record there ("Projected", [scheduledEntriesProvider]), and the
+/// balances count it. Fifty at a time: the page reads the next ones as the
+/// end comes into view ([onFill] after a page that may leave the screen
+/// unfilled, [onLoadMore] from "Load more"). While another month loads,
+/// the last one stays, dimmed. "See in Transactions" opens the same
+/// entries there, to search and filter them.
 class AccountStatement extends ConsumerStatefulWidget {
   const new({
     required this.account,
@@ -71,11 +75,13 @@ class AccountStatement extends ConsumerStatefulWidget {
 
 class _AccountStatementState extends ConsumerState<AccountStatement> {
   /// What showed last, kept on screen (dimmed) while another query loads.
-  TransactionsFeedState? _shown;
+  ({TransactionsFeedState feed, List<Transaction> scheduled})? _shown;
 
   void _retry() {
     ref
       ..invalidate(transactionsFeedProvider(widget.query))
+      ..invalidate(upcomingBetweenProvider)
+      ..invalidate(recurrencesProvider)
       ..invalidate(categoriesProvider);
     if (widget.showBalances) {
       ref.invalidate(
@@ -89,6 +95,7 @@ class _AccountStatementState extends ConsumerState<AccountStatement> {
     final l10n = context.l10n;
     final account = widget.account;
     final feed = ref.watch(transactionsFeedProvider(widget.query));
+    final scheduled = ref.watch(scheduledEntriesProvider(widget.query));
     final accounts = ref.watch(accountsProvider).value ?? const [];
     final categories = ref.watch(categoriesProvider);
     final balances = widget.showBalances
@@ -96,13 +103,25 @@ class _AccountStatementState extends ConsumerState<AccountStatement> {
         : null;
     final current = YearMonth.of(ref.watch(clockProvider)());
 
-    Widget list(TransactionsFeedState f) {
+    Widget list(TransactionsFeedState f, List<Transaction> s) {
       final closing = balances?.value?.closing;
       final days = closing == null
           ? null
-          : endOfDayBalances(f.items, accountId: account.id, closing: closing);
+          : endOfDayBalances(
+              [
+                for (final e in mergeScheduled(
+                  f.items,
+                  s,
+                  complete: !f.hasMore,
+                ))
+                  e.transaction,
+              ],
+              accountId: account.id,
+              closing: closing,
+            );
       return TransactionDayList(
         feed: f,
+        scheduled: s,
         accounts: {for (final a in accounts) a.id: a},
         categories: {
           for (final c in categories.value ?? const <Category>[]) c.id: c,
@@ -123,12 +142,16 @@ class _AccountStatementState extends ConsumerState<AccountStatement> {
     }
 
     final Widget body;
-    if ((feed.value, categories.value) case (final f?, _?)) {
-      _shown = f;
+    if ((feed.value, scheduled.value, categories.value) case (
+      final f?,
+      final s?,
+      _?,
+    )) {
+      _shown = (feed: f, scheduled: s);
       if (f.hasMore && !f.loadingMore && f.moreError == null) widget.onFill();
-      body = f.items.isEmpty ? _empty(context) : list(f);
+      body = f.items.isEmpty && s.isEmpty ? _empty(context) : list(f, s);
     } else if (_shown case final shown?
-        when feed.isLoading || categories.isLoading) {
+        when feed.isLoading || scheduled.isLoading || categories.isLoading) {
       body = Semantics(
         container: true,
         label: l10n.accountStatementLoading,
@@ -139,12 +162,15 @@ class _AccountStatementState extends ConsumerState<AccountStatement> {
               opacity: 0.5,
               duration: MonthraMotion.of(context, MonthraMotion.fast),
               curve: MonthraMotion.curve,
-              child: shown.items.isEmpty ? _empty(context) : list(shown),
+              child: shown.feed.items.isEmpty && shown.scheduled.isEmpty
+                  ? _empty(context)
+                  : list(shown.feed, shown.scheduled),
             ),
           ),
         ),
       );
-    } else if (feed.error ?? categories.error case final error?) {
+    } else if (feed.error ?? scheduled.error ?? categories.error
+        case final error?) {
       body = ErrorState(
         title: l10n.accountStatementLoadError,
         message: error is ApiException ? l10n.apiError(error).message : null,

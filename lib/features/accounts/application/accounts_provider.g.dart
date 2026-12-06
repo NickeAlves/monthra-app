@@ -160,17 +160,25 @@ final class InvoicesFamily extends $Family
 }
 
 /// Account [accountId]'s balance at the end of the month before [month]
-/// (`opening`) and at the end of [month] (`closing`, its scheduled
-/// transactions included): the edges of its statement. Reset with the
-/// signed-in person, read again after a write.
+/// (`opening`) and at the end of [month] (`closing`): the edges of its
+/// statement. Each is the server's balance on that day (what is recorded,
+/// future days included) plus what the recurrences will still move there
+/// by then ([scheduledMoves], as far as the projected rows reach: today +
+/// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
+/// projected rows. Reset with the signed-in person, read again after a
+/// write.
 
 @ProviderFor(statementBalances)
 final statementBalancesProvider = StatementBalancesFamily._();
 
 /// Account [accountId]'s balance at the end of the month before [month]
-/// (`opening`) and at the end of [month] (`closing`, its scheduled
-/// transactions included): the edges of its statement. Reset with the
-/// signed-in person, read again after a write.
+/// (`opening`) and at the end of [month] (`closing`): the edges of its
+/// statement. Each is the server's balance on that day (what is recorded,
+/// future days included) plus what the recurrences will still move there
+/// by then ([scheduledMoves], as far as the projected rows reach: today +
+/// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
+/// projected rows. Reset with the signed-in person, read again after a
+/// write.
 
 final class StatementBalancesProvider
     extends
@@ -183,9 +191,13 @@ final class StatementBalancesProvider
         $FutureModifier<({int closing, int opening})>,
         $FutureProvider<({int closing, int opening})> {
   /// Account [accountId]'s balance at the end of the month before [month]
-  /// (`opening`) and at the end of [month] (`closing`, its scheduled
-  /// transactions included): the edges of its statement. Reset with the
-  /// signed-in person, read again after a write.
+  /// (`opening`) and at the end of [month] (`closing`): the edges of its
+  /// statement. Each is the server's balance on that day (what is recorded,
+  /// future days included) plus what the recurrences will still move there
+  /// by then ([scheduledMoves], as far as the projected rows reach: today +
+  /// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
+  /// projected rows. Reset with the signed-in person, read again after a
+  /// write.
   StatementBalancesProvider._({
     required StatementBalancesFamily super.from,
     required (String, YearMonth) super.argument,
@@ -230,12 +242,16 @@ final class StatementBalancesProvider
   }
 }
 
-String _$statementBalancesHash() => r'283dd4bf10b8287027effd2da1a3ea129979ddc6';
+String _$statementBalancesHash() => r'08e4f739c5e900facd7f08549dd44c0f3b54a9a8';
 
 /// Account [accountId]'s balance at the end of the month before [month]
-/// (`opening`) and at the end of [month] (`closing`, its scheduled
-/// transactions included): the edges of its statement. Reset with the
-/// signed-in person, read again after a write.
+/// (`opening`) and at the end of [month] (`closing`): the edges of its
+/// statement. Each is the server's balance on that day (what is recorded,
+/// future days included) plus what the recurrences will still move there
+/// by then ([scheduledMoves], as far as the projected rows reach: today +
+/// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
+/// projected rows. Reset with the signed-in person, read again after a
+/// write.
 
 final class StatementBalancesFamily extends $Family
     with
@@ -253,9 +269,13 @@ final class StatementBalancesFamily extends $Family
       );
 
   /// Account [accountId]'s balance at the end of the month before [month]
-  /// (`opening`) and at the end of [month] (`closing`, its scheduled
-  /// transactions included): the edges of its statement. Reset with the
-  /// signed-in person, read again after a write.
+  /// (`opening`) and at the end of [month] (`closing`): the edges of its
+  /// statement. Each is the server's balance on that day (what is recorded,
+  /// future days included) plus what the recurrences will still move there
+  /// by then ([scheduledMoves], as far as the projected rows reach: today +
+  /// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
+  /// projected rows. Reset with the signed-in person, read again after a
+  /// write.
 
   StatementBalancesProvider call(String accountId, YearMonth month) =>
       StatementBalancesProvider._(argument: (accountId, month), from: this);

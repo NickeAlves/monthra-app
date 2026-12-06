@@ -182,6 +182,16 @@ final class RecurrenceStore {
     return gate;
   }
 
+  final List<Completer<void>> _upcomingGates = [];
+
+  /// The next `GET /recurrences/upcoming` waits until the returned
+  /// completer completes.
+  Completer<void> holdUpcoming() {
+    final gate = Completer<void>();
+    _upcomingGates.add(gate);
+    return gate;
+  }
+
   static Reply _invalid(String field, String code) => Reply.problem(
     422,
     'validation_failed',
@@ -243,6 +253,9 @@ final class RecurrenceStore {
       case ('POST', ''):
         return _create(body, today);
       case ('GET', '/upcoming'):
+        if (_upcomingGates.isNotEmpty) {
+          await _upcomingGates.removeAt(0).future;
+        }
         return _upcoming(r.query, today);
       case ('PATCH', final path) when path.startsWith('/'):
         return _update(Uri.decodeComponent(path.substring(1)), body, today);

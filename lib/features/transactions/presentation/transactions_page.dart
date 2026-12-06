@@ -15,6 +15,7 @@ import 'package:monthra/features/accounts/data/models/account.dart';
 import 'package:monthra/features/accounts/presentation/account_form.dart';
 import 'package:monthra/features/categories/application/categories_provider.dart';
 import 'package:monthra/features/categories/data/models/category.dart';
+import 'package:monthra/features/recurrences/application/recurrences_providers.dart';
 import 'package:monthra/features/transactions/application/transactions_providers.dart';
 import 'package:monthra/features/transactions/data/models/transaction.dart';
 import 'package:monthra/features/transactions/domain/transactions_query.dart';
@@ -40,6 +41,9 @@ typedef _Lookups = ({
 /// Fifty at a time, the next ones read as the end of the list comes into
 /// view (or through "Load more"). While another month or filter loads, the
 /// last list stays on screen, dimmed. A row opens the transaction's form.
+/// The days after today also list what the recurrences will record on them
+/// ("Projected", [scheduledEntriesProvider], under the same filters); such
+/// a row opens its recurrence.
 class TransactionsPage extends ConsumerStatefulWidget {
   const new({required this.uri, super.key});
 
@@ -62,7 +66,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   Timer? _searchTimer;
 
   /// What showed last, kept on screen (dimmed) while another query loads.
-  ({TransactionsFeedState feed, _Lookups lookups})? _shown;
+  ({TransactionsFeedState feed, List<Transaction> scheduled, _Lookups lookups})?
+  _shown;
 
   YearMonth get _current => YearMonth.of(ref.read(clockProvider)());
 
@@ -119,6 +124,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   void _refresh(TransactionsQuery query) {
     ref
       ..invalidate(transactionsFeedProvider(query))
+      ..invalidate(upcomingBetweenProvider)
       ..invalidate(accountsProvider)
       ..invalidate(categoriesProvider);
   }
@@ -154,6 +160,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
       }
     });
     final feed = ref.watch(provider);
+    final scheduled = ref.watch(scheduledEntriesProvider(query));
     final accounts = ref.watch(accountsProvider);
     final categories = ref.watch(categoriesProvider);
     final lookups = switch ((accounts.value, categories.value)) {
@@ -178,12 +185,19 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
           ),
         ),
       );
-    } else if ((feed.value, lookups) case (final f?, final l?)) {
-      _shown = (feed: f, lookups: l);
+    } else if ((feed.value, scheduled.value, lookups) case (
+      final f?,
+      final s?,
+      final l?,
+    )) {
+      _shown = (feed: f, scheduled: s, lookups: l);
       if (f.hasMore && !f.loadingMore && f.moreError == null) _pager.fill();
-      body = _list(query, f, l, current);
+      body = _list(query, f, s, l, current);
     } else if (_shown case final shown?
-        when feed.isLoading || accounts.isLoading || categories.isLoading) {
+        when feed.isLoading ||
+            scheduled.isLoading ||
+            accounts.isLoading ||
+            categories.isLoading) {
       body = Semantics(
         container: true,
         label: l10n.transactionsLoading,
@@ -194,12 +208,21 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               opacity: 0.5,
               duration: MonthraMotion.of(context, MonthraMotion.fast),
               curve: MonthraMotion.curve,
-              child: _list(query, shown.feed, shown.lookups, current),
+              child: _list(
+                query,
+                shown.feed,
+                shown.scheduled,
+                shown.lookups,
+                current,
+              ),
             ),
           ),
         ),
       );
-    } else if (feed.error ?? accounts.error ?? categories.error
+    } else if (feed.error ??
+            scheduled.error ??
+            accounts.error ??
+            categories.error
         case final error?) {
       body = ErrorState(
         title: l10n.transactionsLoadError,
@@ -264,11 +287,12 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
   Widget _list(
     TransactionsQuery query,
     TransactionsFeedState feed,
+    List<Transaction> scheduled,
     _Lookups lookups,
     YearMonth current,
   ) {
     final l10n = context.l10n;
-    if (feed.items.isEmpty) {
+    if (feed.items.isEmpty && scheduled.isEmpty) {
       // An invoice comes with its card: those two alone narrow nothing.
       if (query.filterCount > (query.invoice == null ? 0 : 2)) {
         return EmptyState(
@@ -304,6 +328,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     }
     return TransactionDayList(
       feed: feed,
+      scheduled: scheduled,
       accounts: lookups.accounts,
       categories: lookups.categories,
       today: ref.read(clockProvider)(),

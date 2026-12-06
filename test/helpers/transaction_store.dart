@@ -164,12 +164,12 @@ List<Map<String, Object?>> demoTransactions() => [
 ];
 
 /// The transaction routes of a fake API, on a list it keeps ([items]):
-/// pages of [pageSize] (filters by days, account on either leg, a card's
-/// invoice, category, recurrence, kind, tag and text, newest day first),
-/// creation
-/// (installments split as the server does, card invoices by `CardCycle`),
-/// changes and deletions with `?scope=`, and the tags in use. [accounts]
-/// gives currencies and card cycles.
+/// pages of [pageSize] or of `limit` (1 to 100; filters by days, account
+/// on either leg, a card's invoice, category, recurrence, kind, tag and
+/// text, newest day first), creation (installments split as the server
+/// does, card invoices by `CardCycle`), changes and deletions with
+/// `?scope=`, and the tags in use. [accounts] gives currencies and card
+/// cycles.
 final class TransactionStore {
   new({required this.accounts, List<Map<String, Object?>>? items})
     : items = items ?? demoTransactions();
@@ -318,7 +318,9 @@ final class TransactionStore {
               : (b['id']! as String).compareTo(a['id']! as String);
         });
     final start = int.tryParse(query['cursor'] ?? '') ?? 0;
-    final end = (start + pageSize).clamp(0, matches.length);
+    final size = int.tryParse(query['limit'] ?? '') ?? pageSize;
+    if (size < 1 || size > 100) return _invalid('limit', 'out_of_range');
+    final end = (start + size).clamp(0, matches.length);
     return Reply.json({
       'transactions': matches.sublist(start.clamp(0, matches.length), end),
       'nextCursor': end < matches.length ? '$end' : null,

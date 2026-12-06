@@ -109,6 +109,30 @@ abstract class UpcomingOccurrence with _$UpcomingOccurrence {
 
   bool get isTransfer => kind == TransactionKind.transfer;
 
+  /// This occurrence as the transaction its recurrence will record, so the
+  /// lists, filters and balances read it like any other (shown as
+  /// projected). Its id, `upcoming:{recurrence}:{day}`, names no stored
+  /// transaction.
+  Transaction asTransaction() => Transaction(
+    id: 'upcoming:$recurrenceId:${civilDate(date)}',
+    kind: kind,
+    accountId: accountId,
+    currency: currency,
+    categoryId: categoryId,
+    toAccountId: toAccountId,
+    toCurrency: toCurrency,
+    amount: amount,
+    toAmount: toAmount,
+    date: date,
+    invoiceMonth: invoiceMonth,
+    toInvoiceMonth: toInvoiceMonth,
+    description: description,
+    tags: tags,
+    installment: null,
+    recurrence: RecurrenceLink(id: recurrenceId, occurrenceDate: date),
+    source: TransactionSource.manual,
+  );
+
   @override
   String toString() =>
       'UpcomingOccurrence(recurrenceId: $recurrenceId, kind: ${kind.name})';

@@ -49,6 +49,27 @@ Future<List<UpcomingOccurrence>> upcomingOccurrences(Ref ref, int days) {
       );
 }
 
+/// The occurrences the signed-in person's recurrences will create from
+/// [from] through [to] (civil days; only those after today exist), the
+/// earliest first: one request per stretch, which the lists then filter.
+/// Reset with the signed-in person, read again after a write; empty
+/// signed out.
+@Riverpod(retry: noProviderRetry)
+Future<List<UpcomingOccurrence>> upcomingBetween(
+  Ref ref,
+  DateTime from,
+  DateTime to,
+) {
+  final userId = ref.watch(
+    authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
+  );
+  ref.watch(dataRevisionProvider);
+  if (userId == null) return Future.value(const []);
+  return ref
+      .watch(recurrencesApiProvider)
+      .upcoming(from: from, to: to, today: _today(ref));
+}
+
 /// The recurrence writes of the screens. Each one tells the readers
 /// ([dataRevisionProvider]) once the server answered: a write may create
 /// occurrences, so the transactions, balances, invoices and dashboard read
