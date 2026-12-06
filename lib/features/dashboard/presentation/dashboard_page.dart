@@ -11,6 +11,7 @@ import 'package:monthra/features/accounts/application/accounts_provider.dart';
 import 'package:monthra/features/accounts/presentation/account_form.dart';
 import 'package:monthra/features/auth/application/auth_controller.dart';
 import 'package:monthra/features/auth/application/auth_state.dart';
+import 'package:monthra/features/budgets/application/budgets_providers.dart';
 import 'package:monthra/features/categories/application/categories_provider.dart';
 import 'package:monthra/features/dashboard/application/dashboard_providers.dart';
 import 'package:monthra/features/dashboard/domain/dashboard_view.dart';
@@ -60,7 +61,8 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
       ..invalidate(accountsProvider)
       ..invalidate(categoriesProvider)
       ..invalidate(upcomingEntriesProvider)
-      ..invalidate(upcomingBetweenProvider);
+      ..invalidate(upcomingBetweenProvider)
+      ..invalidate(budgetMonthProvider(month));
   }
 
   @override

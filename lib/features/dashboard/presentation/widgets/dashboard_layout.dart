@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/features/dashboard/domain/dashboard_view.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/accounts_card.dart';
+import 'package:monthra/features/dashboard/presentation/widgets/budget_alerts_section.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/category_card.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/history_cards.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/kpi_tiles.dart';
@@ -19,9 +20,10 @@ const double dashboardTwoColumnsFrom = 880;
 const double dashboardUnevenPairsFrom = 1080;
 
 /// The dashboard of a month: the primary currency in full (figures, what
-/// comes in the next days when [upcoming], the split by category, cash
-/// flow, net worth, accounts), then each other currency compact (figures
-/// and accounts) under its name. Nothing adds up across currencies.
+/// comes in the next days when [upcoming], the budgets at risk, the split
+/// by category, cash flow, net worth, accounts), then each other currency
+/// compact (figures and accounts) under its name. Nothing adds up across
+/// currencies.
 class DashboardLayout extends StatelessWidget {
   const new({required this.view, this.upcoming = false, super.key});
 
@@ -68,6 +70,8 @@ class DashboardLayout extends StatelessWidget {
             KpiTiles(currency: primary, asOf: view.asOf, wide: wide),
             SizedBox(height: gap),
             if (upcoming) ...[const UpcomingSection(), SizedBox(height: gap)],
+            // The month's budgets at risk, on any month; no room when none.
+            BudgetAlertsSection(month: view.month, gap: gap),
             if (wide) ...[
               _Pair(
                 gap: gap,
