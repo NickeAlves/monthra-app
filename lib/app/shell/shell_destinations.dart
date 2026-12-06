@@ -5,6 +5,8 @@ import 'package:monthra/features/accounts/presentation/account_detail_page.dart'
 import 'package:monthra/features/accounts/presentation/accounts_page.dart';
 import 'package:monthra/features/categories/presentation/categories_page.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
+import 'package:monthra/features/recurrences/presentation/recurrence_detail_page.dart';
+import 'package:monthra/features/recurrences/presentation/recurrences_page.dart';
 import 'package:monthra/features/settings/presentation/data/delete_account_page.dart';
 import 'package:monthra/features/settings/presentation/data/export_data_page.dart';
 import 'package:monthra/features/settings/presentation/security/change_password_page.dart';
@@ -37,6 +39,11 @@ enum ShellDestination {
     LucideIcons.arrowLeftRight300,
     ShellPlacement.bar,
   ),
+  recurrences(
+    AppRoutes.recurrences,
+    LucideIcons.repeat300,
+    ShellPlacement.more,
+  ),
   // In the bar until Budgets takes its place.
   accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.bar),
   categories(AppRoutes.categories, LucideIcons.shapes300, ShellPlacement.more),
@@ -52,6 +59,7 @@ enum ShellDestination {
   String label(AppLocalizations l10n) => switch (this) {
     dashboard => l10n.navDashboard,
     transactions => l10n.navTransactions,
+    recurrences => l10n.navRecurrences,
     accounts => l10n.navAccounts,
     categories => l10n.navCategories,
     settings => l10n.navSettings,
@@ -60,6 +68,7 @@ enum ShellDestination {
   Widget page(GoRouterState state) => switch (this) {
     dashboard => DashboardPage(month: DashboardPage.monthOf(state.uri)),
     transactions => TransactionsPage(uri: state.uri),
+    recurrences => const RecurrencesPage(),
     accounts => const AccountsPage(),
     categories => const CategoriesPage(),
     settings => const SettingsPage(),
@@ -69,6 +78,13 @@ enum ShellDestination {
   /// stays selected on them. Their paths are relative to [path].
   List<RouteBase> get routes => switch (this) {
     dashboard || transactions || categories => const [],
+    recurrences => [
+      GoRoute(
+        path: ':id',
+        builder: (_, state) =>
+            RecurrenceDetailPage(id: state.pathParameters['id']!),
+      ),
+    ],
     accounts => [
       GoRoute(
         path: ':id',
