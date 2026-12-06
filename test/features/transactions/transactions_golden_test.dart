@@ -6,12 +6,12 @@ import '../../helpers/golden.dart';
 import 'transactions_test_helpers.dart';
 
 /// What a golden shows on top of the page.
-enum _Scene { page, installments, transfer, filters, scope }
+enum _Scene { page, installments, transfer, filters, scope, invoice }
 
 /// Goldens (pt-BR, motion off) of the transactions page on a desktop and a
-/// phone, the form (a card purchase in installments as a dialog and a
-/// sheet, a transfer to the card), the filters and the scope question, in
-/// both themes.
+/// phone (and a card's invoice on a desktop), the form (a card purchase in
+/// installments as a dialog and a sheet, a transfer to the card), the
+/// filters and the scope question, in both themes.
 void main() {
   const scenes = [
     ('transactions_desktop', Size(1280, 1100), _Scene.page),
@@ -21,6 +21,7 @@ void main() {
     ('transaction_transfer_desktop', Size(1280, 1100), _Scene.transfer),
     ('transaction_filters_desktop', Size(1280, 900), _Scene.filters),
     ('transaction_scope_phone', Size(390, 844), _Scene.scope),
+    ('transactions_invoice_desktop', Size(1280, 900), _Scene.invoice),
   ];
 
   for (final (name, size, scene) in scenes) {
@@ -31,12 +32,15 @@ void main() {
             tester,
             size: size,
             brightness: brightness,
-            location: scene == _Scene.filters
-                ? '/transactions?kind=expense&tag=casa'
-                : '/transactions',
+            location: switch (scene) {
+              _Scene.filters => '/transactions?kind=expense&tag=casa',
+              _Scene.invoice =>
+                '/transactions?account=acc-card&invoice=2026-12',
+              _ => '/transactions',
+            },
           );
           switch (scene) {
-            case _Scene.page:
+            case _Scene.page || _Scene.invoice:
               break;
             case _Scene.installments:
               await tester.openNewTransaction();
