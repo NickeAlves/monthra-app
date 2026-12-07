@@ -6,6 +6,8 @@ import 'package:monthra/features/accounts/presentation/accounts_page.dart';
 import 'package:monthra/features/budgets/presentation/budgets_page.dart';
 import 'package:monthra/features/categories/presentation/categories_page.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
+import 'package:monthra/features/investments/presentation/investment_detail_page.dart';
+import 'package:monthra/features/investments/presentation/investments_page.dart';
 import 'package:monthra/features/recurrences/presentation/recurrence_detail_page.dart';
 import 'package:monthra/features/recurrences/presentation/recurrences_page.dart';
 import 'package:monthra/features/settings/presentation/data/delete_account_page.dart';
@@ -45,6 +47,11 @@ enum ShellDestination {
     ShellPlacement.more,
   ),
   budgets(AppRoutes.budgets, LucideIcons.piggyBank300, ShellPlacement.bar),
+  investments(
+    AppRoutes.investments,
+    LucideIcons.trendingUp300,
+    ShellPlacement.more,
+  ),
   accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.more),
   categories(AppRoutes.categories, LucideIcons.shapes300, ShellPlacement.more),
   settings(AppRoutes.settings, LucideIcons.settings300, ShellPlacement.more);
@@ -61,6 +68,7 @@ enum ShellDestination {
     transactions => l10n.navTransactions,
     recurrences => l10n.navRecurrences,
     budgets => l10n.navBudgets,
+    investments => l10n.navInvestments,
     accounts => l10n.navAccounts,
     categories => l10n.navCategories,
     settings => l10n.navSettings,
@@ -71,6 +79,7 @@ enum ShellDestination {
     transactions => TransactionsPage(uri: state.uri),
     recurrences => const RecurrencesPage(),
     budgets => BudgetsPage(month: BudgetsPage.monthOf(state.uri)),
+    investments => const InvestmentsPage(),
     accounts => const AccountsPage(),
     categories => const CategoriesPage(),
     settings => const SettingsPage(),
@@ -85,6 +94,13 @@ enum ShellDestination {
         path: ':id',
         builder: (_, state) =>
             RecurrenceDetailPage(id: state.pathParameters['id']!),
+      ),
+    ],
+    investments => [
+      GoRoute(
+        path: ':id',
+        builder: (_, state) =>
+            InvestmentDetailPage(id: state.pathParameters['id']!),
       ),
     ],
     accounts => [

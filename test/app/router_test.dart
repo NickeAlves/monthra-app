@@ -30,6 +30,12 @@ void main() {
         '/login?from=%2Fbudgets%3Fmonth%3D2026-11',
       ),
       (
+        "signed out on an investment's page",
+        signedOut,
+        '/investments/inv-1',
+        '/login?from=%2Finvestments%2Finv-1',
+      ),
+      (
         'signed out on the settings',
         signedOut,
         '/settings',

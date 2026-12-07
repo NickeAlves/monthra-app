@@ -22,6 +22,11 @@ abstract final class AppRoutes {
   static String recurrence(String id) =>
       '$recurrences/${Uri.encodeComponent(id)}';
   static const budgets = '/budgets';
+  static const investments = '/investments';
+
+  /// The page of investment [id].
+  static String investment(String id) =>
+      '$investments/${Uri.encodeComponent(id)}';
   static const accounts = '/accounts';
 
   /// The page of account [id].
