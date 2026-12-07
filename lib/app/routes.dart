@@ -4,7 +4,8 @@ import 'package:monthra/core/config/env.dart';
 const bool productionBuild = String.fromEnvironment('APP_ENV') == 'production';
 
 /// The app's paths. Email links point at [verifyEmail] and [resetPassword]
-/// (`{APP_PUBLIC_URL}/verify-email#token=…`), budget alerts at `/budgets`.
+/// (`{APP_PUBLIC_URL}/verify-email#token=…`), budget alerts at [budgets]
+/// (`?month=YYYY-MM`).
 abstract final class AppRoutes {
   static const home = '/';
   static const login = '/login';
@@ -20,6 +21,7 @@ abstract final class AppRoutes {
   /// The page of recurrence [id].
   static String recurrence(String id) =>
       '$recurrences/${Uri.encodeComponent(id)}';
+  static const budgets = '/budgets';
   static const accounts = '/accounts';
 
   /// The page of account [id].

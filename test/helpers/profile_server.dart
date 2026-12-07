@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:monthra/core/dates/year_month.dart';
 
 import 'auth_fixtures.dart';
+import 'budget_store.dart';
 import 'fake_api.dart';
 import 'finance_fixtures.dart';
 import 'recurrence_store.dart';
@@ -75,7 +76,8 @@ List<Map<String, Object?>> defaultSessions() => [
 /// refused unless `?reassignTo=` names another of its kind, which takes
 /// its records). The transactions live in [transactions] (a
 /// [TransactionStore], [demoTransactions] by default), the recurrences in
-/// [recurrences] (a [RecurrenceStore], [demoRecurrences] by default).
+/// [recurrences] (a [RecurrenceStore], [demoRecurrences] by default), the
+/// budgets in [budgets] (a [BudgetStore], none by default; [demoBudgets]).
 /// Anything else is a `404`.
 ///
 /// [hold] makes the next `PATCH` wait for a completer, [holdSummary] the
@@ -96,6 +98,7 @@ final class ProfileServer {
     invoicesFor,
     this._transactions,
     this._recurrences,
+    this._budgets,
   }) : me = me ?? meJson(),
        invoicesFor = invoicesFor ?? ((_, from, to) => demoInvoices(from, to)),
        sessions = sessions ?? defaultSessions(),
@@ -144,6 +147,17 @@ final class ProfileServer {
     accounts: () => accounts,
     transactions: transactions,
     items: _recurrences,
+  );
+
+  final List<Map<String, Object?>>? _budgets;
+
+  /// The budget routes and what they keep (none by default); their
+  /// figures come from [transactions] and [recurrences].
+  late final BudgetStore budgets = BudgetStore(
+    categories: () => categories,
+    transactions: transactions,
+    recurrences: recurrences,
+    items: _budgets,
   );
 
   /// How many accounts a person may hold (the server's cap is 100).
@@ -447,6 +461,8 @@ final class ProfileServer {
     } else if (categoriesUsedByRecurrence.contains(id)) {
       return Reply.problem(409, 'used_by_recurrence');
     }
+    // Its budgets go with it, in every month.
+    budgets.removeCategory(id);
     categories = [
       for (final c in categories)
         if (c['id'] != id) c,
@@ -572,6 +588,7 @@ final class ProfileServer {
         : const <String, Object?>{};
     if (await transactions.handle(r, body) case final reply?) return reply;
     if (await recurrences.handle(r, body) case final reply?) return reply;
+    if (await budgets.handle(r, body) case final reply?) return reply;
     switch ((r.method, r.path)) {
       case ('GET', '/api/v1/auth/csrf'):
         return Reply.json({'csrfToken': 'csrf'});

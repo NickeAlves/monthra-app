@@ -5,7 +5,10 @@ import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/money/currency.dart';
 import 'package:monthra/core/money/money_format.dart';
 import 'package:monthra/core/security/token_store.dart';
+import 'package:monthra/features/budgets/presentation/budgets_page.dart';
+import 'package:monthra/features/budgets/presentation/widgets/budget_row.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
+import 'package:monthra/features/dashboard/presentation/widgets/budget_alerts_section.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/category_card.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/dashboard_skeleton.dart';
 import 'package:monthra/features/dashboard/presentation/widgets/kpi_tiles.dart';
@@ -19,6 +22,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../helpers/app.dart';
 import '../../helpers/auth_fixtures.dart';
+import '../../helpers/budget_store.dart';
 import '../../helpers/fake_api.dart';
 import '../../helpers/finance_fixtures.dart';
 import '../../helpers/frame.dart';
@@ -339,9 +343,10 @@ void main() {
     expect(server.adapter.count('GET', '/api/v1/dashboard/summary'), 2);
     expect(server.adapter.count('GET', '/api/v1/accounts'), 2);
     expect(server.adapter.count('GET', '/api/v1/categories'), 2);
-    // What comes next too.
+    // What comes next and the budgets too.
     expect(server.adapter.count('GET', '/api/v1/transactions'), 2);
     expect(server.adapter.count('GET', '/api/v1/recurrences/upcoming'), 2);
+    expect(server.adapter.count('GET', '/api/v1/budgets'), 2);
   });
 
   testWidgets('the refresh button spins while the dashboard reads again', (
@@ -426,7 +431,13 @@ void main() {
       tester,
     ) async {
       final semantics = tester.ensureSemantics();
-      await pumpDashboard(tester, size: size);
+      // With budgets at risk, so their section is checked too.
+      await pumpDashboard(
+        tester,
+        server: ProfileServer(budgets: demoBudgets()),
+        size: size,
+      );
+      expect(find.byType(BudgetAlertsSection), findsOneWidget);
       await expectGuidelines(tester, phone: name != 'desktop');
       semantics.dispose();
     });
@@ -550,6 +561,134 @@ void main() {
       gate.complete();
       await tester.settle();
       expect(inSection(find.text('Salário')), findsOneWidget);
+    });
+  });
+
+  group('budgets at risk', () {
+    Finder inSection(Finder finder) =>
+        find.descendant(of: find.byType(BudgetAlertsSection), matching: finder);
+    const tall = Size(1280, 2400);
+
+    // "Coming up" has a "Ver todos" too.
+    Future<void> seeAll(WidgetTester tester) async {
+      await tester.tap(inSection(find.text(pt.dashboardBudgetsSeeAll)));
+      await tester.settle();
+    }
+
+    testWidgets('lists only the budgets near or past their limits', (
+      tester,
+    ) async {
+      final server = await pumpDashboard(
+        tester,
+        server: ProfileServer(budgets: demoBudgets()),
+        size: tall,
+      );
+
+      expect(sentTo(server, 'GET', '/api/v1/budgets').single.query, {
+        'month': '2026-11',
+        'asOf': '2026-11-23',
+      });
+      expect(find.text(pt.dashboardBudgetsTitle), findsOneWidget);
+      expect(inSection(find.byType(BudgetRow)), findsNWidgets(2));
+      expect(
+        tester.getTopLeft(inSection(find.text('Lazer'))).dy,
+        lessThan(tester.getTopLeft(inSection(find.text('Restaurantes'))).dy),
+      );
+      expect(inSection(find.text('Mercado')), findsNothing);
+      // After "Coming up".
+      expect(
+        tester.getTopLeft(find.byType(UpcomingSection)).dy,
+        lessThan(tester.getTopLeft(find.byType(BudgetAlertsSection)).dy),
+      );
+    });
+
+    testWidgets('"See all" and a row open the budgets page', (tester) async {
+      await pumpDashboard(
+        tester,
+        server: ProfileServer(budgets: demoBudgets()),
+        size: tall,
+      );
+
+      await seeAll(tester);
+      expect(tester.appLocation.toString(), '/budgets');
+      expect(find.byType(BudgetsPage), findsOneWidget);
+
+      await tester.tapLabel(pt.navDashboard);
+      await tester.tap(inSection(find.text('Lazer')));
+      await tester.settle();
+      expect(tester.appLocation.toString(), '/budgets');
+    });
+
+    testWidgets('five at most', (tester) async {
+      final server = ProfileServer(
+        budgets: [
+          for (final c in demoCategories())
+            if (c['kind'] == 'expense')
+              budgetJson(
+                id: 'b-${c['id']}',
+                categoryId: c['id']! as String,
+                limit: 100,
+              ),
+        ],
+      );
+      server.transactions.items = [
+        ...server.transactions.items,
+        transactionJson(
+          id: 't-bus',
+          kind: 'expense',
+          accountId: 'acc-checking',
+          amount: 500,
+          date: '2026-11-20',
+          categoryId: 'cat-transport',
+        ),
+      ];
+      await pumpDashboard(tester, server: server, size: tall);
+
+      // Six over their limits.
+      expect(inSection(find.byType(BudgetRow)), findsNWidgets(5));
+    });
+
+    testWidgets('another month shows its own, "See all" keeps it', (
+      tester,
+    ) async {
+      await pumpDashboard(
+        tester,
+        server: ProfileServer(
+          budgets: [
+            // The TV's first installment, R$ 120,00.
+            budgetJson(
+              id: 'b-oct',
+              categoryId: 'cat-leisure',
+              month: '2026-10',
+              limit: 100,
+            ),
+          ],
+        ),
+        location: '/?month=2026-10',
+        size: tall,
+      );
+
+      expect(inSection(find.text('Lazer')), findsOneWidget);
+      await seeAll(tester);
+      expect(tester.appLocation.toString(), '/budgets?month=2026-10');
+    });
+
+    testWidgets('nothing at risk, or a failed read: no section', (
+      tester,
+    ) async {
+      final server = ProfileServer(
+        budgets: [
+          budgetJson(id: 'b-1', categoryId: 'cat-groceries', limit: 100000),
+        ],
+      );
+      await pumpDashboard(tester, server: server, size: tall);
+      expect(find.text(pt.dashboardBudgetsTitle), findsNothing);
+
+      server.fail('/api/v1/budgets', Reply.problem(500, 'internal'));
+      await tester.tapLabel(pt.dashboardRefresh);
+      expect(find.text(pt.dashboardBudgetsTitle), findsNothing);
+      expect(find.byType(KpiTiles), findsWidgets);
+      expect(find.byType(ErrorState), findsNothing);
     });
   });
 }

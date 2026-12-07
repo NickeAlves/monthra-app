@@ -486,13 +486,9 @@ class _LimitCard extends StatelessWidget {
           if (limit == null || available == null)
             Text(l10n.accountCardNoLimit, style: muted)
           else ...[
-            ExcludeSemantics(
-              child: ShadProgress(
-                value: limit == 0
-                    ? 1
-                    : (account.cardDebt / limit).clamp(0, 1).toDouble(),
-                color: available < 0 ? scheme.destructive : scheme.expense,
-              ),
+            UsageBar(
+              used: limit == 0 ? 1 : account.cardDebt / limit,
+              color: available < 0 ? scheme.destructive : scheme.expense,
             ),
             const SizedBox(height: MonthraSpacing.x2),
             Wrap(

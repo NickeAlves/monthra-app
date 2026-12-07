@@ -3842,6 +3842,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See recurring'**
   String get transactionFormSeeRecurrence;
+
+  /// Navigation label of the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get navBudgets;
+
+  /// Title of the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgetsTitle;
+
+  /// Description under the budgets page title.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly limit for each expense category, with a warning before it runs out.'**
+  String get budgetsDescription;
+
+  /// Button that opens the form of a new budget, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New budget'**
+  String get budgetsNew;
+
+  /// What an edit of the current month's budgets reaches: each month gets a copy of the previous month's budgets when it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to this month and the next ones.'**
+  String get budgetsScopeCurrent;
+
+  /// What an edit of a past month's budgets reaches: that month alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to {month} only.'**
+  String budgetsScopePast(String month);
+
+  /// Notice on a future month, which shows the current month's budgets read-only. {month} is the current month.
+  ///
+  /// In en, this message translates to:
+  /// **'A projection: {month}\'s budgets are copied here when this month starts.'**
+  String budgetsScopeProjected(String month);
+
+  /// Title of the empty state of a month without budgets.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets in {month}'**
+  String budgetsEmptyTitle(String month);
+
+  /// Message of the empty state of a month without budgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit for a category and see how much of it the month\'s expenses take.'**
+  String get budgetsEmptyMessage;
+
+  /// Title of the empty state of a future month when the current month has no budgets to copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to copy yet'**
+  String get budgetsEmptyProjectedTitle;
+
+  /// Message of the empty state of a future month. {month} is the current month.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets created in {month} carry over to the next months.'**
+  String budgetsEmptyProjectedMessage(String month);
+
+  /// Why there is no New budget button: each category takes one budget per month.
+  ///
+  /// In en, this message translates to:
+  /// **'Every expense category has a budget this month.'**
+  String get budgetsAllBudgeted;
+
+  /// Title of the error state of the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your budgets'**
+  String get budgetsLoadError;
+
+  /// Read by screen readers while the budgets load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the budgets'**
+  String get budgetsLoading;
+
+  /// Heading of a month's budgets added up (one currency).
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get budgetsTotal;
+
+  /// A budget's expenses so far out of its limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetsSpentOf(String spent, String limit);
+
+  /// What a budget still allows this month.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetsRemaining(String amount);
+
+  /// How much a budget's expenses passed its limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over the limit'**
+  String budgetsOver(String amount);
+
+  /// Expenses the recurring entries will still add to a budget this month (not counted in its status).
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} projected'**
+  String budgetsScheduled(String amount);
+
+  /// Badge of a budget whose expenses reached its warning share.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the limit'**
+  String get budgetStatusWarning;
+
+  /// Badge of a budget whose expenses passed its limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the limit'**
+  String get budgetStatusExceeded;
+
+  /// Name shown for a budget whose category is not in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted category'**
+  String get budgetsCategoryGone;
+
+  /// Link in the budget form to the month's transactions of its category.
+  ///
+  /// In en, this message translates to:
+  /// **'See entries'**
+  String get budgetSeeTransactions;
+
+  /// Title of the budget form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get budgetFormEditTitle;
+
+  /// First sentence of the budget form's description: the month it is for.
+  ///
+  /// In en, this message translates to:
+  /// **'For {month}.'**
+  String budgetFormMonth(String month);
+
+  /// Label of the budget form's category field.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get budgetFormCategory;
+
+  /// Placeholder of the budget form's category field.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an expense category'**
+  String get budgetFormCategoryPlaceholder;
+
+  /// Label of the budget form's currency field.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get budgetFormCurrency;
+
+  /// Under the budget form's currency field: nothing is converted.
+  ///
+  /// In en, this message translates to:
+  /// **'Only expenses in this currency count.'**
+  String get budgetFormCurrencyHint;
+
+  /// Label of the budget form's limit field.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get budgetFormLimit;
+
+  /// Label of the budget form's warning share field.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn at'**
+  String get budgetFormWarnAt;
+
+  /// Under the budget form's warning share field.
+  ///
+  /// In en, this message translates to:
+  /// **'From this share of the limit the budget reads “Near the limit”, and one email goes out if budget alerts are on.'**
+  String get budgetFormWarnAtHint;
+
+  /// One choice of the warning share.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the limit'**
+  String budgetFormWarnAtOption(String percent);
+
+  /// Button that creates a budget (form and empty state).
+  ///
+  /// In en, this message translates to:
+  /// **'Create budget'**
+  String get budgetFormCreate;
+
+  /// Button that saves a budget's changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get budgetFormSave;
+
+  /// Button that deletes a budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete budget'**
+  String get budgetFormDelete;
+
+  /// Title of the question before a budget is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget?'**
+  String get budgetDeleteTitle;
+
+  /// Before deleting a budget of the current month.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves this month and the next ones. Its expenses stay.'**
+  String get budgetDeleteMessageCurrent;
+
+  /// Before deleting a budget of a past month.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves {month} only. Its expenses stay.'**
+  String budgetDeleteMessagePast(String month);
+
+  /// Confirms a budget's deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get budgetDeleteConfirm;
+
+  /// Toast after a budget is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget created'**
+  String get budgetCreatedToast;
+
+  /// Toast after a budget's changes are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget saved'**
+  String get budgetSavedToast;
+
+  /// Toast after a budget is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget deleted'**
+  String get budgetDeletedToast;
+
+  /// The server refused a second budget for a category in the same month.
+  ///
+  /// In en, this message translates to:
+  /// **'This category already has a budget this month. Change its limit instead.'**
+  String get budgetExists;
+
+  /// Toast when a budget was deleted elsewhere while its form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget no longer exists.'**
+  String get budgetGone;
+
+  /// Title of the dashboard section listing the budgets near or over their limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets on alert'**
+  String get dashboardBudgetsTitle;
+
+  /// Link from the dashboard's budgets section to the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashboardBudgetsSeeAll;
 }
 
 class _AppLocalizationsDelegate

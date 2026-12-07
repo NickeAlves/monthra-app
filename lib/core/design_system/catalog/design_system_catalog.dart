@@ -56,6 +56,10 @@ class DesignSystemCatalog extends StatelessWidget {
                     const _Section(title: 'Amounts', child: _Amounts()),
                     const _Section(title: 'Categories', child: _Categories()),
                     const _Section(title: 'Charts', child: _Charts()),
+                    const _Section(
+                      title: 'Usage bars',
+                      child: UsageBarsSample(),
+                    ),
                     const _Section(title: 'States', child: _States()),
                     const _Section(title: 'Pages and toasts', child: _Pages()),
                     const _Section(
@@ -755,6 +759,41 @@ class _Charts extends StatelessWidget {
           formatAxis: axis,
           formatValue: value,
         ),
+      ],
+    );
+  }
+}
+
+/// [UsageBar] as a budget draws it: ok in the expense ink, near the
+/// limit in amber, past it in red, each with what is still scheduled and
+/// the warning tick; then a card's limit (no tick).
+class UsageBarsSample extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+    final scheme = theme.colorScheme;
+    final caption = theme.textTheme.caption.copyWith(
+      color: scheme.mutedForeground,
+    );
+    final bars = [
+      ('Ok: 45% used, 15% scheduled, tick at 80%', 0.45, 0.15, scheme.expense),
+      ('Near the limit: 86%, 10% scheduled', 0.86, 0.10, scheme.warning),
+      ('Over the limit: 112%', 1.12, 0.0, scheme.destructive),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (label, used, scheduled, color) in bars) ...[
+          Text(label, style: caption),
+          const SizedBox(height: MonthraSpacing.x2),
+          UsageBar(used: used, scheduled: scheduled, marker: 0.8, color: color),
+          const SizedBox(height: MonthraSpacing.x4),
+        ],
+        Text("A card's limit: 62% (no tick)", style: caption),
+        const SizedBox(height: MonthraSpacing.x2),
+        UsageBar(used: 0.62, color: scheme.expense),
       ],
     );
   }

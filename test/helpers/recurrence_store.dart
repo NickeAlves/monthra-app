@@ -458,6 +458,14 @@ final class RecurrenceStore {
     final from = _day(query['from']);
     final start = from != null && from.isAfter(today) ? from : today;
     final to = _day(query['to']) ?? _plus(start, 30);
+    return Reply.json({
+      'occurrences': occurrencesBetween(start, to).take(1000).toList(),
+    });
+  }
+
+  /// The occurrences not created yet from [start] through [to], earliest
+  /// first, as `GET /recurrences/upcoming` lists them.
+  List<Map<String, Object?>> occurrencesBetween(DateTime start, DateTime to) {
     final out = <Map<String, Object?>>[];
     for (final r in items) {
       final next = _day(r['nextDate']);
@@ -469,7 +477,7 @@ final class RecurrenceStore {
         day = rule.nextOn(_plus(day, 1));
       }
     }
-    out.sort((a, b) {
+    return out..sort((a, b) {
       final byDate = (a['date']! as String).compareTo(b['date']! as String);
       return byDate != 0
           ? byDate
@@ -477,6 +485,5 @@ final class RecurrenceStore {
               b['recurrenceId']! as String,
             );
     });
-    return Reply.json({'occurrences': out.take(1000).toList()});
   }
 }

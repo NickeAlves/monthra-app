@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:monthra/app/routes.dart';
 import 'package:monthra/features/accounts/presentation/account_detail_page.dart';
 import 'package:monthra/features/accounts/presentation/accounts_page.dart';
+import 'package:monthra/features/budgets/presentation/budgets_page.dart';
 import 'package:monthra/features/categories/presentation/categories_page.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
 import 'package:monthra/features/recurrences/presentation/recurrence_detail_page.dart';
@@ -27,11 +28,10 @@ enum ShellPlacement { bar, more }
 /// and scroll position): the one place a feature adds its page.
 ///
 /// Only pages that exist are listed (user decision of 2026-11-22). The
-/// order of the values is the order of the sidebar and of the phone's bar,
-/// whose final shape is Dashboard, Transactions, (+), Budgets, More, the
-/// new-transaction button in the middle (`ShellBottomBar.centerAction`).
-/// Until Budgets exists, Accounts holds its place in the bar (user decision
-/// of 2026-12-05) and goes back to More when Budgets comes.
+/// order of the values is the order of the sidebar and of the phone's bar:
+/// Dashboard, Transactions, (+), Budgets, More, the new-transaction button
+/// in the middle (`ShellBottomBar.centerAction`). Accounts held Budgets'
+/// place in the bar until it came (user decision of 2026-12-05).
 enum ShellDestination {
   dashboard(AppRoutes.home, LucideIcons.layoutDashboard300, ShellPlacement.bar),
   transactions(
@@ -44,8 +44,8 @@ enum ShellDestination {
     LucideIcons.repeat300,
     ShellPlacement.more,
   ),
-  // In the bar until Budgets takes its place.
-  accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.bar),
+  budgets(AppRoutes.budgets, LucideIcons.piggyBank300, ShellPlacement.bar),
+  accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.more),
   categories(AppRoutes.categories, LucideIcons.shapes300, ShellPlacement.more),
   settings(AppRoutes.settings, LucideIcons.settings300, ShellPlacement.more);
 
@@ -60,6 +60,7 @@ enum ShellDestination {
     dashboard => l10n.navDashboard,
     transactions => l10n.navTransactions,
     recurrences => l10n.navRecurrences,
+    budgets => l10n.navBudgets,
     accounts => l10n.navAccounts,
     categories => l10n.navCategories,
     settings => l10n.navSettings,
@@ -69,6 +70,7 @@ enum ShellDestination {
     dashboard => DashboardPage(month: DashboardPage.monthOf(state.uri)),
     transactions => TransactionsPage(uri: state.uri),
     recurrences => const RecurrencesPage(),
+    budgets => BudgetsPage(month: BudgetsPage.monthOf(state.uri)),
     accounts => const AccountsPage(),
     categories => const CategoriesPage(),
     settings => const SettingsPage(),
@@ -77,7 +79,7 @@ enum ShellDestination {
   /// Pages under [path] (a detail, a flow of its own): the destination
   /// stays selected on them. Their paths are relative to [path].
   List<RouteBase> get routes => switch (this) {
-    dashboard || transactions || categories => const [],
+    dashboard || transactions || budgets || categories => const [],
     recurrences => [
       GoRoute(
         path: ':id',
