@@ -69,4 +69,16 @@ final class DisplayFormat {
   /// `18%` (`18 %` in es-ES) for a share from 0 to 1.
   String percent(double share) =>
       NumberFormat.percentPattern(_tag).format(share);
+
+  /// `+12,34%` (`−3,50 %` in es-ES): a return, with two decimal places and
+  /// its sign (none on zero), the minus typographic like amounts'.
+  String signedPercent(double share) {
+    final body = NumberFormat.decimalPercentPattern(
+      locale: _tag,
+      decimalDigits: 2,
+    ).format(share.abs());
+    if (share > 0) return '+$body';
+    if (share < 0) return '${MoneyFormat.minus}$body';
+    return body;
+  }
 }
