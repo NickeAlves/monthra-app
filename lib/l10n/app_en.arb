@@ -3374,5 +3374,637 @@
   "dashboardBudgetsSeeAll": "See all",
   "@dashboardBudgetsSeeAll": {
     "description": "Link from the dashboard's budgets section to the budgets page."
+  },
+  "navInvestments": "Investments",
+  "@navInvestments": {
+    "description": "Navigation label of the investments page."
+  },
+  "investmentsTitle": "Investments",
+  "@investmentsTitle": {
+    "description": "Title of the investments page."
+  },
+  "investmentsDescription": "Your portfolio by type, with what you put in and what it returned.",
+  "@investmentsDescription": {
+    "description": "Description under the investments page title."
+  },
+  "investmentsNew": "New investment",
+  "@investmentsNew": {
+    "description": "Button that opens the form of a new investment, and that form's title."
+  },
+  "investmentsLoadError": "Couldn’t load your investments.",
+  "@investmentsLoadError": {
+    "description": "Error state of the investments page."
+  },
+  "investmentsEmptyTitle": "No investments yet",
+  "@investmentsEmptyTitle": {
+    "description": "Empty state title of the investments page."
+  },
+  "investmentsEmptyMessage": "Add a stock, a fund, a CDB or any other investment, then record its buys, sales, payouts and quotes.",
+  "@investmentsEmptyMessage": {
+    "description": "Empty state message of the investments page."
+  },
+  "investmentsLimitReached": "You reached the limit of 200 investments. Delete one to add another.",
+  "@investmentsLimitReached": {
+    "description": "Shown when the portfolio holds the server's maximum of investments."
+  },
+  "investmentsValue": "Current value",
+  "@investmentsValue": {
+    "description": "Label of what a portfolio or an investment is worth now."
+  },
+  "investmentsContributed": "Put in",
+  "@investmentsContributed": {
+    "description": "Label of everything put into an investment or portfolio (buys with their fees)."
+  },
+  "investmentsReturn": "Total return",
+  "@investmentsReturn": {
+    "description": "Label of the total return (gains, payouts, less fees), as an amount and a percentage."
+  },
+  "investmentsIncome": "Payouts",
+  "@investmentsIncome": {
+    "description": "Label of the dividends and interest received."
+  },
+  "investmentsAllocationOthers": "Others",
+  "@investmentsAllocationOthers": {
+    "description": "Allocation legend entry gathering the smallest investment types."
+  },
+  "investmentTypeFixedIncome": "Fixed income",
+  "@investmentTypeFixedIncome": {
+    "description": "Investment type: fixed income (CDB, bonds)."
+  },
+  "investmentTypeStock": "Stocks",
+  "@investmentTypeStock": {
+    "description": "Investment type: stocks."
+  },
+  "investmentTypeRealEstateFund": "Real estate funds",
+  "@investmentTypeRealEstateFund": {
+    "description": "Investment type: real estate investment funds (FIIs in Brazil)."
+  },
+  "investmentTypeEtf": "ETFs",
+  "@investmentTypeEtf": {
+    "description": "Investment type: exchange-traded funds."
+  },
+  "investmentTypeCrypto": "Crypto",
+  "@investmentTypeCrypto": {
+    "description": "Investment type: crypto assets."
+  },
+  "investmentTypeFund": "Funds",
+  "@investmentTypeFund": {
+    "description": "Investment type: investment funds."
+  },
+  "investmentTypePension": "Pension",
+  "@investmentTypePension": {
+    "description": "Investment type: private pension plans."
+  },
+  "investmentTypeOther": "Other",
+  "@investmentTypeOther": {
+    "description": "Investment type: anything else."
+  },
+  "investmentModeUnits": "By units",
+  "@investmentModeUnits": {
+    "description": "How an investment is tracked: quantities at a unit price."
+  },
+  "investmentModeValue": "By value",
+  "@investmentModeValue": {
+    "description": "How an investment is tracked: by its amount alone."
+  },
+  "investmentClosed": "Position closed",
+  "@investmentClosed": {
+    "description": "Row detail of an investment whose units were all sold."
+  },
+  "investmentUnitsAt": "{quantity} × {price}",
+  "@investmentUnitsAt": {
+    "description": "Row detail: units held times the last quote.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "example": "10,5"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 38,42"
+      }
+    }
+  },
+  "investmentUnits": "{quantity} units",
+  "@investmentUnits": {
+    "description": "Row detail: units held when there is no quote yet.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "example": "10,5"
+      }
+    }
+  },
+  "investmentValuedOn": "Value as of {day}",
+  "@investmentValuedOn": {
+    "description": "Row detail of an investment tracked by value: the day of its last valuation.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "23 de nov. de 2026"
+      }
+    }
+  },
+  "investmentNoValuation": "No valuation yet",
+  "@investmentNoValuation": {
+    "description": "Shown when an investment tracked by value has no valuation yet."
+  },
+  "investmentNoQuote": "No quote yet",
+  "@investmentNoQuote": {
+    "description": "Shown when an investment tracked by units has no quote yet."
+  },
+  "investmentNotFoundTitle": "Investment not found",
+  "@investmentNotFoundTitle": {
+    "description": "Title of an investment page whose investment does not exist."
+  },
+  "investmentNotFoundMessage": "It may have been deleted.",
+  "@investmentNotFoundMessage": {
+    "description": "Message of an investment page whose investment does not exist."
+  },
+  "investmentUpdateQuote": "Update quote",
+  "@investmentUpdateQuote": {
+    "description": "Button recording a quote of an investment tracked by units."
+  },
+  "investmentUpdateValue": "Update value",
+  "@investmentUpdateValue": {
+    "description": "Button recording the current value of an investment tracked by value."
+  },
+  "investmentEdit": "Edit",
+  "@investmentEdit": {
+    "description": "Button opening an investment's form."
+  },
+  "investmentInvested": "Cost of holdings",
+  "@investmentInvested": {
+    "description": "Label of the cost of what an investment still holds."
+  },
+  "investmentQuantity": "Units",
+  "@investmentQuantity": {
+    "description": "Label of the units held."
+  },
+  "investmentAveragePrice": "Average price",
+  "@investmentAveragePrice": {
+    "description": "Label of the average cost of a unit held."
+  },
+  "investmentLastQuote": "Last quote",
+  "@investmentLastQuote": {
+    "description": "Label of the last quote of an investment tracked by units."
+  },
+  "investmentQuoteOn": "{price} on {day}",
+  "@investmentQuoteOn": {
+    "description": "The last quote and its day.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "R$ 38,42"
+      },
+      "day": {
+        "type": "String",
+        "example": "23 de nov. de 2026"
+      }
+    }
+  },
+  "investmentLastValuation": "Last valuation",
+  "@investmentLastValuation": {
+    "description": "Label of the day of the last valuation of an investment tracked by value."
+  },
+  "investmentUnrealizedGain": "Unrealized gain",
+  "@investmentUnrealizedGain": {
+    "description": "Label of the gain on what is still held."
+  },
+  "investmentRealizedGain": "Realized gain",
+  "@investmentRealizedGain": {
+    "description": "Label of the gain made on sales."
+  },
+  "investmentFees": "Fees",
+  "@investmentFees": {
+    "description": "Label of the fees paid on an investment."
+  },
+  "investmentFormEditTitle": "Edit investment",
+  "@investmentFormEditTitle": {
+    "description": "Title of the investment form when editing."
+  },
+  "investmentFormDescription": "Record its movements on its page once it is created.",
+  "@investmentFormDescription": {
+    "description": "Description of the new investment form."
+  },
+  "investmentFormName": "Name",
+  "@investmentFormName": {
+    "description": "Label of the investment's name field."
+  },
+  "investmentFormNamePlaceholder": "e.g. Petrobras, CDB Banco X",
+  "@investmentFormNamePlaceholder": {
+    "description": "Placeholder of the investment's name field."
+  },
+  "investmentFormType": "Type",
+  "@investmentFormType": {
+    "description": "Label of the investment's type field."
+  },
+  "investmentFormTypePlaceholder": "Pick a type",
+  "@investmentFormTypePlaceholder": {
+    "description": "Placeholder of the investment's type field."
+  },
+  "investmentFormMode": "Track it",
+  "@investmentFormMode": {
+    "description": "Label of the choice between tracking by units and by value."
+  },
+  "investmentFormModeUnitsHint": "Quantities at a unit price, as on a brokerage note.",
+  "@investmentFormModeUnitsHint": {
+    "description": "Hint under the mode choice when tracking by units."
+  },
+  "investmentFormModeValueHint": "By the amount alone, as on a bank statement.",
+  "@investmentFormModeValueHint": {
+    "description": "Hint under the mode choice when tracking by value."
+  },
+  "investmentFormCurrency": "Currency",
+  "@investmentFormCurrency": {
+    "description": "Label of the investment's currency."
+  },
+  "investmentFormFixedHint": "How it is tracked and its currency can’t change later.",
+  "@investmentFormFixedHint": {
+    "description": "Hint saying an investment's mode and currency are fixed after creation."
+  },
+  "investmentFormFixed": "{mode} · {currency}. The mode and currency can’t change once created.",
+  "@investmentFormFixed": {
+    "description": "Line of the edit form naming the fixed mode and currency.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "por cotas"
+      },
+      "currency": {
+        "type": "String",
+        "example": "BRL"
+      }
+    }
+  },
+  "investmentFormTicker": "Ticker (optional)",
+  "@investmentFormTicker": {
+    "description": "Label of the investment's ticker field."
+  },
+  "investmentFormTickerPlaceholder": "e.g. PETR4",
+  "@investmentFormTickerPlaceholder": {
+    "description": "Placeholder of the ticker field."
+  },
+  "investmentFormTickerHint": "Letters, digits, dots and hyphens.",
+  "@investmentFormTickerHint": {
+    "description": "Hint under the ticker field."
+  },
+  "investmentTickerInvalid": "Use letters, digits, dots and hyphens, starting with a letter or digit.",
+  "@investmentTickerInvalid": {
+    "description": "Error of a ticker with other characters."
+  },
+  "investmentFormAccount": "Account (optional)",
+  "@investmentFormAccount": {
+    "description": "Label of the account an investment is grouped under."
+  },
+  "investmentFormAccountHint": "Only for grouping: movements never change its balance.",
+  "@investmentFormAccountHint": {
+    "description": "Hint under the investment's account field."
+  },
+  "investmentFormNoAccount": "No account",
+  "@investmentFormNoAccount": {
+    "description": "Choice of no account for an investment."
+  },
+  "investmentAccountCurrencyMismatch": "Pick an account in the investment’s currency.",
+  "@investmentAccountCurrencyMismatch": {
+    "description": "Error when the linked account has another currency."
+  },
+  "investmentFormCreate": "Create investment",
+  "@investmentFormCreate": {
+    "description": "Submit button of the new investment form."
+  },
+  "investmentFormSave": "Save",
+  "@investmentFormSave": {
+    "description": "Submit button of the investment form when editing."
+  },
+  "investmentFormDelete": "Delete investment",
+  "@investmentFormDelete": {
+    "description": "Button deleting an investment."
+  },
+  "investmentDeleteTitle": "Delete this investment?",
+  "@investmentDeleteTitle": {
+    "description": "Title of the confirmation before deleting an investment."
+  },
+  "investmentDeleteMessage": "All its movements go too, and its payouts leave your income.",
+  "@investmentDeleteMessage": {
+    "description": "Message of the confirmation before deleting an investment."
+  },
+  "investmentDeleteConfirm": "Delete",
+  "@investmentDeleteConfirm": {
+    "description": "Confirm button of the investment deletion."
+  },
+  "investmentCreatedToast": "Investment created.",
+  "@investmentCreatedToast": {
+    "description": "Toast after creating an investment."
+  },
+  "investmentSavedToast": "Investment saved.",
+  "@investmentSavedToast": {
+    "description": "Toast after saving an investment."
+  },
+  "investmentDeletedToast": "Investment deleted.",
+  "@investmentDeletedToast": {
+    "description": "Toast after deleting an investment."
+  },
+  "investmentGone": "This investment no longer exists.",
+  "@investmentGone": {
+    "description": "Toast when an investment was deleted elsewhere while its form was open."
+  },
+  "movementsTitle": "Movements",
+  "@movementsTitle": {
+    "description": "Title of an investment's movements section."
+  },
+  "movementsNew": "New movement",
+  "@movementsNew": {
+    "description": "Button opening the form of a new movement, and that form's title."
+  },
+  "movementsFilter": "Type",
+  "@movementsFilter": {
+    "description": "Label of the movements' type filter."
+  },
+  "movementsFilterAll": "All types",
+  "@movementsFilterAll": {
+    "description": "Choice of every type in the movements filter."
+  },
+  "movementsEmpty": "No movements yet. Record a buy or a valuation to start.",
+  "@movementsEmpty": {
+    "description": "Empty text of an investment's movements."
+  },
+  "movementsEmptyFiltered": "No movements of this type.",
+  "@movementsEmptyFiltered": {
+    "description": "Empty text of an investment's movements with a type filter."
+  },
+  "movementsLoadError": "Couldn’t load the movements.",
+  "@movementsLoadError": {
+    "description": "Error state of an investment's movements."
+  },
+  "movementsLoadMoreError": "Couldn’t load more movements.",
+  "@movementsLoadMoreError": {
+    "description": "Shown when a next page of movements failed."
+  },
+  "movementTypeBuy": "Buy",
+  "@movementTypeBuy": {
+    "description": "Movement type: a buy or a deposit."
+  },
+  "movementTypeSell": "Sale",
+  "@movementTypeSell": {
+    "description": "Movement type: a sale or a withdrawal."
+  },
+  "movementTypeIncome": "Payout",
+  "@movementTypeIncome": {
+    "description": "Movement type: dividends or interest received."
+  },
+  "movementTypeFee": "Fee",
+  "@movementTypeFee": {
+    "description": "Movement type: a fee charged."
+  },
+  "movementTypeQuote": "Quote",
+  "@movementTypeQuote": {
+    "description": "Movement type: a valuation of an investment tracked by units (a quote)."
+  },
+  "movementTypeValuation": "Valuation",
+  "@movementTypeValuation": {
+    "description": "Movement type: a valuation of an investment tracked by value."
+  },
+  "movementTypeUnknown": "Movement",
+  "@movementTypeUnknown": {
+    "description": "A movement of a type this version does not know."
+  },
+  "movementUnitsAt": "{quantity} × {price}",
+  "@movementUnitsAt": {
+    "description": "Movement row detail: units traded times the unit price.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "example": "10"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 38,42"
+      }
+    }
+  },
+  "movementFees": "fees {amount}",
+  "@movementFees": {
+    "description": "Movement row detail: the fees of a trade.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "R$ 4,90"
+      }
+    }
+  },
+  "movementHintBuy": "Money put in. It doesn’t leave any account.",
+  "@movementHintBuy": {
+    "description": "Hint of the buy movement type."
+  },
+  "movementHintSell": "Money taken out, with the gain or loss it made.",
+  "@movementHintSell": {
+    "description": "Hint of the sale movement type."
+  },
+  "movementHintIncome": "Dividends or interest: they count as income of the month.",
+  "@movementHintIncome": {
+    "description": "Hint of the payout movement type."
+  },
+  "movementHintFee": "A custody or management fee, which lowers the return.",
+  "@movementHintFee": {
+    "description": "Hint of the fee movement type."
+  },
+  "movementHintQuote": "The price of one unit that day: it updates the current value.",
+  "@movementHintQuote": {
+    "description": "Hint of the quote movement type."
+  },
+  "movementHintValuation": "What the statement shows that day: it updates the current value.",
+  "@movementHintValuation": {
+    "description": "Hint of the valuation movement type."
+  },
+  "movementFormEditTitle": "Edit {type}",
+  "@movementFormEditTitle": {
+    "description": "Title of the movement form when editing; the type in lower case is not guaranteed.",
+    "placeholders": {
+      "type": {
+        "type": "String",
+        "example": "Compra"
+      }
+    }
+  },
+  "movementFormType": "Type",
+  "@movementFormType": {
+    "description": "Label of the movement type field."
+  },
+  "movementFormDate": "Date",
+  "@movementFormDate": {
+    "description": "Label of the movement date field."
+  },
+  "movementFormDateFuture": "Pick today or an earlier day.",
+  "@movementFormDateFuture": {
+    "description": "Error of a movement dated after today."
+  },
+  "movementFormQuantity": "Quantity",
+  "@movementFormQuantity": {
+    "description": "Label of the units traded."
+  },
+  "movementFormHeld": "You hold {quantity}.",
+  "@movementFormHeld": {
+    "description": "Hint under the quantity of a sale: the units held now.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "example": "10,5"
+      }
+    }
+  },
+  "movementFormUnitPrice": "Unit price ({currency})",
+  "@movementFormUnitPrice": {
+    "description": "Label of the price per unit of a trade.",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "example": "BRL"
+      }
+    }
+  },
+  "movementFormQuote": "Unit quote ({currency})",
+  "@movementFormQuote": {
+    "description": "Label of a quote's price per unit.",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "example": "BRL"
+      }
+    }
+  },
+  "movementFormTotal": "Total: {total}",
+  "@movementFormTotal": {
+    "description": "Live total of a trade (quantity times unit price).",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "R$ 384,20"
+      }
+    }
+  },
+  "movementFormTotalWithFees": "Total: {total} · with fees: {net}",
+  "@movementFormTotalWithFees": {
+    "description": "Live total of a trade and the total with its fees (added on a buy, taken on a sale).",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "R$ 384,20"
+      },
+      "net": {
+        "type": "String",
+        "example": "R$ 389,10"
+      }
+    }
+  },
+  "movementFormTotalPending": "Type the quantity and the unit price to see the total.",
+  "@movementFormTotalPending": {
+    "description": "Shown before a trade's total can be computed."
+  },
+  "movementFormAmountBuy": "Amount put in",
+  "@movementFormAmountBuy": {
+    "description": "Label of the amount of a buy in value mode."
+  },
+  "movementFormAmountSell": "Amount taken out",
+  "@movementFormAmountSell": {
+    "description": "Label of the amount of a sale in value mode."
+  },
+  "movementFormAmountIncome": "Amount received",
+  "@movementFormAmountIncome": {
+    "description": "Label of the amount of a payout."
+  },
+  "movementFormAmountFee": "Fee amount",
+  "@movementFormAmountFee": {
+    "description": "Label of the amount of a fee."
+  },
+  "movementFormAmountValuation": "Current value",
+  "@movementFormAmountValuation": {
+    "description": "Label of the amount of a valuation."
+  },
+  "movementFormValueHint": "The whole position’s value that day, which may be zero.",
+  "@movementFormValueHint": {
+    "description": "Hint under the amount of a valuation."
+  },
+  "movementFormFees": "Fees (optional)",
+  "@movementFormFees": {
+    "description": "Label of a trade's fees."
+  },
+  "movementFormFeesHint": "Brokerage and other costs of this trade.",
+  "@movementFormFeesHint": {
+    "description": "Hint under a trade's fees."
+  },
+  "movementFormCategory": "Income category",
+  "@movementFormCategory": {
+    "description": "Label of a payout's category."
+  },
+  "movementFormCategoryHint": "Payouts show in this category on the dashboard.",
+  "@movementFormCategoryHint": {
+    "description": "Hint under a payout's category."
+  },
+  "movementFormCategoryPlaceholder": "Pick a category",
+  "@movementFormCategoryPlaceholder": {
+    "description": "Placeholder of a payout's category."
+  },
+  "movementFormCreate": "Record",
+  "@movementFormCreate": {
+    "description": "Submit button of the new movement form."
+  },
+  "movementFormSave": "Save",
+  "@movementFormSave": {
+    "description": "Submit button of the movement form when editing."
+  },
+  "movementFormDelete": "Delete movement",
+  "@movementFormDelete": {
+    "description": "Button deleting a movement."
+  },
+  "movementExceedsPosition": "More than you held that day. You hold {quantity} now.",
+  "@movementExceedsPosition": {
+    "description": "Error of a sale of more units than held on its day.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "example": "10,5"
+      }
+    }
+  },
+  "movementExceedsPositionUnknown": "More than you held that day.",
+  "@movementExceedsPositionUnknown": {
+    "description": "Error of a sale of more units than held, when the units held are unknown."
+  },
+  "movementDeleteUncovers": "A later sale would sell more than you hold. Change or delete that sale first.",
+  "@movementDeleteUncovers": {
+    "description": "Alert when deleting or changing a movement would leave a later sale without enough units."
+  },
+  "movementLimitReached": "This investment reached the limit of 5,000 movements.",
+  "@movementLimitReached": {
+    "description": "Alert when an investment holds the server's maximum of movements."
+  },
+  "movementDeleteTitle": "Delete this movement?",
+  "@movementDeleteTitle": {
+    "description": "Title of the confirmation before deleting a movement."
+  },
+  "movementDeleteMessage": "The position is recalculated without it.",
+  "@movementDeleteMessage": {
+    "description": "Message of the confirmation before deleting a movement."
+  },
+  "movementDeleteConfirm": "Delete",
+  "@movementDeleteConfirm": {
+    "description": "Confirm button of the movement deletion."
+  },
+  "movementCreatedToast": "Movement recorded.",
+  "@movementCreatedToast": {
+    "description": "Toast after recording a movement."
+  },
+  "movementSavedToast": "Movement saved.",
+  "@movementSavedToast": {
+    "description": "Toast after saving a movement."
+  },
+  "movementDeletedToast": "Movement deleted.",
+  "@movementDeletedToast": {
+    "description": "Toast after deleting a movement."
+  },
+  "movementGone": "This movement no longer exists.",
+  "@movementGone": {
+    "description": "Toast when a movement or its investment was deleted elsewhere."
   }
 }
