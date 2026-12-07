@@ -2594,4 +2594,455 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dashboardBudgetsSeeAll => 'Ver todos';
+
+  @override
+  String get navInvestments => 'Investimentos';
+
+  @override
+  String get investmentsTitle => 'Investimentos';
+
+  @override
+  String get investmentsDescription =>
+      'Sua carteira por tipo, com quanto você aplicou e quanto rendeu.';
+
+  @override
+  String get investmentsNew => 'Novo investimento';
+
+  @override
+  String get investmentsLoadError =>
+      'Não foi possível carregar seus investimentos.';
+
+  @override
+  String get investmentsEmptyTitle => 'Nenhum investimento ainda';
+
+  @override
+  String get investmentsEmptyMessage =>
+      'Adicione uma ação, um fundo, um CDB ou outro investimento e registre compras, vendas, proventos e cotações.';
+
+  @override
+  String get investmentsLimitReached =>
+      'Você chegou ao limite de 200 investimentos. Exclua um para adicionar outro.';
+
+  @override
+  String get investmentsValue => 'Valor atual';
+
+  @override
+  String get investmentsContributed => 'Total aplicado';
+
+  @override
+  String get investmentsReturn => 'Rentabilidade';
+
+  @override
+  String get investmentsIncome => 'Proventos';
+
+  @override
+  String get investmentsAllocationOthers => 'Outros';
+
+  @override
+  String get investmentTypeFixedIncome => 'Renda fixa';
+
+  @override
+  String get investmentTypeStock => 'Ações';
+
+  @override
+  String get investmentTypeRealEstateFund => 'FIIs';
+
+  @override
+  String get investmentTypeEtf => 'ETFs';
+
+  @override
+  String get investmentTypeCrypto => 'Cripto';
+
+  @override
+  String get investmentTypeFund => 'Fundos';
+
+  @override
+  String get investmentTypePension => 'Previdência';
+
+  @override
+  String get investmentTypeOther => 'Outros';
+
+  @override
+  String get investmentModeUnits => 'Por cotas';
+
+  @override
+  String get investmentModeValue => 'Por valor';
+
+  @override
+  String get investmentClosed => 'Posição encerrada';
+
+  @override
+  String investmentUnitsAt(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String investmentUnits(String quantity) {
+    return '$quantity cotas';
+  }
+
+  @override
+  String investmentValuedOn(String day) {
+    return 'Valor de $day';
+  }
+
+  @override
+  String get investmentNoValuation => 'Sem avaliação ainda';
+
+  @override
+  String get investmentNoQuote => 'Sem cotação ainda';
+
+  @override
+  String get investmentNotFoundTitle => 'Investimento não encontrado';
+
+  @override
+  String get investmentNotFoundMessage => 'Ele pode ter sido excluído.';
+
+  @override
+  String get investmentUpdateQuote => 'Atualizar cotação';
+
+  @override
+  String get investmentUpdateValue => 'Atualizar valor';
+
+  @override
+  String get investmentEdit => 'Editar';
+
+  @override
+  String get investmentInvested => 'Custo da posição';
+
+  @override
+  String get investmentQuantity => 'Cotas';
+
+  @override
+  String get investmentAveragePrice => 'Preço médio';
+
+  @override
+  String get investmentLastQuote => 'Última cotação';
+
+  @override
+  String investmentQuoteOn(String price, String day) {
+    return '$price em $day';
+  }
+
+  @override
+  String get investmentLastValuation => 'Última avaliação';
+
+  @override
+  String get investmentUnrealizedGain => 'Ganho não realizado';
+
+  @override
+  String get investmentRealizedGain => 'Ganho realizado';
+
+  @override
+  String get investmentFees => 'Taxas';
+
+  @override
+  String get investmentFormEditTitle => 'Editar investimento';
+
+  @override
+  String get investmentFormDescription =>
+      'Depois de criar, registre as movimentações na página dele.';
+
+  @override
+  String get investmentFormName => 'Nome';
+
+  @override
+  String get investmentFormNamePlaceholder => 'ex.: Petrobras, CDB Banco X';
+
+  @override
+  String get investmentFormType => 'Tipo';
+
+  @override
+  String get investmentFormTypePlaceholder => 'Escolha um tipo';
+
+  @override
+  String get investmentFormMode => 'Acompanhar';
+
+  @override
+  String get investmentFormModeUnitsHint =>
+      'Quantidades a um preço unitário, como na nota de corretagem.';
+
+  @override
+  String get investmentFormModeValueHint =>
+      'Só pelo valor, como no extrato do banco.';
+
+  @override
+  String get investmentFormCurrency => 'Moeda';
+
+  @override
+  String get investmentFormFixedHint =>
+      'O modo de acompanhar e a moeda não mudam depois.';
+
+  @override
+  String investmentFormFixed(String mode, String currency) {
+    return '$mode · $currency. O modo e a moeda não mudam depois de criado.';
+  }
+
+  @override
+  String get investmentFormTicker => 'Código (opcional)';
+
+  @override
+  String get investmentFormTickerPlaceholder => 'ex.: PETR4';
+
+  @override
+  String get investmentFormTickerHint => 'Letras, números, pontos e hífens.';
+
+  @override
+  String get investmentTickerInvalid =>
+      'Use letras, números, pontos e hífens, começando por letra ou número.';
+
+  @override
+  String get investmentFormAccount => 'Conta (opcional)';
+
+  @override
+  String get investmentFormAccountHint =>
+      'Só para agrupar: as movimentações não mudam o saldo dela.';
+
+  @override
+  String get investmentFormNoAccount => 'Nenhuma conta';
+
+  @override
+  String get investmentAccountCurrencyMismatch =>
+      'Escolha uma conta na moeda do investimento.';
+
+  @override
+  String get investmentFormCreate => 'Criar investimento';
+
+  @override
+  String get investmentFormSave => 'Salvar';
+
+  @override
+  String get investmentFormDelete => 'Excluir investimento';
+
+  @override
+  String get investmentDeleteTitle => 'Excluir este investimento?';
+
+  @override
+  String get investmentDeleteMessage =>
+      'Todas as movimentações vão junto, e os proventos saem das suas receitas.';
+
+  @override
+  String get investmentDeleteConfirm => 'Excluir';
+
+  @override
+  String get investmentCreatedToast => 'Investimento criado.';
+
+  @override
+  String get investmentSavedToast => 'Investimento salvo.';
+
+  @override
+  String get investmentDeletedToast => 'Investimento excluído.';
+
+  @override
+  String get investmentGone => 'Esse investimento não existe mais.';
+
+  @override
+  String get movementsTitle => 'Movimentações';
+
+  @override
+  String get movementsNew => 'Nova movimentação';
+
+  @override
+  String get movementsFilter => 'Tipo';
+
+  @override
+  String get movementsFilterAll => 'Todos os tipos';
+
+  @override
+  String get movementsEmpty =>
+      'Nenhuma movimentação ainda. Registre uma compra ou uma avaliação para começar.';
+
+  @override
+  String get movementsEmptyFiltered => 'Nenhuma movimentação desse tipo.';
+
+  @override
+  String get movementsLoadError =>
+      'Não foi possível carregar as movimentações.';
+
+  @override
+  String get movementsLoadMoreError =>
+      'Não foi possível carregar mais movimentações.';
+
+  @override
+  String get movementTypeBuy => 'Compra';
+
+  @override
+  String get movementTypeSell => 'Venda';
+
+  @override
+  String get movementTypeIncome => 'Provento';
+
+  @override
+  String get movementTypeFee => 'Taxa';
+
+  @override
+  String get movementTypeQuote => 'Cotação';
+
+  @override
+  String get movementTypeValuation => 'Avaliação';
+
+  @override
+  String get movementTypeUnknown => 'Movimentação';
+
+  @override
+  String movementUnitsAt(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String movementFees(String amount) {
+    return 'taxas $amount';
+  }
+
+  @override
+  String get movementHintBuy => 'Dinheiro aplicado. Não sai de nenhuma conta.';
+
+  @override
+  String get movementHintSell =>
+      'Dinheiro resgatado, com o ganho ou a perda que deu.';
+
+  @override
+  String get movementHintIncome =>
+      'Dividendos ou juros: entram como receita do mês.';
+
+  @override
+  String get movementHintFee =>
+      'Uma taxa de custódia ou administração, que reduz a rentabilidade.';
+
+  @override
+  String get movementHintQuote =>
+      'O preço de uma cota nesse dia: atualiza o valor atual.';
+
+  @override
+  String get movementHintValuation =>
+      'O valor do extrato nesse dia: atualiza o valor atual.';
+
+  @override
+  String movementFormEditTitle(String type) {
+    return 'Editar $type';
+  }
+
+  @override
+  String get movementFormType => 'Tipo';
+
+  @override
+  String get movementFormDate => 'Data';
+
+  @override
+  String get movementFormDateFuture => 'Escolha hoje ou um dia anterior.';
+
+  @override
+  String get movementFormQuantity => 'Quantidade';
+
+  @override
+  String movementFormHeld(String quantity) {
+    return 'Você tem $quantity.';
+  }
+
+  @override
+  String movementFormUnitPrice(String currency) {
+    return 'Preço unitário ($currency)';
+  }
+
+  @override
+  String movementFormQuote(String currency) {
+    return 'Cotação da unidade ($currency)';
+  }
+
+  @override
+  String movementFormTotal(String total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String movementFormTotalWithFees(String total, String net) {
+    return 'Total: $total · com taxas: $net';
+  }
+
+  @override
+  String get movementFormTotalPending =>
+      'Digite a quantidade e o preço unitário para ver o total.';
+
+  @override
+  String get movementFormAmountBuy => 'Valor aplicado';
+
+  @override
+  String get movementFormAmountSell => 'Valor resgatado';
+
+  @override
+  String get movementFormAmountIncome => 'Valor recebido';
+
+  @override
+  String get movementFormAmountFee => 'Valor da taxa';
+
+  @override
+  String get movementFormAmountValuation => 'Valor atual';
+
+  @override
+  String get movementFormValueHint =>
+      'O valor de toda a posição nesse dia, que pode ser zero.';
+
+  @override
+  String get movementFormFees => 'Taxas (opcional)';
+
+  @override
+  String get movementFormFeesHint =>
+      'Corretagem e outros custos desta operação.';
+
+  @override
+  String get movementFormCategory => 'Categoria de receita';
+
+  @override
+  String get movementFormCategoryHint =>
+      'O provento aparece nessa categoria no painel.';
+
+  @override
+  String get movementFormCategoryPlaceholder => 'Escolha uma categoria';
+
+  @override
+  String get movementFormCreate => 'Registrar';
+
+  @override
+  String get movementFormSave => 'Salvar';
+
+  @override
+  String get movementFormDelete => 'Excluir movimentação';
+
+  @override
+  String movementExceedsPosition(String quantity) {
+    return 'Mais do que você tinha nesse dia. Hoje você tem $quantity.';
+  }
+
+  @override
+  String get movementExceedsPositionUnknown =>
+      'Mais do que você tinha nesse dia.';
+
+  @override
+  String get movementDeleteUncovers =>
+      'Uma venda posterior ficaria maior do que a posição. Altere ou exclua essa venda antes.';
+
+  @override
+  String get movementLimitReached =>
+      'Este investimento chegou ao limite de 5.000 movimentações.';
+
+  @override
+  String get movementDeleteTitle => 'Excluir esta movimentação?';
+
+  @override
+  String get movementDeleteMessage => 'A posição é recalculada sem ela.';
+
+  @override
+  String get movementDeleteConfirm => 'Excluir';
+
+  @override
+  String get movementCreatedToast => 'Movimentação registrada.';
+
+  @override
+  String get movementSavedToast => 'Movimentação salva.';
+
+  @override
+  String get movementDeletedToast => 'Movimentação excluída.';
+
+  @override
+  String get movementGone => 'Essa movimentação não existe mais.';
 }

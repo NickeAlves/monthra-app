@@ -4124,6 +4124,798 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all'**
   String get dashboardBudgetsSeeAll;
+
+  /// Navigation label of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get navInvestments;
+
+  /// Title of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get investmentsTitle;
+
+  /// Description under the investments page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your portfolio by type, with what you put in and what it returned.'**
+  String get investmentsDescription;
+
+  /// Button that opens the form of a new investment, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New investment'**
+  String get investmentsNew;
+
+  /// Error state of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your investments.'**
+  String get investmentsLoadError;
+
+  /// Empty state title of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'No investments yet'**
+  String get investmentsEmptyTitle;
+
+  /// Empty state message of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a stock, a fund, a CDB or any other investment, then record its buys, sales, payouts and quotes.'**
+  String get investmentsEmptyMessage;
+
+  /// Shown when the portfolio holds the server's maximum of investments.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the limit of 200 investments. Delete one to add another.'**
+  String get investmentsLimitReached;
+
+  /// Label of what a portfolio or an investment is worth now.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get investmentsValue;
+
+  /// Label of everything put into an investment or portfolio (buys with their fees).
+  ///
+  /// In en, this message translates to:
+  /// **'Put in'**
+  String get investmentsContributed;
+
+  /// Label of the total return (gains, payouts, less fees), as an amount and a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Total return'**
+  String get investmentsReturn;
+
+  /// Label of the dividends and interest received.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get investmentsIncome;
+
+  /// Allocation legend entry gathering the smallest investment types.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get investmentsAllocationOthers;
+
+  /// Investment type: fixed income (CDB, bonds).
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed income'**
+  String get investmentTypeFixedIncome;
+
+  /// Investment type: stocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Stocks'**
+  String get investmentTypeStock;
+
+  /// Investment type: real estate investment funds (FIIs in Brazil).
+  ///
+  /// In en, this message translates to:
+  /// **'Real estate funds'**
+  String get investmentTypeRealEstateFund;
+
+  /// Investment type: exchange-traded funds.
+  ///
+  /// In en, this message translates to:
+  /// **'ETFs'**
+  String get investmentTypeEtf;
+
+  /// Investment type: crypto assets.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto'**
+  String get investmentTypeCrypto;
+
+  /// Investment type: investment funds.
+  ///
+  /// In en, this message translates to:
+  /// **'Funds'**
+  String get investmentTypeFund;
+
+  /// Investment type: private pension plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension'**
+  String get investmentTypePension;
+
+  /// Investment type: anything else.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get investmentTypeOther;
+
+  /// How an investment is tracked: quantities at a unit price.
+  ///
+  /// In en, this message translates to:
+  /// **'By units'**
+  String get investmentModeUnits;
+
+  /// How an investment is tracked: by its amount alone.
+  ///
+  /// In en, this message translates to:
+  /// **'By value'**
+  String get investmentModeValue;
+
+  /// Row detail of an investment whose units were all sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Position closed'**
+  String get investmentClosed;
+
+  /// Row detail: units held times the last quote.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String investmentUnitsAt(String quantity, String price);
+
+  /// Row detail: units held when there is no quote yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} units'**
+  String investmentUnits(String quantity);
+
+  /// Row detail of an investment tracked by value: the day of its last valuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Value as of {day}'**
+  String investmentValuedOn(String day);
+
+  /// Shown when an investment tracked by value has no valuation yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No valuation yet'**
+  String get investmentNoValuation;
+
+  /// Shown when an investment tracked by units has no quote yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No quote yet'**
+  String get investmentNoQuote;
+
+  /// Title of an investment page whose investment does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment not found'**
+  String get investmentNotFoundTitle;
+
+  /// Message of an investment page whose investment does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get investmentNotFoundMessage;
+
+  /// Button recording a quote of an investment tracked by units.
+  ///
+  /// In en, this message translates to:
+  /// **'Update quote'**
+  String get investmentUpdateQuote;
+
+  /// Button recording the current value of an investment tracked by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get investmentUpdateValue;
+
+  /// Button opening an investment's form.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get investmentEdit;
+
+  /// Label of the cost of what an investment still holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of holdings'**
+  String get investmentInvested;
+
+  /// Label of the units held.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get investmentQuantity;
+
+  /// Label of the average cost of a unit held.
+  ///
+  /// In en, this message translates to:
+  /// **'Average price'**
+  String get investmentAveragePrice;
+
+  /// Label of the last quote of an investment tracked by units.
+  ///
+  /// In en, this message translates to:
+  /// **'Last quote'**
+  String get investmentLastQuote;
+
+  /// The last quote and its day.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} on {day}'**
+  String investmentQuoteOn(String price, String day);
+
+  /// Label of the day of the last valuation of an investment tracked by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Last valuation'**
+  String get investmentLastValuation;
+
+  /// Label of the gain on what is still held.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrealized gain'**
+  String get investmentUnrealizedGain;
+
+  /// Label of the gain made on sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Realized gain'**
+  String get investmentRealizedGain;
+
+  /// Label of the fees paid on an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get investmentFees;
+
+  /// Title of the investment form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit investment'**
+  String get investmentFormEditTitle;
+
+  /// Description of the new investment form.
+  ///
+  /// In en, this message translates to:
+  /// **'Record its movements on its page once it is created.'**
+  String get investmentFormDescription;
+
+  /// Label of the investment's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get investmentFormName;
+
+  /// Placeholder of the investment's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Petrobras, CDB Banco X'**
+  String get investmentFormNamePlaceholder;
+
+  /// Label of the investment's type field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get investmentFormType;
+
+  /// Placeholder of the investment's type field.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a type'**
+  String get investmentFormTypePlaceholder;
+
+  /// Label of the choice between tracking by units and by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Track it'**
+  String get investmentFormMode;
+
+  /// Hint under the mode choice when tracking by units.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities at a unit price, as on a brokerage note.'**
+  String get investmentFormModeUnitsHint;
+
+  /// Hint under the mode choice when tracking by value.
+  ///
+  /// In en, this message translates to:
+  /// **'By the amount alone, as on a bank statement.'**
+  String get investmentFormModeValueHint;
+
+  /// Label of the investment's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get investmentFormCurrency;
+
+  /// Hint saying an investment's mode and currency are fixed after creation.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is tracked and its currency can’t change later.'**
+  String get investmentFormFixedHint;
+
+  /// Line of the edit form naming the fixed mode and currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode} · {currency}. The mode and currency can’t change once created.'**
+  String investmentFormFixed(String mode, String currency);
+
+  /// Label of the investment's ticker field.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticker (optional)'**
+  String get investmentFormTicker;
+
+  /// Placeholder of the ticker field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. PETR4'**
+  String get investmentFormTickerPlaceholder;
+
+  /// Hint under the ticker field.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters, digits, dots and hyphens.'**
+  String get investmentFormTickerHint;
+
+  /// Error of a ticker with other characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use letters, digits, dots and hyphens, starting with a letter or digit.'**
+  String get investmentTickerInvalid;
+
+  /// Label of the account an investment is grouped under.
+  ///
+  /// In en, this message translates to:
+  /// **'Account (optional)'**
+  String get investmentFormAccount;
+
+  /// Hint under the investment's account field.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for grouping: movements never change its balance.'**
+  String get investmentFormAccountHint;
+
+  /// Choice of no account for an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'No account'**
+  String get investmentFormNoAccount;
+
+  /// Error when the linked account has another currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an account in the investment’s currency.'**
+  String get investmentAccountCurrencyMismatch;
+
+  /// Submit button of the new investment form.
+  ///
+  /// In en, this message translates to:
+  /// **'Create investment'**
+  String get investmentFormCreate;
+
+  /// Submit button of the investment form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get investmentFormSave;
+
+  /// Button deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete investment'**
+  String get investmentFormDelete;
+
+  /// Title of the confirmation before deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this investment?'**
+  String get investmentDeleteTitle;
+
+  /// Message of the confirmation before deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'All its movements go too, and its payouts leave your income.'**
+  String get investmentDeleteMessage;
+
+  /// Confirm button of the investment deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get investmentDeleteConfirm;
+
+  /// Toast after creating an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment created.'**
+  String get investmentCreatedToast;
+
+  /// Toast after saving an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment saved.'**
+  String get investmentSavedToast;
+
+  /// Toast after deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment deleted.'**
+  String get investmentDeletedToast;
+
+  /// Toast when an investment was deleted elsewhere while its form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This investment no longer exists.'**
+  String get investmentGone;
+
+  /// Title of an investment's movements section.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements'**
+  String get movementsTitle;
+
+  /// Button opening the form of a new movement, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New movement'**
+  String get movementsNew;
+
+  /// Label of the movements' type filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get movementsFilter;
+
+  /// Choice of every type in the movements filter.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get movementsFilterAll;
+
+  /// Empty text of an investment's movements.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements yet. Record a buy or a valuation to start.'**
+  String get movementsEmpty;
+
+  /// Empty text of an investment's movements with a type filter.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements of this type.'**
+  String get movementsEmptyFiltered;
+
+  /// Error state of an investment's movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the movements.'**
+  String get movementsLoadError;
+
+  /// Shown when a next page of movements failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load more movements.'**
+  String get movementsLoadMoreError;
+
+  /// Movement type: a buy or a deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get movementTypeBuy;
+
+  /// Movement type: a sale or a withdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get movementTypeSell;
+
+  /// Movement type: dividends or interest received.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout'**
+  String get movementTypeIncome;
+
+  /// Movement type: a fee charged.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get movementTypeFee;
+
+  /// Movement type: a valuation of an investment tracked by units (a quote).
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get movementTypeQuote;
+
+  /// Movement type: a valuation of an investment tracked by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Valuation'**
+  String get movementTypeValuation;
+
+  /// A movement of a type this version does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get movementTypeUnknown;
+
+  /// Movement row detail: units traded times the unit price.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String movementUnitsAt(String quantity, String price);
+
+  /// Movement row detail: the fees of a trade.
+  ///
+  /// In en, this message translates to:
+  /// **'fees {amount}'**
+  String movementFees(String amount);
+
+  /// Hint of the buy movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'Money put in. It doesn’t leave any account.'**
+  String get movementHintBuy;
+
+  /// Hint of the sale movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'Money taken out, with the gain or loss it made.'**
+  String get movementHintSell;
+
+  /// Hint of the payout movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividends or interest: they count as income of the month.'**
+  String get movementHintIncome;
+
+  /// Hint of the fee movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'A custody or management fee, which lowers the return.'**
+  String get movementHintFee;
+
+  /// Hint of the quote movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of one unit that day: it updates the current value.'**
+  String get movementHintQuote;
+
+  /// Hint of the valuation movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'What the statement shows that day: it updates the current value.'**
+  String get movementHintValuation;
+
+  /// Title of the movement form when editing; the type in lower case is not guaranteed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {type}'**
+  String movementFormEditTitle(String type);
+
+  /// Label of the movement type field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get movementFormType;
+
+  /// Label of the movement date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get movementFormDate;
+
+  /// Error of a movement dated after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick today or an earlier day.'**
+  String get movementFormDateFuture;
+
+  /// Label of the units traded.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get movementFormQuantity;
+
+  /// Hint under the quantity of a sale: the units held now.
+  ///
+  /// In en, this message translates to:
+  /// **'You hold {quantity}.'**
+  String movementFormHeld(String quantity);
+
+  /// Label of the price per unit of a trade.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price ({currency})'**
+  String movementFormUnitPrice(String currency);
+
+  /// Label of a quote's price per unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit quote ({currency})'**
+  String movementFormQuote(String currency);
+
+  /// Live total of a trade (quantity times unit price).
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {total}'**
+  String movementFormTotal(String total);
+
+  /// Live total of a trade and the total with its fees (added on a buy, taken on a sale).
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {total} · with fees: {net}'**
+  String movementFormTotalWithFees(String total, String net);
+
+  /// Shown before a trade's total can be computed.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the quantity and the unit price to see the total.'**
+  String get movementFormTotalPending;
+
+  /// Label of the amount of a buy in value mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount put in'**
+  String get movementFormAmountBuy;
+
+  /// Label of the amount of a sale in value mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount taken out'**
+  String get movementFormAmountSell;
+
+  /// Label of the amount of a payout.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received'**
+  String get movementFormAmountIncome;
+
+  /// Label of the amount of a fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee amount'**
+  String get movementFormAmountFee;
+
+  /// Label of the amount of a valuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get movementFormAmountValuation;
+
+  /// Hint under the amount of a valuation.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole position’s value that day, which may be zero.'**
+  String get movementFormValueHint;
+
+  /// Label of a trade's fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees (optional)'**
+  String get movementFormFees;
+
+  /// Hint under a trade's fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Brokerage and other costs of this trade.'**
+  String get movementFormFeesHint;
+
+  /// Label of a payout's category.
+  ///
+  /// In en, this message translates to:
+  /// **'Income category'**
+  String get movementFormCategory;
+
+  /// Hint under a payout's category.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts show in this category on the dashboard.'**
+  String get movementFormCategoryHint;
+
+  /// Placeholder of a payout's category.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category'**
+  String get movementFormCategoryPlaceholder;
+
+  /// Submit button of the new movement form.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get movementFormCreate;
+
+  /// Submit button of the movement form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get movementFormSave;
+
+  /// Button deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete movement'**
+  String get movementFormDelete;
+
+  /// Error of a sale of more units than held on its day.
+  ///
+  /// In en, this message translates to:
+  /// **'More than you held that day. You hold {quantity} now.'**
+  String movementExceedsPosition(String quantity);
+
+  /// Error of a sale of more units than held, when the units held are unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'More than you held that day.'**
+  String get movementExceedsPositionUnknown;
+
+  /// Alert when deleting or changing a movement would leave a later sale without enough units.
+  ///
+  /// In en, this message translates to:
+  /// **'A later sale would sell more than you hold. Change or delete that sale first.'**
+  String get movementDeleteUncovers;
+
+  /// Alert when an investment holds the server's maximum of movements.
+  ///
+  /// In en, this message translates to:
+  /// **'This investment reached the limit of 5,000 movements.'**
+  String get movementLimitReached;
+
+  /// Title of the confirmation before deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this movement?'**
+  String get movementDeleteTitle;
+
+  /// Message of the confirmation before deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'The position is recalculated without it.'**
+  String get movementDeleteMessage;
+
+  /// Confirm button of the movement deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get movementDeleteConfirm;
+
+  /// Toast after recording a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement recorded.'**
+  String get movementCreatedToast;
+
+  /// Toast after saving a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement saved.'**
+  String get movementSavedToast;
+
+  /// Toast after deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement deleted.'**
+  String get movementDeletedToast;
+
+  /// Toast when a movement or its investment was deleted elsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement no longer exists.'**
+  String get movementGone;
 }
 
 class _AppLocalizationsDelegate

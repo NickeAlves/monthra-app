@@ -6,6 +6,7 @@ import 'auth_fixtures.dart';
 import 'budget_store.dart';
 import 'fake_api.dart';
 import 'finance_fixtures.dart';
+import 'investment_store.dart';
 import 'recurrence_store.dart';
 import 'transaction_store.dart';
 
@@ -77,7 +78,9 @@ List<Map<String, Object?>> defaultSessions() => [
 /// its records). The transactions live in [transactions] (a
 /// [TransactionStore], [demoTransactions] by default), the recurrences in
 /// [recurrences] (a [RecurrenceStore], [demoRecurrences] by default), the
-/// budgets in [budgets] (a [BudgetStore], none by default; [demoBudgets]).
+/// budgets in [budgets] (a [BudgetStore], none by default; [demoBudgets]),
+/// the investments in [investments] (an [InvestmentStore], none by
+/// default; [demoPortfolio]).
 /// Anything else is a `404`.
 ///
 /// [hold] makes the next `PATCH` wait for a completer, [holdSummary] the
@@ -99,6 +102,7 @@ final class ProfileServer {
     this._transactions,
     this._recurrences,
     this._budgets,
+    this._portfolio,
   }) : me = me ?? meJson(),
        invoicesFor = invoicesFor ?? ((_, from, to) => demoInvoices(from, to)),
        sessions = sessions ?? defaultSessions(),
@@ -158,6 +162,21 @@ final class ProfileServer {
     transactions: transactions,
     recurrences: recurrences,
     items: _budgets,
+  );
+
+  final ({
+    List<Map<String, Object?>> investments,
+    List<Map<String, Object?>> movements,
+  })?
+  _portfolio;
+
+  /// The investment routes and what they keep (none by default;
+  /// [demoPortfolio]).
+  late final InvestmentStore investments = InvestmentStore(
+    accounts: () => accounts,
+    categories: () => categories,
+    investments: _portfolio?.investments,
+    movements: _portfolio?.movements,
   );
 
   /// How many accounts a person may hold (the server's cap is 100).
@@ -366,6 +385,8 @@ final class ProfileServer {
     if (usedByRecurrence.contains(id)) {
       return Reply.problem(409, 'used_by_recurrence');
     }
+    // Its investments stay, unlinked.
+    investments.unlinkAccount(id);
     accounts = [
       for (final a in accounts)
         if (a['id'] != id) a,
@@ -455,8 +476,9 @@ final class ProfileServer {
       for (final held in [categoriesInUse, categoriesUsedByRecurrence]) {
         if (held.remove(id)) held.add(target);
       }
+      investments.reassignCategory(id, target);
       reassigned.add('$id -> $target');
-    } else if (categoriesInUse.contains(id)) {
+    } else if (categoriesInUse.contains(id) || investments.usesCategory(id)) {
       return Reply.problem(409, 'category_in_use');
     } else if (categoriesUsedByRecurrence.contains(id)) {
       return Reply.problem(409, 'used_by_recurrence');
@@ -589,6 +611,7 @@ final class ProfileServer {
     if (await transactions.handle(r, body) case final reply?) return reply;
     if (await recurrences.handle(r, body) case final reply?) return reply;
     if (await budgets.handle(r, body) case final reply?) return reply;
+    if (await investments.handle(r, body) case final reply?) return reply;
     switch ((r.method, r.path)) {
       case ('GET', '/api/v1/auth/csrf'):
         return Reply.json({'csrfToken': 'csrf'});
