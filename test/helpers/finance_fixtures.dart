@@ -4,11 +4,16 @@ import 'package:monthra/core/dates/year_month.dart';
 /// November 2026, 10:00 on the device.
 final DateTime testNow = DateTime(2026, 11, 23, 10);
 
-/// What the dashboard reads as it opens, on top of a flow's own calls.
+/// What the dashboard reads as it opens, on top of a flow's own calls:
+/// the month's budgets, and the current month's also reads what comes
+/// next (the transactions dated ahead and the recurrences' projection).
 const Set<String> dashboardReads = {
   'GET /api/v1/dashboard/summary',
   'GET /api/v1/accounts',
   'GET /api/v1/categories',
+  'GET /api/v1/transactions',
+  'GET /api/v1/recurrences/upcoming',
+  'GET /api/v1/budgets',
 };
 
 /// [paths] without the dashboard's reads ([dashboardReads]).

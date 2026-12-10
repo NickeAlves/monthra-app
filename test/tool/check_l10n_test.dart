@@ -103,4 +103,24 @@ void main() {
     expect(arbs.keys, unorderedEquals(requiredArbs));
     expect(checkArbs(arbs), isEmpty);
   });
+
+  test('refuses a character the app font lacks', () {
+    final arbs = valid();
+    arbs['app_pt.arb']!['greeting'] = '≈ {name}';
+    expect(checkArbs(arbs), [
+      'app_pt.arb: greeting has U+2248 (≈), which the app font lacks',
+    ]);
+    for (final ok in ['·', '→', '−', '…', 'ã', 'œ', '€']) {
+      expect(inFont(ok.runes.single), isTrue, reason: ok);
+    }
+  });
+
+  test('knows the same characters as the font subset script', () {
+    final script = File('scripts/subset-inter.sh').readAsStringSync();
+    final unicodes = RegExp(
+      '^UNICODES="([^"]+)"',
+      multiLine: true,
+    ).firstMatch(script)!.group(1);
+    expect(fontUnicodes, unicodes);
+  });
 }

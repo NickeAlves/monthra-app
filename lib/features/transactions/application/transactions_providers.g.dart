@@ -131,6 +131,121 @@ abstract class _$TransactionsFeed
   }
 }
 
+/// The occurrences the recurrences will still record that [query] would
+/// list, as transactions (newest first, like the feed; shown as
+/// projected): the days of [TransactionsQuery.scheduledWindow], kept by
+/// [TransactionsQuery.matches]. The filters apply here, so a new search
+/// asks the server nothing. Empty, with no request, when none of the
+/// query's days comes after today.
+
+@ProviderFor(scheduledEntries)
+final scheduledEntriesProvider = ScheduledEntriesFamily._();
+
+/// The occurrences the recurrences will still record that [query] would
+/// list, as transactions (newest first, like the feed; shown as
+/// projected): the days of [TransactionsQuery.scheduledWindow], kept by
+/// [TransactionsQuery.matches]. The filters apply here, so a new search
+/// asks the server nothing. Empty, with no request, when none of the
+/// query's days comes after today.
+
+final class ScheduledEntriesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Transaction>>,
+          List<Transaction>,
+          FutureOr<List<Transaction>>
+        >
+    with
+        $FutureModifier<List<Transaction>>,
+        $FutureProvider<List<Transaction>> {
+  /// The occurrences the recurrences will still record that [query] would
+  /// list, as transactions (newest first, like the feed; shown as
+  /// projected): the days of [TransactionsQuery.scheduledWindow], kept by
+  /// [TransactionsQuery.matches]. The filters apply here, so a new search
+  /// asks the server nothing. Empty, with no request, when none of the
+  /// query's days comes after today.
+  ScheduledEntriesProvider._({
+    required ScheduledEntriesFamily super.from,
+    required TransactionsQuery super.argument,
+  }) : super(
+         retry: noProviderRetry,
+         name: r'scheduledEntriesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$scheduledEntriesHash();
+
+  @override
+  String toString() {
+    return r'scheduledEntriesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Transaction>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Transaction>> create(Ref ref) {
+    final argument = this.argument as TransactionsQuery;
+    return scheduledEntries(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ScheduledEntriesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$scheduledEntriesHash() => r'fff8f70a2ae5e02b49ba865daab1026470718bc5';
+
+/// The occurrences the recurrences will still record that [query] would
+/// list, as transactions (newest first, like the feed; shown as
+/// projected): the days of [TransactionsQuery.scheduledWindow], kept by
+/// [TransactionsQuery.matches]. The filters apply here, so a new search
+/// asks the server nothing. Empty, with no request, when none of the
+/// query's days comes after today.
+
+final class ScheduledEntriesFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<List<Transaction>>,
+          TransactionsQuery
+        > {
+  ScheduledEntriesFamily._()
+    : super(
+        retry: noProviderRetry,
+        name: r'scheduledEntriesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The occurrences the recurrences will still record that [query] would
+  /// list, as transactions (newest first, like the feed; shown as
+  /// projected): the days of [TransactionsQuery.scheduledWindow], kept by
+  /// [TransactionsQuery.matches]. The filters apply here, so a new search
+  /// asks the server nothing. Empty, with no request, when none of the
+  /// query's days comes after today.
+
+  ScheduledEntriesProvider call(TransactionsQuery query) =>
+      ScheduledEntriesProvider._(argument: query, from: this);
+
+  @override
+  String toString() => r'scheduledEntriesProvider';
+}
+
 /// The signed-in person's tags, most used first: the form's suggestions
 /// and the filter's choices. Read again after a write; empty signed out.
 

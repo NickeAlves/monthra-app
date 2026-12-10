@@ -141,7 +141,8 @@ ShadThemeData monthraTheme(
         ),
       ),
     ),
-    // A thin bar on the muted track (a card's limit, a budget).
+    // shadcn's own thin bar on the muted track; Monthra draws UsageBar
+    // (a card's limit, a budget) in the same sizes.
     progressTheme: ShadProgressTheme(
       minHeight: 6,
       backgroundColor: scheme.muted,

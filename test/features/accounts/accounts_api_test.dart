@@ -157,6 +157,29 @@ void main() {
     expect(server.accounts.map((a) => a['id']), isNot(contains('acc-old')));
   });
 
+  test("balanceOn reads one account's balance at a day's end", () async {
+    final server = ProfileServer();
+    final api = AccountsApi(fakeApi(server.adapter).api);
+    // Today's, then the end of the month with the gym fee of the 28th.
+    expect(await api.balanceOn('acc-checking', testNow), 523410);
+    expect(
+      await api.balanceOn('acc-checking', DateTime(2026, 11, 30)),
+      523410 - 15990,
+    );
+    expect(server.adapter.sent.map((r) => r.path), [
+      '/api/v1/accounts/acc-checking',
+      '/api/v1/accounts/acc-checking',
+    ]);
+    expect(server.adapter.sent.map((r) => r.query), [
+      {'asOf': '2026-11-23'},
+      {'asOf': '2026-11-30'},
+    ]);
+    await expectLater(
+      api.balanceOn('nope', testNow),
+      throwsA(isA<ApiProblemException>()),
+    );
+  });
+
   test('invoices reads a range of a card', () async {
     final server = ProfileServer();
     final api = AccountsApi(fakeApi(server.adapter).api);

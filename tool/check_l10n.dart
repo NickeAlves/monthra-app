@@ -4,7 +4,8 @@
 //   dart run tool/check_l10n.dart [arb dir]   (default lib/l10n)
 //
 // gen-l10n only warns about an untranslated message and shows the template's
-// text instead; here every gap is an error.
+// text instead; here every gap is an error. A character the bundled Inter
+// lacks (it draws a missing glyph) is an error too.
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,9 +15,32 @@ const String templateArb = 'app_en.arb';
 /// One file per UI language.
 const Set<String> requiredArbs = {'app_en.arb', 'app_es.arb', 'app_pt.arb'};
 
+/// The code points the bundled Inter carries: `UNICODES` in
+/// scripts/subset-inter.sh, kept in step by a test.
+const String fontUnicodes =
+    'U+0000-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,'
+    'U+2000-206F,U+20A0-20CF,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD';
+
+final List<(int, int)> _fontRanges = [
+  for (final range in fontUnicodes.split(','))
+    switch (range.substring(2).split('-')) {
+      [final only] => (int.parse(only, radix: 16), int.parse(only, radix: 16)),
+      [final from, final to] => (
+        int.parse(from, radix: 16),
+        int.parse(to, radix: 16),
+      ),
+      _ => throw FormatException('bad range', range),
+    },
+];
+
+/// Whether the app's font draws [rune].
+bool inFont(int rune) =>
+    _fontRanges.any((range) => rune >= range.$1 && rune <= range.$2);
+
 /// The problems in [arbs] (file name → decoded ARB), sorted; empty when
 /// every file has the same messages, the template describes each of them,
-/// and every translation uses the template's placeholders.
+/// every translation uses the template's placeholders, and the app's font
+/// draws every character.
 List<String> checkArbs(Map<String, Map<String, Object?>> arbs) {
   final problems = <String>[
     for (final file in requiredArbs.difference(arbs.keys.toSet()))
@@ -45,6 +69,15 @@ List<String> checkArbs(Map<String, Map<String, Object?>> arbs) {
       if (value is! String || value.trim().isEmpty) {
         problems.add('$file: $key is empty');
         continue;
+      }
+      for (final rune in value.runes.toSet()) {
+        if (!inFont(rune)) {
+          final code = rune.toRadixString(16).toUpperCase().padLeft(4, '0');
+          problems.add(
+            '$file: $key has U+$code (${String.fromCharCode(rune)}), '
+            'which the app font lacks',
+          );
+        }
       }
       for (final name in placeholders(template, key)) {
         final use = RegExp('\\{\\s*${RegExp.escape(name)}\\s*[,}]');

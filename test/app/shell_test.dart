@@ -9,6 +9,7 @@ import 'package:monthra/app/router.dart';
 import 'package:monthra/app/shell/app_shell.dart';
 import 'package:monthra/app/shell/shell_bottom_bar.dart';
 import 'package:monthra/app/shell/shell_sidebar.dart';
+import 'package:monthra/app/shell/widgets/new_transaction_button.dart';
 import 'package:monthra/core/config/env.dart';
 import 'package:monthra/core/design_system/catalog/design_system_catalog.dart';
 import 'package:monthra/core/design_system/design_system.dart';
@@ -122,6 +123,15 @@ void main() {
       );
       expect(selected(tester, 'Painel'), isTrue);
       expect(selected(tester, 'Configurações'), isFalse);
+      expectInOrder(tester, within: find.byType(ShellSidebar), const [
+        'Painel',
+        'Transações',
+        'Recorrências',
+        'Orçamentos',
+        'Contas',
+        'Categorias',
+        'Configurações',
+      ]);
       semantics.dispose();
     });
 
@@ -359,9 +369,35 @@ void main() {
 
       expect(find.byType(ShellBottomBar), findsOneWidget);
       expect(find.byType(ShellSidebar), findsNothing);
-      expect(find.text('Painel'), findsOneWidget);
-      expect(find.text('Mais'), findsOneWidget);
+      final lefts = [
+        for (final label in const [
+          'Painel',
+          'Transações',
+          'Orçamentos',
+          'Mais',
+        ])
+          tester
+              .getTopLeft(
+                find.descendant(
+                  of: find.byType(ShellBottomBar),
+                  matching: find.text(label),
+                ),
+              )
+              .dx,
+      ];
+      expect(lefts, orderedEquals([...lefts]..sort()));
+      // The new-transaction button sits between Transações and Orçamentos.
+      final plus = tester.getCenter(find.byType(NewTransactionButton)).dx;
+      expect(plus, inExclusiveRange(lefts[1], lefts[2]));
       expect(find.text('Configurações'), findsNothing);
+      expect(find.text('Recorrências'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(ShellBottomBar),
+          matching: find.text('Contas'),
+        ),
+        findsNothing,
+      );
       expect(selected(tester, 'Painel'), isTrue);
       expect(selected(tester, 'Mais'), isFalse);
       semantics.dispose();
@@ -376,7 +412,12 @@ void main() {
       await tester.tap(find.text('Mais'));
       await tester.pumpAndSettle();
       expect(find.text('ana@example.com'), findsOneWidget);
-      expect(find.text('Configurações'), findsOneWidget);
+      expectInOrder(tester, within: find.byType(ShadSheet), const [
+        'Recorrências',
+        'Contas',
+        'Categorias',
+        'Configurações',
+      ]);
       expect(find.text('Design system'), findsOneWidget);
       expect(find.text('Sair'), findsOneWidget);
 
@@ -503,4 +544,14 @@ extension on WidgetTester {
     Focus.of(element).requestFocus();
     await pump();
   }
+}
+
+/// Expects [labels] to show once each (in [within], when given), top to
+/// bottom in this order.
+void expectInOrder(WidgetTester tester, List<String> labels, {Finder? within}) {
+  Finder text(String label) => within == null
+      ? find.text(label)
+      : find.descendant(of: within, matching: find.text(label));
+  final tops = [for (final label in labels) tester.getTopLeft(text(label)).dy];
+  expect(tops, orderedEquals([...tops]..sort()), reason: '$labels');
 }

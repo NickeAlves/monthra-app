@@ -197,3 +197,59 @@ final class DashboardViewFamily extends $Family
   @override
   String toString() => r'dashboardViewProvider';
 }
+
+/// What comes in the [upcomingDays] days after today, the earliest first:
+/// the transactions already recorded for those days ("Scheduled":
+/// installments, entries dated ahead) and what the recurrences will
+/// record on them ("Projected"). Reset with the signed-in person, read
+/// again after a write; empty signed out.
+
+@ProviderFor(upcomingEntries)
+final upcomingEntriesProvider = UpcomingEntriesProvider._();
+
+/// What comes in the [upcomingDays] days after today, the earliest first:
+/// the transactions already recorded for those days ("Scheduled":
+/// installments, entries dated ahead) and what the recurrences will
+/// record on them ("Projected"). Reset with the signed-in person, read
+/// again after a write; empty signed out.
+
+final class UpcomingEntriesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<ListEntry>>,
+          List<ListEntry>,
+          FutureOr<List<ListEntry>>
+        >
+    with $FutureModifier<List<ListEntry>>, $FutureProvider<List<ListEntry>> {
+  /// What comes in the [upcomingDays] days after today, the earliest first:
+  /// the transactions already recorded for those days ("Scheduled":
+  /// installments, entries dated ahead) and what the recurrences will
+  /// record on them ("Projected"). Reset with the signed-in person, read
+  /// again after a write; empty signed out.
+  UpcomingEntriesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: noProviderRetry,
+        name: r'upcomingEntriesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$upcomingEntriesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<ListEntry>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<ListEntry>> create(Ref ref) {
+    return upcomingEntries(ref);
+  }
+}
+
+String _$upcomingEntriesHash() => r'fe858173f5d039905ec0d279d9d18ff2d462a725';

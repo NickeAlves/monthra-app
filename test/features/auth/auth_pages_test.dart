@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:monthra/app/not_found_page.dart';
 import 'package:monthra/app/router.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/core/network/api_exception.dart';
@@ -19,6 +18,7 @@ import 'package:monthra/features/auth/presentation/mfa_page.dart';
 import 'package:monthra/features/auth/presentation/register_page.dart';
 import 'package:monthra/features/auth/presentation/reset_password_page.dart';
 import 'package:monthra/features/auth/presentation/verify_email_page.dart';
+import 'package:monthra/features/budgets/presentation/budgets_page.dart';
 import 'package:monthra/features/dashboard/presentation/dashboard_page.dart';
 import 'package:monthra/features/settings/preferences/application/preferences_providers.dart';
 import 'package:monthra/features/settings/preferences/domain/app_locale.dart';
@@ -119,8 +119,7 @@ void main() {
       });
       expect((await tokens.read())?.refreshToken, 'refresh-1');
       expect(tester.appLocation.toString(), '/budgets?month=2026-11');
-      // No budgets page yet.
-      expect(find.byType(NotFoundPage), findsOneWidget);
+      expect(find.byType(BudgetsPage), findsOneWidget);
     });
 
     testWidgets('checks the fields before sending anything', (tester) async {
@@ -613,8 +612,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(en.dashboardGreeting('Ana')), findsOneWidget);
 
-      // The default 800 px window is a tablet: the rail's icon button.
-      await tester.tap(find.bySemanticsLabel(en.shellSignOut));
+      // The default 800 px window is a tablet: the rail's icon button,
+      // below the fold of its 600 px (the rail scrolls).
+      final signOut = find.bySemanticsLabel(en.shellSignOut);
+      await tester.ensureVisible(signOut);
+      await tester.pumpAndSettle();
+      await tester.tap(signOut);
       await tester.pumpAndSettle();
 
       expect(api.sent.last.path, '/api/v1/auth/logout');

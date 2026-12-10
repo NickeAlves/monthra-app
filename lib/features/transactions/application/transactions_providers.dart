@@ -7,6 +7,8 @@ import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_providers.dart';
 import 'package:monthra/features/auth/application/auth_controller.dart';
 import 'package:monthra/features/auth/application/auth_state.dart';
+import 'package:monthra/features/recurrences/application/recurrences_providers.dart';
+import 'package:monthra/features/recurrences/data/models/recurrence.dart';
 import 'package:monthra/features/transactions/data/models/transaction.dart';
 import 'package:monthra/features/transactions/data/transactions_api.dart';
 import 'package:monthra/features/transactions/domain/transactions_query.dart';
@@ -92,6 +94,32 @@ class TransactionsFeed extends _$TransactionsFeed {
       state = AsyncData(current.copyWith(moreError: e));
     }
   }
+}
+
+/// The occurrences the recurrences will still record that [query] would
+/// list, as transactions (newest first, like the feed; shown as
+/// projected): the days of [TransactionsQuery.scheduledWindow], kept by
+/// [TransactionsQuery.matches]. The filters apply here, so a new search
+/// asks the server nothing. Empty, with no request, when none of the
+/// query's days comes after today.
+@Riverpod(retry: noProviderRetry)
+Future<List<Transaction>> scheduledEntries(
+  Ref ref,
+  TransactionsQuery query,
+) async {
+  final now = ref.read(clockProvider)();
+  final window = query.scheduledWindow(
+    DateTime(now.year, now.month, now.day),
+    horizonDays: RecurrenceLimits.maxUpcomingDays,
+  );
+  if (window == null) return const [];
+  final occurrences = await ref.watch(
+    upcomingBetweenProvider(window.from, window.to).future,
+  );
+  return [
+    for (final o in occurrences.reversed)
+      if (o.asTransaction() case final t when query.matches(t)) t,
+  ];
 }
 
 /// The signed-in person's tags, most used first: the form's suggestions

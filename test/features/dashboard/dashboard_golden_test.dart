@@ -10,18 +10,19 @@ import 'package:monthra/features/settings/preferences/domain/theme_preference.da
 
 import '../../helpers/app.dart';
 import '../../helpers/auth_fixtures.dart';
+import '../../helpers/budget_store.dart';
 import '../../helpers/frame.dart';
 import '../../helpers/golden.dart';
 import '../../helpers/profile_server.dart';
 
 /// Goldens (pt-BR, motion off) of the whole dashboard with the demo data
-/// (reais in full, dollars compact) at each breakpoint, and of a person with
-/// no account yet, in the profile's theme.
+/// (reais in full, dollars compact, two budgets at risk) at each
+/// breakpoint, and of a person with no account yet, in the profile's theme.
 void main() {
   const scenes = [
-    ('dashboard_desktop', Size(1280, 1500), false),
-    ('dashboard_tablet', Size(800, 2500), false),
-    ('dashboard_phone', Size(390, 2950), false),
+    ('dashboard_desktop', Size(1280, 1800), false),
+    ('dashboard_tablet', Size(800, 2800), false),
+    ('dashboard_phone', Size(390, 3250), false),
     ('dashboard_empty_phone', Size(390, 844), true),
   ];
 
@@ -37,6 +38,7 @@ void main() {
           final server = ProfileServer(
             me: meJson(theme: brightness.name),
             accounts: empty ? const [] : null,
+            budgets: empty ? null : demoBudgets(),
             summaryFor: empty
                 ? (month) => {
                     'month': month.toString(),

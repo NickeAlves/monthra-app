@@ -568,6 +568,42 @@ abstract class AppLocalizations {
   /// **'Nothing else scheduled'**
   String get dashboardNothingScheduled;
 
+  /// Title of the dashboard section listing the next entries: recurring ones still to be created and entries already saved for a later day.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get dashboardUpcomingTitle;
+
+  /// Description of the coming-up section: how far ahead it looks.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {days} days'**
+  String dashboardUpcomingDescription(int days);
+
+  /// The coming-up section when no entry is due in its window.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing coming up in the next {days} days.'**
+  String dashboardUpcomingEmpty(int days);
+
+  /// Link of the coming-up section that opens the transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashboardUpcomingSeeAll;
+
+  /// The coming-up section when its entries could not be read; a retry button follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load what\'s coming up'**
+  String get dashboardUpcomingLoadError;
+
+  /// Accessible label of the coming-up section while its entries load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading what\'s coming up'**
+  String get dashboardUpcomingLoading;
+
   /// Title of the dashboard card that splits the month by category.
   ///
   /// In en, this message translates to:
@@ -2325,6 +2361,12 @@ abstract class AppLocalizations {
   /// **'Invoice total'**
   String get invoiceTotal;
 
+  /// Line under an invoice's total: card charges its recurring entries will still add to this invoice (not in the total yet).
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} projected'**
+  String invoiceScheduled(String amount);
+
   /// What the payments to an invoice brought.
   ///
   /// In en, this message translates to:
@@ -2342,6 +2384,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit for the next invoice'**
   String get invoiceCredit;
+
+  /// Button that opens a transfer to the card paying what is left of the invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay invoice'**
+  String get invoicePay;
+
+  /// Title of the list of an invoice's purchases, credits and payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice entries'**
+  String get invoiceEntriesTitle;
+
+  /// Title shown when an invoice has no entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this invoice'**
+  String get invoiceEntriesEmptyTitle;
+
+  /// Text under the title of an invoice without entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases, credits and payments of this invoice show up here.'**
+  String get invoiceEntriesEmptyMessage;
+
+  /// Title of an account's transactions in a month, on the account page.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get accountStatementTitle;
+
+  /// The account's balance at the end of the month before.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get accountStatementOpening;
+
+  /// The account's balance on the month's last day, scheduled transactions of the month included.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get accountStatementClosing;
+
+  /// Beside a day's heading in the statement: the account's balance at the end of that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String accountStatementDayBalance(String amount);
+
+  /// What a screen reader says for the balance beside a day's heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance at the end of the day: {amount}'**
+  String accountStatementDayBalanceSemantics(String amount);
+
+  /// Text under the title of a month without transactions in the statement.
+  ///
+  /// In en, this message translates to:
+  /// **'This account\'s transactions in the month show up here.'**
+  String get accountStatementEmptyMessage;
+
+  /// Link to the transactions page filtered by the account (and the month or the invoice), to search and filter.
+  ///
+  /// In en, this message translates to:
+  /// **'See in Transactions'**
+  String get accountStatementSeeAll;
+
+  /// Said while the statement loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the statement'**
+  String get accountStatementLoading;
+
+  /// Title when the statement could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the statement'**
+  String get accountStatementLoadError;
 
   /// Navigation entry of the categories page.
   ///
@@ -2913,6 +3033,24 @@ abstract class AppLocalizations {
   /// **'{amount} received'**
   String transactionsReceived(String amount);
 
+  /// On the receiving account's statement: what a transfer between currencies took from its source.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} sent'**
+  String transactionsSent(String amount);
+
+  /// Filter chip of a card's invoice (the month abbreviated, e.g. Dec 2026); pressing it turns the filter off.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} invoice'**
+  String transactionsInvoiceChip(String month);
+
+  /// Title of an empty list filtered by a card's invoice (the month abbreviated).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on the {month} invoice'**
+  String transactionsInvoiceEmptyTitle(String month);
+
   /// Title of an expense or income without description whose category is gone.
   ///
   /// In en, this message translates to:
@@ -3242,6 +3380,1542 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{scope, select, this{Only this one} future{This one and the next} all{All of them} other{Only this one}}'**
   String transactionScope(String scope);
+
+  /// Navigation entry of the recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get navRecurrences;
+
+  /// Title of the recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurrencesTitle;
+
+  /// Description under the recurring transactions page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, salary, subscriptions: what repeats is recorded by itself on its day.'**
+  String get recurrencesDescription;
+
+  /// Button that opens the form of a new recurring transaction, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring'**
+  String get recurrencesNew;
+
+  /// Title of the empty recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing repeats yet'**
+  String get recurrencesEmptyTitle;
+
+  /// Message of the empty recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a transaction that repeats, such as the rent or the salary, and each one is recorded on its day.'**
+  String get recurrencesEmptyMessage;
+
+  /// Notice when the recurring transactions cap is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit of {max} recurring transactions, ended ones included. Delete one to create another.'**
+  String recurrencesLimitReached(int max);
+
+  /// Error title of the recurring transactions page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the recurring transactions'**
+  String get recurrencesLoadError;
+
+  /// Heading of the active recurring transactions of one type.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, expense{Expenses} income{Income} transfer{Transfers} other{Others}}'**
+  String recurrencesSection(String kind);
+
+  /// Heading of the recurring transactions that ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get recurrencesEndedSection;
+
+  /// Label of the monthly total of the active recurring expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring expenses'**
+  String get recurrencesTotalsExpense;
+
+  /// Label of the monthly total of the active recurring income.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring income'**
+  String get recurrencesTotalsIncome;
+
+  /// A monthly average amount (weekly ones count about 4.35 times, yearly ones a twelfth).
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String recurrencesPerMonth(String amount);
+
+  /// Screen reader form of a monthly average amount.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a month'**
+  String recurrencesPerMonthSemantics(String amount);
+
+  /// Note under the monthly totals of recurring transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly average of the active ones.'**
+  String get recurrencesTotalsHint;
+
+  /// Heading of the occurrences the recurring transactions will record soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {days} days'**
+  String recurrencesUpcomingTitle(int days);
+
+  /// Shown when no occurrence comes soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled in the next {days} days.'**
+  String recurrencesUpcomingEmpty(int days);
+
+  /// Button that shows every upcoming occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String recurrencesUpcomingShowAll(int count);
+
+  /// Badge of an occurrence a recurring transaction will record (not recorded yet).
+  ///
+  /// In en, this message translates to:
+  /// **'Projected'**
+  String get recurrencesProjected;
+
+  /// The day of a recurring transaction's next occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String recurrencesNext(String date);
+
+  /// A recurring transaction that records nothing else.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get recurrencesEnded;
+
+  /// The last day of a recurring transaction that ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String recurrencesEndedOn(String date);
+
+  /// Name of a recurring transfer without a description.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to {account}'**
+  String recurrenceTransferTitle(String account);
+
+  /// How often a daily rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String recurrenceEveryDay(int count);
+
+  /// How often a weekly rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every week} other{Every {count} weeks}}'**
+  String recurrenceEveryWeek(int count);
+
+  /// How often a monthly rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every month} other{Every {count} months}}'**
+  String recurrenceEveryMonth(int count);
+
+  /// How often a yearly rule repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every year} other{Every {count} years}}'**
+  String recurrenceEveryYear(int count);
+
+  /// The day of the month a monthly rule falls on, after the frequency (Every month · day 10).
+  ///
+  /// In en, this message translates to:
+  /// **'day {day}'**
+  String recurrenceOnDay(int day);
+
+  /// A frequency option of the recurrence form.
+  ///
+  /// In en, this message translates to:
+  /// **'{frequency, select, daily{Daily} weekly{Weekly} monthly{Monthly} yearly{Yearly} other{Other}}'**
+  String recurrenceFrequency(String frequency);
+
+  /// Unit after the interval field of a daily rule (Every 2 days).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String recurrenceUnitDays(int count);
+
+  /// Unit after the interval field of a weekly rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{week} other{weeks}}'**
+  String recurrenceUnitWeeks(int count);
+
+  /// Unit after the interval field of a monthly rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{month} other{months}}'**
+  String recurrenceUnitMonths(int count);
+
+  /// Unit after the interval field of a yearly rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{year} other{years}}'**
+  String recurrenceUnitYears(int count);
+
+  /// Button that opens the form of a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get recurrenceEdit;
+
+  /// Button that ends a recurring transaction today.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get recurrenceStop;
+
+  /// Title of the dialog before ending a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'End this recurring transaction?'**
+  String get recurrenceStopTitle;
+
+  /// Message of the dialog before ending a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new is recorded from tomorrow on; what\'s already recorded stays. You can start it again by editing its end.'**
+  String get recurrenceStopMessage;
+
+  /// Toast after a recurring transaction is ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction ended'**
+  String get recurrenceStoppedToast;
+
+  /// Button that deletes a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get recurrenceDelete;
+
+  /// Title of the dialog before deleting a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recurring transaction?'**
+  String get recurrenceDeleteTitle;
+
+  /// Message of the dialog before deleting a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves your list and records nothing else. The transactions it already recorded stay.'**
+  String get recurrenceDeleteMessage;
+
+  /// Toast after a recurring transaction is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction deleted'**
+  String get recurrenceDeletedToast;
+
+  /// Toast title when ending or deleting a recurring transaction fails; the reason follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the recurring transaction'**
+  String get recurrenceActionFailed;
+
+  /// Toast after a recurring transaction is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction added'**
+  String get recurrenceCreatedToast;
+
+  /// Toast after a recurring transaction's changes are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction saved'**
+  String get recurrenceSavedToast;
+
+  /// Label of a recurring transaction's rule on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get recurrenceDetailRule;
+
+  /// Label of a recurring transaction's first day on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get recurrenceDetailStart;
+
+  /// Label of a recurring transaction's last day on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get recurrenceDetailEnd;
+
+  /// A recurring transaction with no last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get recurrenceDetailNoEnd;
+
+  /// Label of a recurring transaction's next occurrence on its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get recurrenceDetailNext;
+
+  /// Heading of the next days a recurring transaction will record.
+  ///
+  /// In en, this message translates to:
+  /// **'Next occurrences'**
+  String get recurrenceDetailUpcoming;
+
+  /// Shown when a recurring transaction records nothing in the coming year.
+  ///
+  /// In en, this message translates to:
+  /// **'No occurrence in the next year.'**
+  String get recurrenceDetailUpcomingEmpty;
+
+  /// Heading of the transactions a recurring transaction recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Already recorded'**
+  String get recurrenceDetailCreated;
+
+  /// Shown when a recurring transaction recorded nothing yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet.'**
+  String get recurrenceDetailCreatedEmpty;
+
+  /// Title when the recurring transaction of a page no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transaction not found'**
+  String get recurrenceNotFoundTitle;
+
+  /// Message when the recurring transaction of a page no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get recurrenceNotFoundMessage;
+
+  /// Switch of the new transaction form that makes it a recurring one.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get transactionFormRepeat;
+
+  /// Under the repeat switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by itself on each day of the rule.'**
+  String get transactionFormRepeatHint;
+
+  /// Label of the first day of a new recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on'**
+  String get transactionFormStartsOn;
+
+  /// Label of the day of a recurring transaction's next occurrence while it is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Next occurrence'**
+  String get transactionFormNextOccurrence;
+
+  /// Label of the frequency of a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get transactionFormFrequency;
+
+  /// Label of the interval of a recurring transaction (every 2 months).
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get transactionFormEvery;
+
+  /// Label of how a recurring transaction ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get transactionFormEnds;
+
+  /// An option of how a recurring transaction ends.
+  ///
+  /// In en, this message translates to:
+  /// **'{end, select, never{Never} onDay{On a day} afterCount{After a number of times} other{Never}}'**
+  String transactionFormEnd(String end);
+
+  /// Label of the last day a recurring transaction may record on.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get transactionFormEndDate;
+
+  /// Label of how many times a recurring transaction records before it ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of times'**
+  String get transactionFormCount;
+
+  /// Error when a recurring transaction ends before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day can\'t come before the start.'**
+  String get transactionFormEndBeforeStart;
+
+  /// The next days a rule gives, as a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {dates}'**
+  String transactionFormRulePreview(String dates);
+
+  /// The last day a rule with an end gives (the preview ends the sentence).
+  ///
+  /// In en, this message translates to:
+  /// **'The last one on {date}'**
+  String transactionFormRuleLast(String date);
+
+  /// When a rule gives no day from the start shown.
+  ///
+  /// In en, this message translates to:
+  /// **'No occurrence is left with these choices.'**
+  String get transactionFormRuleNone;
+
+  /// Note of a monthly or yearly rule on a day past the 28th.
+  ///
+  /// In en, this message translates to:
+  /// **'In shorter months, on the last day.'**
+  String get transactionFormShortMonths;
+
+  /// Error when the next occurrence picked is not after the last one recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day after {date}, the last one recorded.'**
+  String transactionFormAfterLast(String date);
+
+  /// Banner of the recurring transaction form while editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes reach the next occurrences; the ones already recorded stay as they are.'**
+  String get transactionFormRecurrenceHint;
+
+  /// Banner of the form of a recurring transaction that ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This recurring transaction ended. Pick a later last day, or Never, to start it again.'**
+  String get transactionFormRecurrenceEnded;
+
+  /// Title of the form of a recurring transaction being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring'**
+  String get transactionFormEditRecurrence;
+
+  /// Button that creates a recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring'**
+  String get transactionFormCreateRecurrence;
+
+  /// Link from an occurrence's form to its recurring transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'See recurring'**
+  String get transactionFormSeeRecurrence;
+
+  /// Navigation label of the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get navBudgets;
+
+  /// Title of the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgetsTitle;
+
+  /// Description under the budgets page title.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly limit for each expense category, with a warning before it runs out.'**
+  String get budgetsDescription;
+
+  /// Button that opens the form of a new budget, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New budget'**
+  String get budgetsNew;
+
+  /// What an edit of the current month's budgets reaches: each month gets a copy of the previous month's budgets when it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to this month and the next ones.'**
+  String get budgetsScopeCurrent;
+
+  /// What an edit of a past month's budgets reaches: that month alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to {month} only.'**
+  String budgetsScopePast(String month);
+
+  /// Notice on a future month, which shows the current month's budgets read-only. {month} is the current month.
+  ///
+  /// In en, this message translates to:
+  /// **'A projection: {month}\'s budgets are copied here when this month starts.'**
+  String budgetsScopeProjected(String month);
+
+  /// Title of the empty state of a month without budgets.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets in {month}'**
+  String budgetsEmptyTitle(String month);
+
+  /// Message of the empty state of a month without budgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit for a category and see how much of it the month\'s expenses take.'**
+  String get budgetsEmptyMessage;
+
+  /// Title of the empty state of a future month when the current month has no budgets to copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to copy yet'**
+  String get budgetsEmptyProjectedTitle;
+
+  /// Message of the empty state of a future month. {month} is the current month.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets created in {month} carry over to the next months.'**
+  String budgetsEmptyProjectedMessage(String month);
+
+  /// Why there is no New budget button: each category takes one budget per month.
+  ///
+  /// In en, this message translates to:
+  /// **'Every expense category has a budget this month.'**
+  String get budgetsAllBudgeted;
+
+  /// Title of the error state of the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your budgets'**
+  String get budgetsLoadError;
+
+  /// Read by screen readers while the budgets load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the budgets'**
+  String get budgetsLoading;
+
+  /// Heading of a month's budgets added up (one currency).
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get budgetsTotal;
+
+  /// A budget's expenses so far out of its limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetsSpentOf(String spent, String limit);
+
+  /// What a budget still allows this month.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetsRemaining(String amount);
+
+  /// How much a budget's expenses passed its limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over the limit'**
+  String budgetsOver(String amount);
+
+  /// Expenses the recurring entries will still add to a budget this month (not counted in its status).
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} projected'**
+  String budgetsScheduled(String amount);
+
+  /// Badge of a budget whose expenses reached its warning share.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the limit'**
+  String get budgetStatusWarning;
+
+  /// Badge of a budget whose expenses passed its limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the limit'**
+  String get budgetStatusExceeded;
+
+  /// Name shown for a budget whose category is not in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted category'**
+  String get budgetsCategoryGone;
+
+  /// Link in the budget form to the month's transactions of its category.
+  ///
+  /// In en, this message translates to:
+  /// **'See entries'**
+  String get budgetSeeTransactions;
+
+  /// Title of the budget form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get budgetFormEditTitle;
+
+  /// First sentence of the budget form's description: the month it is for.
+  ///
+  /// In en, this message translates to:
+  /// **'For {month}.'**
+  String budgetFormMonth(String month);
+
+  /// Label of the budget form's category field.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get budgetFormCategory;
+
+  /// Placeholder of the budget form's category field.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an expense category'**
+  String get budgetFormCategoryPlaceholder;
+
+  /// Label of the budget form's currency field.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get budgetFormCurrency;
+
+  /// Under the budget form's currency field: nothing is converted.
+  ///
+  /// In en, this message translates to:
+  /// **'Only expenses in this currency count.'**
+  String get budgetFormCurrencyHint;
+
+  /// Label of the budget form's limit field.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get budgetFormLimit;
+
+  /// Label of the budget form's warning share field.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn at'**
+  String get budgetFormWarnAt;
+
+  /// Under the budget form's warning share field.
+  ///
+  /// In en, this message translates to:
+  /// **'From this share of the limit the budget reads “Near the limit”, and one email goes out if budget alerts are on.'**
+  String get budgetFormWarnAtHint;
+
+  /// One choice of the warning share.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the limit'**
+  String budgetFormWarnAtOption(String percent);
+
+  /// Button that creates a budget (form and empty state).
+  ///
+  /// In en, this message translates to:
+  /// **'Create budget'**
+  String get budgetFormCreate;
+
+  /// Button that saves a budget's changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get budgetFormSave;
+
+  /// Button that deletes a budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete budget'**
+  String get budgetFormDelete;
+
+  /// Title of the question before a budget is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget?'**
+  String get budgetDeleteTitle;
+
+  /// Before deleting a budget of the current month.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves this month and the next ones. Its expenses stay.'**
+  String get budgetDeleteMessageCurrent;
+
+  /// Before deleting a budget of a past month.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves {month} only. Its expenses stay.'**
+  String budgetDeleteMessagePast(String month);
+
+  /// Confirms a budget's deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get budgetDeleteConfirm;
+
+  /// Toast after a budget is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget created'**
+  String get budgetCreatedToast;
+
+  /// Toast after a budget's changes are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget saved'**
+  String get budgetSavedToast;
+
+  /// Toast after a budget is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget deleted'**
+  String get budgetDeletedToast;
+
+  /// The server refused a second budget for a category in the same month.
+  ///
+  /// In en, this message translates to:
+  /// **'This category already has a budget this month. Change its limit instead.'**
+  String get budgetExists;
+
+  /// Toast when a budget was deleted elsewhere while its form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget no longer exists.'**
+  String get budgetGone;
+
+  /// Title of the dashboard section listing the budgets near or over their limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets on alert'**
+  String get dashboardBudgetsTitle;
+
+  /// Link from the dashboard's budgets section to the budgets page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashboardBudgetsSeeAll;
+
+  /// Navigation label of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get navInvestments;
+
+  /// Title of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get investmentsTitle;
+
+  /// Description under the investments page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your portfolio by type, with what you put in and what it returned.'**
+  String get investmentsDescription;
+
+  /// Button that opens the form of a new investment, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New investment'**
+  String get investmentsNew;
+
+  /// Error state of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your investments.'**
+  String get investmentsLoadError;
+
+  /// Empty state title of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'No investments yet'**
+  String get investmentsEmptyTitle;
+
+  /// Empty state message of the investments page.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a stock, a fund, a CDB or any other investment, then record its buys, sales, payouts and quotes.'**
+  String get investmentsEmptyMessage;
+
+  /// Shown when the portfolio holds the server's maximum of investments.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the limit of 200 investments. Delete one to add another.'**
+  String get investmentsLimitReached;
+
+  /// Label of what a portfolio or an investment is worth now.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get investmentsValue;
+
+  /// Label of everything put into an investment or portfolio (buys with their fees).
+  ///
+  /// In en, this message translates to:
+  /// **'Put in'**
+  String get investmentsContributed;
+
+  /// Label of the total return (gains, payouts, less fees), as an amount and a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Total return'**
+  String get investmentsReturn;
+
+  /// Label of the dividends and interest received.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get investmentsIncome;
+
+  /// Allocation legend entry gathering the smallest investment types.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get investmentsAllocationOthers;
+
+  /// Investment type: fixed income (CDB, bonds).
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed income'**
+  String get investmentTypeFixedIncome;
+
+  /// Investment type: stocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Stocks'**
+  String get investmentTypeStock;
+
+  /// Investment type: real estate investment funds (FIIs in Brazil).
+  ///
+  /// In en, this message translates to:
+  /// **'Real estate funds'**
+  String get investmentTypeRealEstateFund;
+
+  /// Investment type: exchange-traded funds.
+  ///
+  /// In en, this message translates to:
+  /// **'ETFs'**
+  String get investmentTypeEtf;
+
+  /// Investment type: crypto assets.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto'**
+  String get investmentTypeCrypto;
+
+  /// Investment type: investment funds.
+  ///
+  /// In en, this message translates to:
+  /// **'Funds'**
+  String get investmentTypeFund;
+
+  /// Investment type: private pension plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension'**
+  String get investmentTypePension;
+
+  /// Investment type: anything else.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get investmentTypeOther;
+
+  /// How an investment is tracked: quantities at a unit price.
+  ///
+  /// In en, this message translates to:
+  /// **'By units'**
+  String get investmentModeUnits;
+
+  /// How an investment is tracked: by its amount alone.
+  ///
+  /// In en, this message translates to:
+  /// **'By value'**
+  String get investmentModeValue;
+
+  /// Row detail of an investment whose units were all sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Position closed'**
+  String get investmentClosed;
+
+  /// Row detail: units held times the last quote.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String investmentUnitsAt(String quantity, String price);
+
+  /// Row detail: units held when there is no quote yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} units'**
+  String investmentUnits(String quantity);
+
+  /// Row detail of an investment tracked by value: the day of its last valuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Value as of {day}'**
+  String investmentValuedOn(String day);
+
+  /// Shown when an investment tracked by value has no valuation yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No valuation yet'**
+  String get investmentNoValuation;
+
+  /// Shown when an investment tracked by units has no quote yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No quote yet'**
+  String get investmentNoQuote;
+
+  /// Title of an investment page whose investment does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment not found'**
+  String get investmentNotFoundTitle;
+
+  /// Message of an investment page whose investment does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get investmentNotFoundMessage;
+
+  /// Button recording a quote of an investment tracked by units.
+  ///
+  /// In en, this message translates to:
+  /// **'Update quote'**
+  String get investmentUpdateQuote;
+
+  /// Button recording the current value of an investment tracked by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get investmentUpdateValue;
+
+  /// Button opening an investment's form.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get investmentEdit;
+
+  /// Label of the cost of what an investment still holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of holdings'**
+  String get investmentInvested;
+
+  /// Label of the units held.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get investmentQuantity;
+
+  /// Label of the average cost of a unit held.
+  ///
+  /// In en, this message translates to:
+  /// **'Average price'**
+  String get investmentAveragePrice;
+
+  /// Label of the last quote of an investment tracked by units.
+  ///
+  /// In en, this message translates to:
+  /// **'Last quote'**
+  String get investmentLastQuote;
+
+  /// The last quote and its day.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} on {day}'**
+  String investmentQuoteOn(String price, String day);
+
+  /// Label of the day of the last valuation of an investment tracked by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Last valuation'**
+  String get investmentLastValuation;
+
+  /// Label of the gain on what is still held.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrealized gain'**
+  String get investmentUnrealizedGain;
+
+  /// Label of the gain made on sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Realized gain'**
+  String get investmentRealizedGain;
+
+  /// Label of the fees paid on an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get investmentFees;
+
+  /// Title of the investment form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit investment'**
+  String get investmentFormEditTitle;
+
+  /// Description of the new investment form.
+  ///
+  /// In en, this message translates to:
+  /// **'Record its movements on its page once it is created.'**
+  String get investmentFormDescription;
+
+  /// Label of the investment's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get investmentFormName;
+
+  /// Placeholder of the investment's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Petrobras, CDB Banco X'**
+  String get investmentFormNamePlaceholder;
+
+  /// Label of the investment's type field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get investmentFormType;
+
+  /// Placeholder of the investment's type field.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a type'**
+  String get investmentFormTypePlaceholder;
+
+  /// Label of the choice between tracking by units and by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Track it'**
+  String get investmentFormMode;
+
+  /// Hint under the mode choice when tracking by units.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities at a unit price, as on a brokerage note.'**
+  String get investmentFormModeUnitsHint;
+
+  /// Hint under the mode choice when tracking by value.
+  ///
+  /// In en, this message translates to:
+  /// **'By the amount alone, as on a bank statement.'**
+  String get investmentFormModeValueHint;
+
+  /// Label of the investment's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get investmentFormCurrency;
+
+  /// Hint saying an investment's mode and currency are fixed after creation.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is tracked and its currency can’t change later.'**
+  String get investmentFormFixedHint;
+
+  /// Line of the edit form naming the fixed mode and currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode} · {currency}. The mode and currency can’t change once created.'**
+  String investmentFormFixed(String mode, String currency);
+
+  /// Label of the investment's ticker field.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticker (optional)'**
+  String get investmentFormTicker;
+
+  /// Placeholder of the ticker field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. PETR4'**
+  String get investmentFormTickerPlaceholder;
+
+  /// Hint under the ticker field.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters, digits, dots and hyphens.'**
+  String get investmentFormTickerHint;
+
+  /// Error of a ticker with other characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use letters, digits, dots and hyphens, starting with a letter or digit.'**
+  String get investmentTickerInvalid;
+
+  /// Label of the account an investment is grouped under.
+  ///
+  /// In en, this message translates to:
+  /// **'Account (optional)'**
+  String get investmentFormAccount;
+
+  /// Hint under the investment's account field.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for grouping: movements never change its balance.'**
+  String get investmentFormAccountHint;
+
+  /// Choice of no account for an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'No account'**
+  String get investmentFormNoAccount;
+
+  /// Error when the linked account has another currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an account in the investment’s currency.'**
+  String get investmentAccountCurrencyMismatch;
+
+  /// Submit button of the new investment form.
+  ///
+  /// In en, this message translates to:
+  /// **'Create investment'**
+  String get investmentFormCreate;
+
+  /// Submit button of the investment form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get investmentFormSave;
+
+  /// Button deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete investment'**
+  String get investmentFormDelete;
+
+  /// Title of the confirmation before deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this investment?'**
+  String get investmentDeleteTitle;
+
+  /// Message of the confirmation before deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'All its movements go too, and its payouts leave your income.'**
+  String get investmentDeleteMessage;
+
+  /// Confirm button of the investment deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get investmentDeleteConfirm;
+
+  /// Toast after creating an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment created.'**
+  String get investmentCreatedToast;
+
+  /// Toast after saving an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment saved.'**
+  String get investmentSavedToast;
+
+  /// Toast after deleting an investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment deleted.'**
+  String get investmentDeletedToast;
+
+  /// Toast when an investment was deleted elsewhere while its form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This investment no longer exists.'**
+  String get investmentGone;
+
+  /// Title of an investment's movements section.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements'**
+  String get movementsTitle;
+
+  /// Button opening the form of a new movement, and that form's title.
+  ///
+  /// In en, this message translates to:
+  /// **'New movement'**
+  String get movementsNew;
+
+  /// Label of the movements' type filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get movementsFilter;
+
+  /// Choice of every type in the movements filter.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get movementsFilterAll;
+
+  /// Empty text of an investment's movements.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements yet. Record a buy or a valuation to start.'**
+  String get movementsEmpty;
+
+  /// Empty text of an investment's movements with a type filter.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements of this type.'**
+  String get movementsEmptyFiltered;
+
+  /// Error state of an investment's movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the movements.'**
+  String get movementsLoadError;
+
+  /// Shown when a next page of movements failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load more movements.'**
+  String get movementsLoadMoreError;
+
+  /// Movement type: a buy or a deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get movementTypeBuy;
+
+  /// Movement type: a sale or a withdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get movementTypeSell;
+
+  /// Movement type: dividends or interest received.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout'**
+  String get movementTypeIncome;
+
+  /// Movement type: a fee charged.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get movementTypeFee;
+
+  /// Movement type: a valuation of an investment tracked by units (a quote).
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get movementTypeQuote;
+
+  /// Movement type: a valuation of an investment tracked by value.
+  ///
+  /// In en, this message translates to:
+  /// **'Valuation'**
+  String get movementTypeValuation;
+
+  /// A movement of a type this version does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get movementTypeUnknown;
+
+  /// Movement row detail: units traded times the unit price.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String movementUnitsAt(String quantity, String price);
+
+  /// Movement row detail: the fees of a trade.
+  ///
+  /// In en, this message translates to:
+  /// **'fees {amount}'**
+  String movementFees(String amount);
+
+  /// Hint of the buy movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'Money put in. It doesn’t leave any account.'**
+  String get movementHintBuy;
+
+  /// Hint of the sale movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'Money taken out, with the gain or loss it made.'**
+  String get movementHintSell;
+
+  /// Hint of the payout movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividends or interest: they count as income of the month.'**
+  String get movementHintIncome;
+
+  /// Hint of the fee movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'A custody or management fee, which lowers the return.'**
+  String get movementHintFee;
+
+  /// Hint of the quote movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of one unit that day: it updates the current value.'**
+  String get movementHintQuote;
+
+  /// Hint of the valuation movement type.
+  ///
+  /// In en, this message translates to:
+  /// **'What the statement shows that day: it updates the current value.'**
+  String get movementHintValuation;
+
+  /// Title of the movement form when editing; the type in lower case is not guaranteed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {type}'**
+  String movementFormEditTitle(String type);
+
+  /// Label of the movement type field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get movementFormType;
+
+  /// Label of the movement date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get movementFormDate;
+
+  /// Error of a movement dated after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick today or an earlier day.'**
+  String get movementFormDateFuture;
+
+  /// Label of the units traded.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get movementFormQuantity;
+
+  /// Hint under the quantity of a sale: the units held now.
+  ///
+  /// In en, this message translates to:
+  /// **'You hold {quantity}.'**
+  String movementFormHeld(String quantity);
+
+  /// Label of the price per unit of a trade.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price ({currency})'**
+  String movementFormUnitPrice(String currency);
+
+  /// Label of a quote's price per unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit quote ({currency})'**
+  String movementFormQuote(String currency);
+
+  /// Live total of a trade (quantity times unit price).
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {total}'**
+  String movementFormTotal(String total);
+
+  /// Live total of a trade and the total with its fees (added on a buy, taken on a sale).
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {total} · with fees: {net}'**
+  String movementFormTotalWithFees(String total, String net);
+
+  /// Shown before a trade's total can be computed.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the quantity and the unit price to see the total.'**
+  String get movementFormTotalPending;
+
+  /// Label of the amount of a buy in value mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount put in'**
+  String get movementFormAmountBuy;
+
+  /// Label of the amount of a sale in value mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount taken out'**
+  String get movementFormAmountSell;
+
+  /// Label of the amount of a payout.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received'**
+  String get movementFormAmountIncome;
+
+  /// Label of the amount of a fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee amount'**
+  String get movementFormAmountFee;
+
+  /// Label of the amount of a valuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get movementFormAmountValuation;
+
+  /// Hint under the amount of a valuation.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole position’s value that day, which may be zero.'**
+  String get movementFormValueHint;
+
+  /// Label of a trade's fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees (optional)'**
+  String get movementFormFees;
+
+  /// Hint under a trade's fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Brokerage and other costs of this trade.'**
+  String get movementFormFeesHint;
+
+  /// Label of a payout's category.
+  ///
+  /// In en, this message translates to:
+  /// **'Income category'**
+  String get movementFormCategory;
+
+  /// Hint under a payout's category.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts show in this category on the dashboard.'**
+  String get movementFormCategoryHint;
+
+  /// Placeholder of a payout's category.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category'**
+  String get movementFormCategoryPlaceholder;
+
+  /// Submit button of the new movement form.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get movementFormCreate;
+
+  /// Submit button of the movement form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get movementFormSave;
+
+  /// Button deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete movement'**
+  String get movementFormDelete;
+
+  /// Error of a sale of more units than held on its day.
+  ///
+  /// In en, this message translates to:
+  /// **'More than you held that day. You hold {quantity} now.'**
+  String movementExceedsPosition(String quantity);
+
+  /// Error of a sale of more units than held, when the units held are unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'More than you held that day.'**
+  String get movementExceedsPositionUnknown;
+
+  /// Alert when deleting or changing a movement would leave a later sale without enough units.
+  ///
+  /// In en, this message translates to:
+  /// **'A later sale would sell more than you hold. Change or delete that sale first.'**
+  String get movementDeleteUncovers;
+
+  /// Alert when an investment holds the server's maximum of movements.
+  ///
+  /// In en, this message translates to:
+  /// **'This investment reached the limit of 5,000 movements.'**
+  String get movementLimitReached;
+
+  /// Title of the confirmation before deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this movement?'**
+  String get movementDeleteTitle;
+
+  /// Message of the confirmation before deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'The position is recalculated without it.'**
+  String get movementDeleteMessage;
+
+  /// Confirm button of the movement deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get movementDeleteConfirm;
+
+  /// Toast after recording a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement recorded.'**
+  String get movementCreatedToast;
+
+  /// Toast after saving a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement saved.'**
+  String get movementSavedToast;
+
+  /// Toast after deleting a movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement deleted.'**
+  String get movementDeletedToast;
+
+  /// Toast when a movement or its investment was deleted elsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement no longer exists.'**
+  String get movementGone;
 }
 
 class _AppLocalizationsDelegate
