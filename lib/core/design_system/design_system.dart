@@ -27,6 +27,7 @@ export 'components/state_message.dart';
 export 'components/tap_target.dart';
 export 'components/tappable_row.dart';
 export 'components/transaction_tile.dart';
+export 'components/usage_bar.dart';
 export 'theme.dart';
 export 'tokens/breakpoints.dart';
 export 'tokens/colors.dart';

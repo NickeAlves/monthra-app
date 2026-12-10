@@ -47,6 +47,17 @@ class AccountsApi {
     );
   }
 
+  /// Account [id]'s balance at the end of [day] (`GET /accounts/{id}`
+  /// read as of that day, which may be past or future): what a statement
+  /// opens and closes with.
+  Future<int> balanceOn(String id, DateTime day) async {
+    final response = await _api.get<Map<String, Object?>>(
+      _path(id),
+      query: _asOf(day),
+    );
+    return _account(response.data).balance;
+  }
+
   /// Creates [draft]; `409 limit_reached` past the cap of accounts.
   Future<Account> create(AccountDraft draft, {DateTime? today}) async {
     final response = await _api.post<Map<String, Object?>>(

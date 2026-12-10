@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:monthra/core/dates/year_month.dart';
 
 import 'auth_fixtures.dart';
+import 'budget_store.dart';
 import 'fake_api.dart';
 import 'finance_fixtures.dart';
+import 'investment_store.dart';
+import 'recurrence_store.dart';
 import 'transaction_store.dart';
 
 /// The password [ProfileServer] accepts until it changes.
@@ -73,8 +76,12 @@ List<Map<String, Object?>> defaultSessions() => [
 /// deleted (one in [categoriesInUse] or [categoriesUsedByRecurrence] is
 /// refused unless `?reassignTo=` names another of its kind, which takes
 /// its records). The transactions live in [transactions] (a
-/// [TransactionStore], [demoTransactions] by default). Anything else is a
-/// `404`.
+/// [TransactionStore], [demoTransactions] by default), the recurrences in
+/// [recurrences] (a [RecurrenceStore], [demoRecurrences] by default), the
+/// budgets in [budgets] (a [BudgetStore], none by default; [demoBudgets]),
+/// the investments in [investments] (an [InvestmentStore], none by
+/// default; [demoPortfolio]).
+/// Anything else is a `404`.
 ///
 /// [hold] makes the next `PATCH` wait for a completer, [holdSummary] the
 /// next summary; [fail] answers the next request to a path with a given
@@ -93,6 +100,9 @@ final class ProfileServer {
     )?
     invoicesFor,
     this._transactions,
+    this._recurrences,
+    this._budgets,
+    this._portfolio,
   }) : me = me ?? meJson(),
        invoicesFor = invoicesFor ?? ((_, from, to) => demoInvoices(from, to)),
        sessions = sessions ?? defaultSessions(),
@@ -131,6 +141,42 @@ final class ProfileServer {
   late final TransactionStore transactions = TransactionStore(
     accounts: () => accounts,
     items: _transactions,
+  );
+
+  final List<Map<String, Object?>>? _recurrences;
+
+  /// The recurrence routes and what they keep; their occurrences go to
+  /// [transactions].
+  late final RecurrenceStore recurrences = RecurrenceStore(
+    accounts: () => accounts,
+    transactions: transactions,
+    items: _recurrences,
+  );
+
+  final List<Map<String, Object?>>? _budgets;
+
+  /// The budget routes and what they keep (none by default); their
+  /// figures come from [transactions] and [recurrences].
+  late final BudgetStore budgets = BudgetStore(
+    categories: () => categories,
+    transactions: transactions,
+    recurrences: recurrences,
+    items: _budgets,
+  );
+
+  final ({
+    List<Map<String, Object?>> investments,
+    List<Map<String, Object?>> movements,
+  })?
+  _portfolio;
+
+  /// The investment routes and what they keep (none by default;
+  /// [demoPortfolio]).
+  late final InvestmentStore investments = InvestmentStore(
+    accounts: () => accounts,
+    categories: () => categories,
+    investments: _portfolio?.investments,
+    movements: _portfolio?.movements,
   );
 
   /// How many accounts a person may hold (the server's cap is 100).
@@ -339,6 +385,8 @@ final class ProfileServer {
     if (usedByRecurrence.contains(id)) {
       return Reply.problem(409, 'used_by_recurrence');
     }
+    // Its investments stay, unlinked.
+    investments.unlinkAccount(id);
     accounts = [
       for (final a in accounts)
         if (a['id'] != id) a,
@@ -428,17 +476,38 @@ final class ProfileServer {
       for (final held in [categoriesInUse, categoriesUsedByRecurrence]) {
         if (held.remove(id)) held.add(target);
       }
+      investments.reassignCategory(id, target);
       reassigned.add('$id -> $target');
-    } else if (categoriesInUse.contains(id)) {
+    } else if (categoriesInUse.contains(id) || investments.usesCategory(id)) {
       return Reply.problem(409, 'category_in_use');
     } else if (categoriesUsedByRecurrence.contains(id)) {
       return Reply.problem(409, 'used_by_recurrence');
     }
+    // Its budgets go with it, in every month.
+    budgets.removeCategory(id);
     categories = [
       for (final c in categories)
         if (c['id'] != id) c,
     ];
     return const Reply(204);
+  }
+
+  /// Account [id] with its balance as of `?asOf`: the one it holds on
+  /// [testNow], moved by what [transactions] dated between that day and
+  /// `asOf` moved on it (so statements add up).
+  Reply _accountOn(String id, Map<String, String> query) {
+    final i = _index(id);
+    if (i < 0) return Reply.problem(404, 'not_found');
+    final account = accounts[i];
+    final today = civilDate(testNow);
+    final asOf = query['asOf'] ?? today;
+    final balance = account['balance']! as int;
+    return Reply.json({
+      ...account,
+      'balance': asOf.compareTo(today) >= 0
+          ? balance + transactions.movedOn(id, after: today, until: asOf)
+          : balance - transactions.movedOn(id, after: asOf, until: today),
+    });
   }
 
   Reply _invoices(String id, Map<String, String> query) {
@@ -540,6 +609,9 @@ final class ProfileServer {
         ? r.data! as Map<String, Object?>
         : const <String, Object?>{};
     if (await transactions.handle(r, body) case final reply?) return reply;
+    if (await recurrences.handle(r, body) case final reply?) return reply;
+    if (await budgets.handle(r, body) case final reply?) return reply;
+    if (await investments.handle(r, body) case final reply?) return reply;
     switch ((r.method, r.path)) {
       case ('GET', '/api/v1/auth/csrf'):
         return Reply.json({'csrfToken': 'csrf'});
@@ -589,6 +661,8 @@ final class ProfileServer {
           when path.startsWith('/api/v1/accounts/') &&
               path.endsWith('/invoices'):
         return _invoices(Uri.decodeComponent(path.split('/')[4]), r.query);
+      case ('GET', final path) when path.startsWith('/api/v1/accounts/'):
+        return _accountOn(Uri.decodeComponent(path.split('/').last), r.query);
       case ('PATCH', final path) when path.startsWith('/api/v1/accounts/'):
         return _updateAccount(Uri.decodeComponent(path.split('/').last), body);
       case ('DELETE', final path) when path.startsWith('/api/v1/accounts/'):

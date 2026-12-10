@@ -45,9 +45,13 @@ class InvoiceStatusBadge extends StatelessWidget {
 /// about (previous balance, charges, credits) and what is left to pay, or
 /// the credit the next invoice starts with.
 class InvoiceSummary extends StatelessWidget {
-  const new({required this.invoice, super.key});
+  const new({required this.invoice, this.scheduled = 0, super.key});
 
   final Invoice invoice;
+
+  /// What the recurrences will still charge to it: a note under the
+  /// total, which counts only what is recorded.
+  final int scheduled;
 
   @override
   Widget build(BuildContext context) {
@@ -118,6 +122,15 @@ class InvoiceSummary extends StatelessWidget {
           margin: EdgeInsets.symmetric(vertical: MonthraSpacing.x2),
         ),
         line(l10n.invoiceTotal, invoice.total, strong: true),
+        if (scheduled > 0)
+          Text(
+            l10n.invoiceScheduled(format.money(scheduled, currency)),
+            textAlign: TextAlign.end,
+            style: theme.textTheme.small.copyWith(
+              color: scheme.mutedForeground,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
         line(l10n.invoicePaid, -invoice.paid),
         const ShadSeparator.horizontal(
           margin: EdgeInsets.symmetric(vertical: MonthraSpacing.x2),

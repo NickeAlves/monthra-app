@@ -269,6 +269,29 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dashboardNothingScheduled => 'Nada mais previsto';
 
   @override
+  String get dashboardUpcomingTitle => 'Próximos lançamentos';
+
+  @override
+  String dashboardUpcomingDescription(int days) {
+    return 'Próximos $days dias';
+  }
+
+  @override
+  String dashboardUpcomingEmpty(int days) {
+    return 'Nada previsto nos próximos $days dias.';
+  }
+
+  @override
+  String get dashboardUpcomingSeeAll => 'Ver todos';
+
+  @override
+  String get dashboardUpcomingLoadError =>
+      'Não foi possível carregar os próximos lançamentos';
+
+  @override
+  String get dashboardUpcomingLoading => 'Carregando os próximos lançamentos';
+
+  @override
   String get dashboardByCategory => 'Por categoria';
 
   @override
@@ -1294,6 +1317,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get invoiceTotal => 'Total da fatura';
 
   @override
+  String invoiceScheduled(String amount) {
+    return '+ $amount previsto';
+  }
+
+  @override
   String get invoicePaid => 'Pago';
 
   @override
@@ -1301,6 +1329,51 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get invoiceCredit => 'Crédito para a próxima fatura';
+
+  @override
+  String get invoicePay => 'Pagar fatura';
+
+  @override
+  String get invoiceEntriesTitle => 'Lançamentos da fatura';
+
+  @override
+  String get invoiceEntriesEmptyTitle => 'Nenhum lançamento nesta fatura';
+
+  @override
+  String get invoiceEntriesEmptyMessage =>
+      'Compras, créditos e pagamentos desta fatura aparecem aqui.';
+
+  @override
+  String get accountStatementTitle => 'Extrato';
+
+  @override
+  String get accountStatementOpening => 'Saldo inicial';
+
+  @override
+  String get accountStatementClosing => 'Saldo final';
+
+  @override
+  String accountStatementDayBalance(String amount) {
+    return 'Saldo $amount';
+  }
+
+  @override
+  String accountStatementDayBalanceSemantics(String amount) {
+    return 'Saldo ao fim do dia: $amount';
+  }
+
+  @override
+  String get accountStatementEmptyMessage =>
+      'As transações desta conta no mês aparecem aqui.';
+
+  @override
+  String get accountStatementSeeAll => 'Ver em Transações';
+
+  @override
+  String get accountStatementLoading => 'Carregando o extrato';
+
+  @override
+  String get accountStatementLoadError => 'Não foi possível carregar o extrato';
 
   @override
   String get navCategories => 'Categorias';
@@ -1781,6 +1854,21 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String transactionsSent(String amount) {
+    return '$amount enviados';
+  }
+
+  @override
+  String transactionsInvoiceChip(String month) {
+    return 'Fatura $month';
+  }
+
+  @override
+  String transactionsInvoiceEmptyTitle(String month) {
+    return 'Nada na fatura de $month';
+  }
+
+  @override
   String get transactionsUncategorized => 'Sem categoria';
 
   @override
@@ -1977,4 +2065,984 @@ class AppLocalizationsPt extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get navRecurrences => 'Recorrências';
+
+  @override
+  String get recurrencesTitle => 'Recorrências';
+
+  @override
+  String get recurrencesDescription =>
+      'Aluguel, salário, assinaturas: o que se repete é lançado sozinho no dia.';
+
+  @override
+  String get recurrencesNew => 'Nova recorrência';
+
+  @override
+  String get recurrencesEmptyTitle => 'Nenhuma recorrência';
+
+  @override
+  String get recurrencesEmptyMessage =>
+      'Adicione uma transação que se repete, como o aluguel ou o salário, e cada uma é lançada no dia dela.';
+
+  @override
+  String recurrencesLimitReached(int max) {
+    return 'Você chegou ao limite de $max recorrências, contando as encerradas. Exclua uma para criar outra.';
+  }
+
+  @override
+  String get recurrencesLoadError =>
+      'Não foi possível carregar as recorrências';
+
+  @override
+  String recurrencesSection(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'expense': 'Despesas',
+      'income': 'Receitas',
+      'transfer': 'Transferências',
+      'other': 'Outras',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrencesEndedSection => 'Encerradas';
+
+  @override
+  String get recurrencesTotalsExpense => 'Despesas recorrentes';
+
+  @override
+  String get recurrencesTotalsIncome => 'Receitas recorrentes';
+
+  @override
+  String recurrencesPerMonth(String amount) {
+    return '$amount por mês';
+  }
+
+  @override
+  String recurrencesPerMonthSemantics(String amount) {
+    return 'Cerca de $amount por mês';
+  }
+
+  @override
+  String get recurrencesTotalsHint => 'Média mensal das ativas.';
+
+  @override
+  String recurrencesUpcomingTitle(int days) {
+    return 'Próximos $days dias';
+  }
+
+  @override
+  String recurrencesUpcomingEmpty(int days) {
+    return 'Nada previsto nos próximos $days dias.';
+  }
+
+  @override
+  String recurrencesUpcomingShowAll(int count) {
+    return 'Mostrar todas ($count)';
+  }
+
+  @override
+  String get recurrencesProjected => 'Prevista';
+
+  @override
+  String recurrencesNext(String date) {
+    return 'Próxima: $date';
+  }
+
+  @override
+  String get recurrencesEnded => 'Encerrada';
+
+  @override
+  String recurrencesEndedOn(String date) {
+    return 'Encerrada em $date';
+  }
+
+  @override
+  String recurrenceTransferTitle(String account) {
+    return 'Transferência para $account';
+  }
+
+  @override
+  String recurrenceEveryDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count dias',
+      one: 'Todo dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceEveryWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count semanas',
+      one: 'Toda semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceEveryMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count meses',
+      one: 'Todo mês',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceEveryYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A cada $count anos',
+      one: 'Todo ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceOnDay(int day) {
+    return 'dia $day';
+  }
+
+  @override
+  String recurrenceFrequency(String frequency) {
+    String _temp0 = intl.Intl.selectLogic(frequency, {
+      'daily': 'Diária',
+      'weekly': 'Semanal',
+      'monthly': 'Mensal',
+      'yearly': 'Anual',
+      'other': 'Outra',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dias',
+      one: 'dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'semanas',
+      one: 'semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'meses',
+      one: 'mês',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'anos',
+      one: 'ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceEdit => 'Editar';
+
+  @override
+  String get recurrenceStop => 'Encerrar';
+
+  @override
+  String get recurrenceStopTitle => 'Encerrar esta recorrência?';
+
+  @override
+  String get recurrenceStopMessage =>
+      'Nada novo é lançado a partir de amanhã; o que já foi lançado fica. Dá para retomá-la editando o fim.';
+
+  @override
+  String get recurrenceStoppedToast => 'Recorrência encerrada';
+
+  @override
+  String get recurrenceDelete => 'Excluir';
+
+  @override
+  String get recurrenceDeleteTitle => 'Excluir esta recorrência?';
+
+  @override
+  String get recurrenceDeleteMessage =>
+      'Ela sai da sua lista e não lança mais nada. As transações que já lançou ficam.';
+
+  @override
+  String get recurrenceDeletedToast => 'Recorrência excluída';
+
+  @override
+  String get recurrenceActionFailed => 'Não foi possível alterar a recorrência';
+
+  @override
+  String get recurrenceCreatedToast => 'Recorrência criada';
+
+  @override
+  String get recurrenceSavedToast => 'Recorrência salva';
+
+  @override
+  String get recurrenceDetailRule => 'Repete';
+
+  @override
+  String get recurrenceDetailStart => 'Início';
+
+  @override
+  String get recurrenceDetailEnd => 'Fim';
+
+  @override
+  String get recurrenceDetailNoEnd => 'Sem fim';
+
+  @override
+  String get recurrenceDetailNext => 'Próxima';
+
+  @override
+  String get recurrenceDetailUpcoming => 'Próximas ocorrências';
+
+  @override
+  String get recurrenceDetailUpcomingEmpty =>
+      'Nenhuma ocorrência no próximo ano.';
+
+  @override
+  String get recurrenceDetailCreated => 'Já lançadas';
+
+  @override
+  String get recurrenceDetailCreatedEmpty => 'Nada lançado ainda.';
+
+  @override
+  String get recurrenceNotFoundTitle => 'Recorrência não encontrada';
+
+  @override
+  String get recurrenceNotFoundMessage => 'Ela pode ter sido excluída.';
+
+  @override
+  String get transactionFormRepeat => 'Repetir';
+
+  @override
+  String get transactionFormRepeatHint =>
+      'Lançada sozinha em cada dia da regra.';
+
+  @override
+  String get transactionFormStartsOn => 'Começa em';
+
+  @override
+  String get transactionFormNextOccurrence => 'Próxima ocorrência';
+
+  @override
+  String get transactionFormFrequency => 'Frequência';
+
+  @override
+  String get transactionFormEvery => 'A cada';
+
+  @override
+  String get transactionFormEnds => 'Termina';
+
+  @override
+  String transactionFormEnd(String end) {
+    String _temp0 = intl.Intl.selectLogic(end, {
+      'never': 'Nunca',
+      'onDay': 'Em uma data',
+      'afterCount': 'Após um número de vezes',
+      'other': 'Nunca',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get transactionFormEndDate => 'Último dia';
+
+  @override
+  String get transactionFormCount => 'Número de vezes';
+
+  @override
+  String get transactionFormEndBeforeStart =>
+      'O último dia não pode vir antes do início.';
+
+  @override
+  String transactionFormRulePreview(String dates) {
+    return 'Próximas: $dates';
+  }
+
+  @override
+  String transactionFormRuleLast(String date) {
+    return 'A última em $date';
+  }
+
+  @override
+  String get transactionFormRuleNone =>
+      'Nenhuma ocorrência sobra com essas escolhas.';
+
+  @override
+  String get transactionFormShortMonths =>
+      'Nos meses mais curtos, no último dia.';
+
+  @override
+  String transactionFormAfterLast(String date) {
+    return 'Escolha um dia depois de $date, a última lançada.';
+  }
+
+  @override
+  String get transactionFormRecurrenceHint =>
+      'As mudanças valem para as próximas ocorrências; as já lançadas ficam como estão.';
+
+  @override
+  String get transactionFormRecurrenceEnded =>
+      'Esta recorrência foi encerrada. Escolha um último dia mais tarde, ou Nunca, para retomá-la.';
+
+  @override
+  String get transactionFormEditRecurrence => 'Editar recorrência';
+
+  @override
+  String get transactionFormCreateRecurrence => 'Adicionar recorrência';
+
+  @override
+  String get transactionFormSeeRecurrence => 'Ver recorrência';
+
+  @override
+  String get navBudgets => 'Orçamentos';
+
+  @override
+  String get budgetsTitle => 'Orçamentos';
+
+  @override
+  String get budgetsDescription =>
+      'Um limite por mês para cada categoria de despesa, com um aviso antes de ele acabar.';
+
+  @override
+  String get budgetsNew => 'Novo orçamento';
+
+  @override
+  String get budgetsScopeCurrent =>
+      'Mudanças valem para este mês e os próximos.';
+
+  @override
+  String budgetsScopePast(String month) {
+    return 'Mudanças valem só para $month.';
+  }
+
+  @override
+  String budgetsScopeProjected(String month) {
+    return 'Projeção: os orçamentos de $month são copiados quando este mês começar.';
+  }
+
+  @override
+  String budgetsEmptyTitle(String month) {
+    return 'Nenhum orçamento em $month';
+  }
+
+  @override
+  String get budgetsEmptyMessage =>
+      'Defina um limite para uma categoria e veja quanto as despesas do mês já usaram dele.';
+
+  @override
+  String get budgetsEmptyProjectedTitle => 'Nada para copiar ainda';
+
+  @override
+  String budgetsEmptyProjectedMessage(String month) {
+    return 'Os orçamentos criados em $month seguem para os próximos meses.';
+  }
+
+  @override
+  String get budgetsAllBudgeted =>
+      'Toda categoria de despesa já tem orçamento neste mês.';
+
+  @override
+  String get budgetsLoadError => 'Não foi possível carregar seus orçamentos';
+
+  @override
+  String get budgetsLoading => 'Carregando os orçamentos';
+
+  @override
+  String get budgetsTotal => 'Total';
+
+  @override
+  String budgetsSpentOf(String spent, String limit) {
+    return '$spent de $limit';
+  }
+
+  @override
+  String budgetsRemaining(String amount) {
+    return '$amount restantes';
+  }
+
+  @override
+  String budgetsOver(String amount) {
+    return '$amount acima do limite';
+  }
+
+  @override
+  String budgetsScheduled(String amount) {
+    return '+ $amount previsto';
+  }
+
+  @override
+  String get budgetStatusWarning => 'Perto do limite';
+
+  @override
+  String get budgetStatusExceeded => 'Acima do limite';
+
+  @override
+  String get budgetsCategoryGone => 'Categoria excluída';
+
+  @override
+  String get budgetSeeTransactions => 'Ver lançamentos';
+
+  @override
+  String get budgetFormEditTitle => 'Editar orçamento';
+
+  @override
+  String budgetFormMonth(String month) {
+    return 'Para $month.';
+  }
+
+  @override
+  String get budgetFormCategory => 'Categoria';
+
+  @override
+  String get budgetFormCategoryPlaceholder =>
+      'Escolha uma categoria de despesa';
+
+  @override
+  String get budgetFormCurrency => 'Moeda';
+
+  @override
+  String get budgetFormCurrencyHint => 'Só contam as despesas nessa moeda.';
+
+  @override
+  String get budgetFormLimit => 'Limite do mês';
+
+  @override
+  String get budgetFormWarnAt => 'Avisar em';
+
+  @override
+  String get budgetFormWarnAtHint =>
+      'A partir dessa parte do limite o orçamento fica “Perto do limite”, e sai um e-mail se os alertas de orçamento estiverem ligados.';
+
+  @override
+  String budgetFormWarnAtOption(String percent) {
+    return '$percent do limite';
+  }
+
+  @override
+  String get budgetFormCreate => 'Criar orçamento';
+
+  @override
+  String get budgetFormSave => 'Salvar';
+
+  @override
+  String get budgetFormDelete => 'Excluir orçamento';
+
+  @override
+  String get budgetDeleteTitle => 'Excluir este orçamento?';
+
+  @override
+  String get budgetDeleteMessageCurrent =>
+      'Ele sai deste mês e dos próximos. As despesas continuam.';
+
+  @override
+  String budgetDeleteMessagePast(String month) {
+    return 'Ele sai só de $month. As despesas continuam.';
+  }
+
+  @override
+  String get budgetDeleteConfirm => 'Excluir';
+
+  @override
+  String get budgetCreatedToast => 'Orçamento criado';
+
+  @override
+  String get budgetSavedToast => 'Orçamento salvo';
+
+  @override
+  String get budgetDeletedToast => 'Orçamento excluído';
+
+  @override
+  String get budgetExists =>
+      'Essa categoria já tem orçamento neste mês. Mude o limite dele.';
+
+  @override
+  String get budgetGone => 'Esse orçamento não existe mais.';
+
+  @override
+  String get dashboardBudgetsTitle => 'Orçamentos em alerta';
+
+  @override
+  String get dashboardBudgetsSeeAll => 'Ver todos';
+
+  @override
+  String get navInvestments => 'Investimentos';
+
+  @override
+  String get investmentsTitle => 'Investimentos';
+
+  @override
+  String get investmentsDescription =>
+      'Sua carteira por tipo, com quanto você aplicou e quanto rendeu.';
+
+  @override
+  String get investmentsNew => 'Novo investimento';
+
+  @override
+  String get investmentsLoadError =>
+      'Não foi possível carregar seus investimentos.';
+
+  @override
+  String get investmentsEmptyTitle => 'Nenhum investimento ainda';
+
+  @override
+  String get investmentsEmptyMessage =>
+      'Adicione uma ação, um fundo, um CDB ou outro investimento e registre compras, vendas, proventos e cotações.';
+
+  @override
+  String get investmentsLimitReached =>
+      'Você chegou ao limite de 200 investimentos. Exclua um para adicionar outro.';
+
+  @override
+  String get investmentsValue => 'Valor atual';
+
+  @override
+  String get investmentsContributed => 'Total aplicado';
+
+  @override
+  String get investmentsReturn => 'Rentabilidade';
+
+  @override
+  String get investmentsIncome => 'Proventos';
+
+  @override
+  String get investmentsAllocationOthers => 'Outros';
+
+  @override
+  String get investmentTypeFixedIncome => 'Renda fixa';
+
+  @override
+  String get investmentTypeStock => 'Ações';
+
+  @override
+  String get investmentTypeRealEstateFund => 'FIIs';
+
+  @override
+  String get investmentTypeEtf => 'ETFs';
+
+  @override
+  String get investmentTypeCrypto => 'Cripto';
+
+  @override
+  String get investmentTypeFund => 'Fundos';
+
+  @override
+  String get investmentTypePension => 'Previdência';
+
+  @override
+  String get investmentTypeOther => 'Outros';
+
+  @override
+  String get investmentModeUnits => 'Por cotas';
+
+  @override
+  String get investmentModeValue => 'Por valor';
+
+  @override
+  String get investmentClosed => 'Posição encerrada';
+
+  @override
+  String investmentUnitsAt(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String investmentUnits(String quantity) {
+    return '$quantity cotas';
+  }
+
+  @override
+  String investmentValuedOn(String day) {
+    return 'Valor de $day';
+  }
+
+  @override
+  String get investmentNoValuation => 'Sem avaliação ainda';
+
+  @override
+  String get investmentNoQuote => 'Sem cotação ainda';
+
+  @override
+  String get investmentNotFoundTitle => 'Investimento não encontrado';
+
+  @override
+  String get investmentNotFoundMessage => 'Ele pode ter sido excluído.';
+
+  @override
+  String get investmentUpdateQuote => 'Atualizar cotação';
+
+  @override
+  String get investmentUpdateValue => 'Atualizar valor';
+
+  @override
+  String get investmentEdit => 'Editar';
+
+  @override
+  String get investmentInvested => 'Custo da posição';
+
+  @override
+  String get investmentQuantity => 'Cotas';
+
+  @override
+  String get investmentAveragePrice => 'Preço médio';
+
+  @override
+  String get investmentLastQuote => 'Última cotação';
+
+  @override
+  String investmentQuoteOn(String price, String day) {
+    return '$price em $day';
+  }
+
+  @override
+  String get investmentLastValuation => 'Última avaliação';
+
+  @override
+  String get investmentUnrealizedGain => 'Ganho não realizado';
+
+  @override
+  String get investmentRealizedGain => 'Ganho realizado';
+
+  @override
+  String get investmentFees => 'Taxas';
+
+  @override
+  String get investmentFormEditTitle => 'Editar investimento';
+
+  @override
+  String get investmentFormDescription =>
+      'Depois de criar, registre as movimentações na página dele.';
+
+  @override
+  String get investmentFormName => 'Nome';
+
+  @override
+  String get investmentFormNamePlaceholder => 'ex.: Petrobras, CDB Banco X';
+
+  @override
+  String get investmentFormType => 'Tipo';
+
+  @override
+  String get investmentFormTypePlaceholder => 'Escolha um tipo';
+
+  @override
+  String get investmentFormMode => 'Acompanhar';
+
+  @override
+  String get investmentFormModeUnitsHint =>
+      'Quantidades a um preço unitário, como na nota de corretagem.';
+
+  @override
+  String get investmentFormModeValueHint =>
+      'Só pelo valor, como no extrato do banco.';
+
+  @override
+  String get investmentFormCurrency => 'Moeda';
+
+  @override
+  String get investmentFormFixedHint =>
+      'O modo de acompanhar e a moeda não mudam depois.';
+
+  @override
+  String investmentFormFixed(String mode, String currency) {
+    return '$mode · $currency. O modo e a moeda não mudam depois de criado.';
+  }
+
+  @override
+  String get investmentFormTicker => 'Código (opcional)';
+
+  @override
+  String get investmentFormTickerPlaceholder => 'ex.: PETR4';
+
+  @override
+  String get investmentFormTickerHint => 'Letras, números, pontos e hífens.';
+
+  @override
+  String get investmentTickerInvalid =>
+      'Use letras, números, pontos e hífens, começando por letra ou número.';
+
+  @override
+  String get investmentFormAccount => 'Conta (opcional)';
+
+  @override
+  String get investmentFormAccountHint =>
+      'Só para agrupar: as movimentações não mudam o saldo dela.';
+
+  @override
+  String get investmentFormNoAccount => 'Nenhuma conta';
+
+  @override
+  String get investmentAccountCurrencyMismatch =>
+      'Escolha uma conta na moeda do investimento.';
+
+  @override
+  String get investmentFormCreate => 'Criar investimento';
+
+  @override
+  String get investmentFormSave => 'Salvar';
+
+  @override
+  String get investmentFormDelete => 'Excluir investimento';
+
+  @override
+  String get investmentDeleteTitle => 'Excluir este investimento?';
+
+  @override
+  String get investmentDeleteMessage =>
+      'Todas as movimentações vão junto, e os proventos saem das suas receitas.';
+
+  @override
+  String get investmentDeleteConfirm => 'Excluir';
+
+  @override
+  String get investmentCreatedToast => 'Investimento criado.';
+
+  @override
+  String get investmentSavedToast => 'Investimento salvo.';
+
+  @override
+  String get investmentDeletedToast => 'Investimento excluído.';
+
+  @override
+  String get investmentGone => 'Esse investimento não existe mais.';
+
+  @override
+  String get movementsTitle => 'Movimentações';
+
+  @override
+  String get movementsNew => 'Nova movimentação';
+
+  @override
+  String get movementsFilter => 'Tipo';
+
+  @override
+  String get movementsFilterAll => 'Todos os tipos';
+
+  @override
+  String get movementsEmpty =>
+      'Nenhuma movimentação ainda. Registre uma compra ou uma avaliação para começar.';
+
+  @override
+  String get movementsEmptyFiltered => 'Nenhuma movimentação desse tipo.';
+
+  @override
+  String get movementsLoadError =>
+      'Não foi possível carregar as movimentações.';
+
+  @override
+  String get movementsLoadMoreError =>
+      'Não foi possível carregar mais movimentações.';
+
+  @override
+  String get movementTypeBuy => 'Compra';
+
+  @override
+  String get movementTypeSell => 'Venda';
+
+  @override
+  String get movementTypeIncome => 'Provento';
+
+  @override
+  String get movementTypeFee => 'Taxa';
+
+  @override
+  String get movementTypeQuote => 'Cotação';
+
+  @override
+  String get movementTypeValuation => 'Avaliação';
+
+  @override
+  String get movementTypeUnknown => 'Movimentação';
+
+  @override
+  String movementUnitsAt(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String movementFees(String amount) {
+    return 'taxas $amount';
+  }
+
+  @override
+  String get movementHintBuy => 'Dinheiro aplicado. Não sai de nenhuma conta.';
+
+  @override
+  String get movementHintSell =>
+      'Dinheiro resgatado, com o ganho ou a perda que deu.';
+
+  @override
+  String get movementHintIncome =>
+      'Dividendos ou juros: entram como receita do mês.';
+
+  @override
+  String get movementHintFee =>
+      'Uma taxa de custódia ou administração, que reduz a rentabilidade.';
+
+  @override
+  String get movementHintQuote =>
+      'O preço de uma cota nesse dia: atualiza o valor atual.';
+
+  @override
+  String get movementHintValuation =>
+      'O valor do extrato nesse dia: atualiza o valor atual.';
+
+  @override
+  String movementFormEditTitle(String type) {
+    return 'Editar $type';
+  }
+
+  @override
+  String get movementFormType => 'Tipo';
+
+  @override
+  String get movementFormDate => 'Data';
+
+  @override
+  String get movementFormDateFuture => 'Escolha hoje ou um dia anterior.';
+
+  @override
+  String get movementFormQuantity => 'Quantidade';
+
+  @override
+  String movementFormHeld(String quantity) {
+    return 'Você tem $quantity.';
+  }
+
+  @override
+  String movementFormUnitPrice(String currency) {
+    return 'Preço unitário ($currency)';
+  }
+
+  @override
+  String movementFormQuote(String currency) {
+    return 'Cotação da unidade ($currency)';
+  }
+
+  @override
+  String movementFormTotal(String total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String movementFormTotalWithFees(String total, String net) {
+    return 'Total: $total · com taxas: $net';
+  }
+
+  @override
+  String get movementFormTotalPending =>
+      'Digite a quantidade e o preço unitário para ver o total.';
+
+  @override
+  String get movementFormAmountBuy => 'Valor aplicado';
+
+  @override
+  String get movementFormAmountSell => 'Valor resgatado';
+
+  @override
+  String get movementFormAmountIncome => 'Valor recebido';
+
+  @override
+  String get movementFormAmountFee => 'Valor da taxa';
+
+  @override
+  String get movementFormAmountValuation => 'Valor atual';
+
+  @override
+  String get movementFormValueHint =>
+      'O valor de toda a posição nesse dia, que pode ser zero.';
+
+  @override
+  String get movementFormFees => 'Taxas (opcional)';
+
+  @override
+  String get movementFormFeesHint =>
+      'Corretagem e outros custos desta operação.';
+
+  @override
+  String get movementFormCategory => 'Categoria de receita';
+
+  @override
+  String get movementFormCategoryHint =>
+      'O provento aparece nessa categoria no painel.';
+
+  @override
+  String get movementFormCategoryPlaceholder => 'Escolha uma categoria';
+
+  @override
+  String get movementFormCreate => 'Registrar';
+
+  @override
+  String get movementFormSave => 'Salvar';
+
+  @override
+  String get movementFormDelete => 'Excluir movimentação';
+
+  @override
+  String movementExceedsPosition(String quantity) {
+    return 'Mais do que você tinha nesse dia. Hoje você tem $quantity.';
+  }
+
+  @override
+  String get movementExceedsPositionUnknown =>
+      'Mais do que você tinha nesse dia.';
+
+  @override
+  String get movementDeleteUncovers =>
+      'Uma venda posterior ficaria maior do que a posição. Altere ou exclua essa venda antes.';
+
+  @override
+  String get movementLimitReached =>
+      'Este investimento chegou ao limite de 5.000 movimentações.';
+
+  @override
+  String get movementDeleteTitle => 'Excluir esta movimentação?';
+
+  @override
+  String get movementDeleteMessage => 'A posição é recalculada sem ela.';
+
+  @override
+  String get movementDeleteConfirm => 'Excluir';
+
+  @override
+  String get movementCreatedToast => 'Movimentação registrada.';
+
+  @override
+  String get movementSavedToast => 'Movimentação salva.';
+
+  @override
+  String get movementDeletedToast => 'Movimentação excluída.';
+
+  @override
+  String get movementGone => 'Essa movimentação não existe mais.';
 }

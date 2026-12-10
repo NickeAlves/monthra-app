@@ -108,6 +108,30 @@ abstract class Transaction with _$Transaction {
   /// Imported from a bank: its amount and date stay the bank's.
   bool get imported => source == TransactionSource.openFinance;
 
+  /// What this moves on account [id], in [currencyFor] it (the server's
+  /// balance rule): income adds [amount] to its account, an expense or a
+  /// transfer takes it away, and a transfer adds [toAmount] to its
+  /// destination. Zero for an account it does not touch.
+  int signedFor(String id) {
+    if (accountId == id) {
+      return switch (kind) {
+        TransactionKind.income => amount,
+        TransactionKind.expense || TransactionKind.transfer => -amount,
+        // A kind this build does not know moves nothing it can tell.
+        TransactionKind.unknown => 0,
+      };
+    }
+    if (isTransfer && toAccountId == id) return toAmount ?? amount;
+    return 0;
+  }
+
+  /// The currency of the leg on account [id]: [toCurrency] on a
+  /// transfer's destination, else [currency].
+  Currency currencyFor(String id) =>
+      isTransfer && toAccountId == id && accountId != id
+      ? toCurrency ?? currency
+      : currency;
+
   // The description and tags may be personal data: never in a log (§6.6).
   @override
   String toString() => 'Transaction(id: $id, kind: ${kind.name})';

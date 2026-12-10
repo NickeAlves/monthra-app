@@ -164,11 +164,12 @@ List<Map<String, Object?>> demoTransactions() => [
 ];
 
 /// The transaction routes of a fake API, on a list it keeps ([items]):
-/// pages of [pageSize] (filters by days, account on either leg, category,
-/// kind, tag and text, newest day first), creation (installments split as
-/// the server does, card invoices by `CardCycle`), changes and deletions
-/// with `?scope=`, and the tags in use. [accounts] gives currencies and
-/// card cycles.
+/// pages of [pageSize] or of `limit` (1 to 100; filters by days, account
+/// on either leg, a card's invoice, category, recurrence, kind, tag and
+/// text, newest day first), creation (installments split as the server
+/// does, card invoices by `CardCycle`), changes and deletions with
+/// `?scope=`, and the tags in use. [accounts] gives currencies and card
+/// cycles.
 final class TransactionStore {
   new({required this.accounts, List<Map<String, Object?>>? items})
     : items = items ?? demoTransactions();
@@ -248,6 +249,25 @@ final class TransactionStore {
     return null;
   }
 
+  /// What the entries dated after [after] up to [until] (civil days,
+  /// `YYYY-MM-DD`, either bound open when null) moved on account [id]:
+  /// the server's balance rule (`signedLegs`).
+  int movedOn(String id, {String? after, String? until}) {
+    var sum = 0;
+    for (final t in items) {
+      final date = t['date']! as String;
+      if (after != null && date.compareTo(after) <= 0) continue;
+      if (until != null && date.compareTo(until) > 0) continue;
+      final amount = t['amount']! as int;
+      if (t['accountId'] == id) {
+        sum += t['kind'] == 'income' ? amount : -amount;
+      } else if (t['toAccountId'] == id) {
+        sum += (t['toAmount'] as int?) ?? amount;
+      }
+    }
+    return sum;
+  }
+
   Map<String, Object?>? _find(String id) {
     for (final t in items) {
       if (t['id'] == id) return t;
@@ -259,7 +279,12 @@ final class TransactionStore {
     final from = query['from'];
     final to = query['to'];
     final account = query['accountId'];
+    final invoice = query['invoice'];
+    if (invoice != null && account == null) {
+      return _invalid('accountId', 'required');
+    }
     final category = query['categoryId'];
+    final recurrence = query['recurrenceId'];
     final kind = query['kind'];
     final tag = query['tag'];
     final text = query['q']?.toLowerCase();
@@ -271,7 +296,16 @@ final class TransactionStore {
                 (account == null ||
                     t['accountId'] == account ||
                     t['toAccountId'] == account) &&
+                // A card's invoice: its charges and credits, and the
+                // payments made to it.
+                (invoice == null ||
+                    (t['accountId'] == account &&
+                        t['invoiceMonth'] == invoice) ||
+                    (t['toAccountId'] == account &&
+                        t['toInvoiceMonth'] == invoice)) &&
                 (category == null || t['categoryId'] == category) &&
+                (recurrence == null ||
+                    (t['recurrence'] as Map?)?['id'] == recurrence) &&
                 (kind == null || t['kind'] == kind) &&
                 (tag == null || (t['tags']! as List).contains(tag)) &&
                 (text == null ||
@@ -284,7 +318,9 @@ final class TransactionStore {
               : (b['id']! as String).compareTo(a['id']! as String);
         });
     final start = int.tryParse(query['cursor'] ?? '') ?? 0;
-    final end = (start + pageSize).clamp(0, matches.length);
+    final size = int.tryParse(query['limit'] ?? '') ?? pageSize;
+    if (size < 1 || size > 100) return _invalid('limit', 'out_of_range');
+    final end = (start + size).clamp(0, matches.length);
     return Reply.json({
       'transactions': matches.sublist(start.clamp(0, matches.length), end),
       'nextCursor': end < matches.length ? '$end' : null,
