@@ -76,6 +76,9 @@ RUN apk upgrade --no-cache \
  && rm -f /etc/nginx/conf.d/default.conf /etc/nginx/http.d/default.conf
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/security-headers.conf /etc/nginx/security-headers.conf
+# Runs at start (as user 101): writes the /api upstream (API_UPSTREAM) and
+# the container's DNS resolver to /tmp/nginx-api.conf.
+COPY --chmod=0755 nginx/entrypoint.d/40-api-upstream.sh /docker-entrypoint.d/40-api-upstream.sh
 # Owned by root: the nginx user can read the site, never change it.
 COPY --from=build /home/flutter/app/build/web /usr/share/nginx/html
 USER 101
