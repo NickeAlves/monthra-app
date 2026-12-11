@@ -34,6 +34,18 @@ ShadThemeData monthraTheme(
   final field = density.fieldHeight;
   // The label row is the tap area of a switch or checkbox: its 20 px line
   // plus this above and below is a whole field.
+  // Focus (user decision of 2026-12-11): the control's own 1 px border
+  // takes the ring color, with no second ring floating around it (shadcn
+  // draws one 4 px away). `ShadBorder.none` does not merge, so it replaces
+  // that ring wherever it is set; `disableSecondaryBorder` would also drop
+  // the ring's layout and change every control's size.
+  ShadBorder ring(BorderRadius radius) =>
+      ShadBorder.all(color: scheme.ring, width: 1, radius: radius);
+  ShadDecoration focusBorder(BorderRadius radius) => ShadDecoration(
+    focusedBorder: ring(radius),
+    secondaryFocusedBorder: ShadBorder.none,
+  );
+  final focus = focusBorder(MonthraRadii.smAll);
   final labelPadding = EdgeInsetsDirectional.only(
     start: MonthraSpacing.x2,
     top: (field - 20) / 2,
@@ -44,30 +56,36 @@ ShadThemeData monthraTheme(
     colorScheme: scheme,
     textTheme: MonthraTypography.textTheme,
     radius: MonthraRadii.smAll,
+    decoration: const ShadDecoration(secondaryFocusedBorder: ShadBorder.none),
     // Every button answers a press (user decision of 2026-12-05): its
     // fill goes a step past the hover one while the pointer is down. The
     // filled button fades; the others take the hairline color, a step
     // deeper than their hover fill.
     primaryButtonTheme: ShadButtonTheme(
+      decoration: focus,
       pressedBackgroundColor: scheme.primary.withValues(
         alpha: primaryPressedAlpha,
       ),
     ),
     secondaryButtonTheme: ShadButtonTheme(
+      decoration: focus,
       pressedBackgroundColor: scheme.border,
     ),
     // shadcn paints outline, ghost and link buttons in `primary`; links take
     // the green, the rest the text color.
     outlineButtonTheme: ShadButtonTheme(
+      decoration: focus,
       foregroundColor: scheme.foreground,
       pressedBackgroundColor: scheme.border,
     ),
     ghostButtonTheme: ShadButtonTheme(
+      decoration: focus,
       foregroundColor: scheme.foreground,
       pressedBackgroundColor: scheme.border,
     ),
     // A link has no fill: its text dims while pressed.
     linkButtonTheme: ShadButtonTheme(
+      decoration: focus,
       foregroundColor: scheme.accentText,
       hoverForegroundColor: scheme.accentText,
       pressedForegroundColor: scheme.accentText.withValues(alpha: 0.7),
@@ -89,6 +107,8 @@ ShadThemeData monthraTheme(
           radius: MonthraRadii.smAll,
           width: 1,
         ),
+        focusedBorder: ring(MonthraRadii.smAll),
+        secondaryFocusedBorder: ShadBorder.none,
       ),
     ),
     // Cards: the lifted surface, a hairline and no shadow.
@@ -116,9 +136,13 @@ ShadThemeData monthraTheme(
         padding: EdgeInsets.zero,
       ),
     ),
-    inputTheme: ShadInputTheme(constraints: BoxConstraints(minHeight: field)),
+    inputTheme: ShadInputTheme(
+      constraints: BoxConstraints(minHeight: field),
+      decoration: focus,
+    ),
     // 20 px of text + the padding above and below + the border: a field.
     selectTheme: ShadSelectTheme(
+      decoration: focus,
       padding: EdgeInsets.symmetric(
         horizontal: MonthraSpacing.x3,
         vertical: (field - 22) / 2,
@@ -127,6 +151,7 @@ ShadThemeData monthraTheme(
     // "On" reads green: a checked box, a switch that is on.
     switchTheme: ShadSwitchTheme(
       padding: labelPadding,
+      decoration: focusBorder(MonthraRadii.pillAll),
       checkedTrackColor: scheme.accentText,
     ),
     checkboxTheme: ShadCheckboxTheme(
@@ -139,6 +164,8 @@ ShadThemeData monthraTheme(
           radius: MonthraRadii.xsAll,
           width: 1,
         ),
+        focusedBorder: ring(MonthraRadii.xsAll),
+        secondaryFocusedBorder: ShadBorder.none,
       ),
     ),
     // shadcn's own thin bar on the muted track; Monthra draws UsageBar

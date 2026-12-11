@@ -160,6 +160,38 @@ void main() {
     }
   });
 
+  test('focus turns the 1 px border to the ring color, no second ring', () {
+    for (final brightness in Brightness.values) {
+      final theme = monthraTheme(brightness);
+      final ring = theme.colorScheme.ring;
+      expect(theme.decoration.secondaryFocusedBorder, ShadBorder.none);
+      void hugs(ShadDecoration? decoration, BorderRadius radius) {
+        expect(decoration!.secondaryFocusedBorder, ShadBorder.none);
+        final border = decoration.focusedBorder!;
+        expect(border.top!.color, ring);
+        expect(border.top!.width, 1);
+        expect(border.radius, radius);
+      }
+
+      hugs(theme.inputTheme.decoration, MonthraRadii.smAll);
+      hugs(theme.selectTheme.decoration, MonthraRadii.smAll);
+      for (final button in [
+        theme.primaryButtonTheme,
+        theme.secondaryButtonTheme,
+        theme.outlineButtonTheme,
+        theme.ghostButtonTheme,
+        theme.destructiveButtonTheme,
+        theme.linkButtonTheme,
+      ]) {
+        hugs(button.decoration, MonthraRadii.smAll);
+      }
+      hugs(theme.switchTheme.decoration, MonthraRadii.pillAll);
+      hugs(theme.checkboxTheme.decoration, MonthraRadii.xsAll);
+      // The field keeps its own border when not focused.
+      expect(theme.inputTheme.decoration!.border, isNotNull);
+    }
+  });
+
   for (final brightness in Brightness.values) {
     testWidgets('a destructive button is a red label in a hairline, '
         '${brightness.name}', (tester) async {
