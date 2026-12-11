@@ -31,9 +31,10 @@ enum ShellPlacement { bar, more }
 ///
 /// Only pages that exist are listed (user decision of 2026-11-22). The
 /// order of the values is the order of the sidebar and of the phone's bar:
-/// Dashboard, Transactions, (+), Budgets, More, the new-transaction button
-/// in the middle (`ShellBottomBar.centerAction`). Accounts held Budgets'
-/// place in the bar until it came (user decision of 2026-12-05).
+/// Dashboard, Transactions, (+), Accounts, More, the new-transaction button
+/// in the middle (`ShellBottomBar.centerAction`). Budgets held Accounts'
+/// place in the bar from 2026-12-05 until the user moved it back to More
+/// (user decision of 2026-12-11).
 enum ShellDestination {
   dashboard(AppRoutes.home, LucideIcons.layoutDashboard300, ShellPlacement.bar),
   transactions(
@@ -46,13 +47,13 @@ enum ShellDestination {
     LucideIcons.repeat300,
     ShellPlacement.more,
   ),
-  budgets(AppRoutes.budgets, LucideIcons.piggyBank300, ShellPlacement.bar),
+  budgets(AppRoutes.budgets, LucideIcons.piggyBank300, ShellPlacement.more),
   investments(
     AppRoutes.investments,
     LucideIcons.trendingUp300,
     ShellPlacement.more,
   ),
-  accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.more),
+  accounts(AppRoutes.accounts, LucideIcons.wallet300, ShellPlacement.bar),
   categories(AppRoutes.categories, LucideIcons.shapes300, ShellPlacement.more),
   settings(AppRoutes.settings, LucideIcons.settings300, ShellPlacement.more);
 
