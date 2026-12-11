@@ -419,6 +419,89 @@ void main() {
       );
     });
 
+    testWidgets('an answer that requires verification asks to check the '
+        'inbox', (tester) async {
+      final api = FakeAdapter(
+        (_) => Reply.json({'emailVerificationRequired': true}, status: 202),
+      );
+      await tester.pumpMonthraApp(api: api, location: AppRoutes.register);
+      await tester.pumpAndSettle();
+
+      await tester.enterText(field(en.authNameLabel), 'Ana');
+      await tester.enterText(field(en.authEmailLabel), 'ana@example.com');
+      await tester.enterText(field(en.authPasswordLabel), 'a long password');
+      await tester.tapButton(en.authRegisterButton);
+
+      expect(api.paths, ['POST /api/v1/auth/register']);
+      expect(find.text(en.authCheckInboxTitle), findsOneWidget);
+    });
+
+    testWidgets('without email verification, signs in and opens the '
+        'dashboard', (tester) async {
+      final tokens = MemoryTokenStore();
+      final api = FakeAdapter(
+        (r) => switch (r.path) {
+          '/api/v1/auth/register' => Reply.json({
+            'emailVerificationRequired': false,
+          }, status: 202),
+          '/api/v1/auth/login' => Reply.json(sessionJson()),
+          '/api/v1/me' => Reply.json(enMe()),
+          _ => Reply.problem(404, 'not_found'),
+        },
+      );
+      await tester.pumpMonthraApp(
+        api: api,
+        tokens: tokens,
+        location: AppRoutes.register,
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(field(en.authNameLabel), 'Ana');
+      await tester.enterText(field(en.authEmailLabel), ' ana@example.com ');
+      await tester.enterText(field(en.authPasswordLabel), 'a long password');
+      await tester.tapButton(en.authRegisterButton);
+      await tester.pumpAndSettle();
+
+      expect(withoutDashboardReads(api.paths).take(3), [
+        'POST /api/v1/auth/register',
+        'POST /api/v1/auth/login',
+        'GET /api/v1/me',
+      ]);
+      expect(api.sent[1].data, {
+        'email': 'ana@example.com',
+        'password': 'a long password',
+      });
+      expect((await tokens.read())?.refreshToken, 'refresh-1');
+      expect(find.text(en.authCheckInboxTitle), findsNothing);
+      expect(find.byType(DashboardPage), findsOneWidget);
+    });
+
+    testWidgets('without email verification, a refused sign-in goes to the '
+        'sign-in page', (tester) async {
+      final api = FakeAdapter(
+        (r) => switch (r.path) {
+          '/api/v1/auth/register' => Reply.json({
+            'emailVerificationRequired': false,
+          }, status: 202),
+          _ => Reply.problem(401, 'invalid_credentials'),
+        },
+      );
+      await tester.pumpMonthraApp(api: api, location: AppRoutes.register);
+      await tester.pumpAndSettle();
+
+      await tester.enterText(field(en.authNameLabel), 'Ana');
+      await tester.enterText(field(en.authEmailLabel), 'ana@example.com');
+      await tester.enterText(field(en.authPasswordLabel), 'a long password');
+      await tester.tapButton(en.authRegisterButton);
+      await tester.pumpAndSettle();
+
+      expect(api.paths, [
+        'POST /api/v1/auth/register',
+        'POST /api/v1/auth/login',
+      ]);
+      expect(find.byType(LoginPage), findsOneWidget);
+    });
+
     testWidgets('a short password is caught before sending', (tester) async {
       final api = silentApi();
       await tester.pumpMonthraApp(api: api, location: AppRoutes.register);

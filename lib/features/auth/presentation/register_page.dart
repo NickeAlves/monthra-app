@@ -13,6 +13,8 @@ import 'package:monthra/core/forms/form_alert.dart';
 import 'package:monthra/core/forms/validators.dart';
 import 'package:monthra/core/network/api_error_text.dart';
 import 'package:monthra/core/network/api_exception.dart';
+import 'package:monthra/features/auth/application/auth_controller.dart';
+import 'package:monthra/features/auth/application/auth_state.dart';
 import 'package:monthra/features/auth/captcha/captcha_field.dart';
 import 'package:monthra/features/auth/captcha/captcha_gate.dart';
 import 'package:monthra/features/auth/captcha/captcha_request.dart';
@@ -79,7 +81,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     final captchaToken = _captcha.take();
     setState(() => _busy = true);
     try {
-      await ref
+      final verificationRequired = await ref
           .read(authApiProvider)
           .register(
             name: _name.text.trim(),
@@ -89,6 +91,10 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           );
       TextInput.finishAutofillContext();
       if (!mounted) return;
+      if (!verificationRequired) {
+        await _signIn(email);
+        return;
+      }
       _password.clear();
       _resendWait.start(resendCooldown);
       setState(() => _sentTo = email);
@@ -98,6 +104,24 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       setState(() => _error = e);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// The server runs without email verification: the account is already
+  /// verified, so sign in with what was just typed. Signed in, the router
+  /// moves on by itself; any refusal (a taken address with another
+  /// password, a lock, a captcha) leaves the person on the sign-in page.
+  Future<void> _signIn(String email) async {
+    final auth = ref.read(authControllerProvider.notifier);
+    try {
+      await auth.signIn(email: email, password: _password.text);
+    } on ApiException {
+      if (mounted) context.go(AppRoutes.login);
+      return;
+    }
+    if (!mounted) return;
+    if (ref.read(authControllerProvider) is AwaitingMfa) {
+      context.go(AppRoutes.mfa);
     }
   }
 
