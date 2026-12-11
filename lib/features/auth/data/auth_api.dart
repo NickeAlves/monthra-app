@@ -63,20 +63,29 @@ class AuthApi {
   }
 
   /// Signs up; the answer is the same whether or not the address is taken.
-  Future<void> register({
+  ///
+  /// Answers whether the address must be confirmed before signing in:
+  /// false when the server runs with `AUTH_EMAIL_VERIFICATION=false` (the
+  /// account is created verified). An answer without the field (an older
+  /// server) means true.
+  Future<bool> register({
     required String name,
     required String email,
     required String password,
     String? captchaToken,
-  }) => _api.post<void>(
-    '/auth/register',
-    data: {
-      'name': name,
-      'email': email,
-      'password': password,
-      'captchaToken': ?captchaToken,
-    },
-  );
+  }) async {
+    final response = await _api.post<Object?>(
+      '/auth/register',
+      data: {
+        'name': name,
+        'email': email,
+        'password': password,
+        'captchaToken': ?captchaToken,
+      },
+    );
+    final body = response.data;
+    return body is! Map || body['emailVerificationRequired'] != false;
+  }
 
   Future<void> verifyEmail(String token) =>
       _api.post<void>('/auth/verify-email', data: {'token': token});
