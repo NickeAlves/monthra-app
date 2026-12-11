@@ -68,6 +68,8 @@ make staging-up     # the staging build (env/staging.json) on http://localhost:3
 make staging-down
 ```
 
+**Railway:** the image proxies `/api` to `API_UPSTREAM` (`host:port`, default `monthra-api:8080` for the compose network). On the app service set `API_UPSTREAM=<server service name>.railway.internal:8080` (private networking) and the build variable `FLUTTER_ENV` (`staging` or `production`); the public domain targets port 8080. The resolver comes from the container's `/etc/resolv.conf`, so the same image works in both places.
+
 A real staging deployment sits behind the monthra-infra proxy (TLS, `/api` routing). The server's `HTTP_TRUSTED_PROXIES` must then name that proxy, so rate limits see the client's address.
 
 ## Builds
@@ -89,6 +91,7 @@ Release builds are obfuscated (`--obfuscate --split-debug-info=build/symbols`); 
 - HSTS, `nosniff`, `frame-ancestors 'none'` / `X-Frame-Options: DENY`, `Referrer-Policy`, a restrictive `Permissions-Policy`, COOP/CORP, no nginx version.
 - SPA routing: paths without an extension serve the app (`/verify-email`, `/budgets`), a missing file is a 404.
 - `no-cache` with ETag revalidation everywhere: Flutter 3.47 builds carry no content hash (`--web-content-hash` needs 3.50).
+- `/api` goes to `API_UPSTREAM`, written at start by `nginx/entrypoint.d/40-api-upstream.sh` (it refuses anything but `host:port`).
 - Precompressed `.gz` files (`gzip_static`); a JSON access log without query strings.
 
 ## Design system
