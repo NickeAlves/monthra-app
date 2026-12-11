@@ -139,7 +139,9 @@ class _AppShellState extends ConsumerState<AppShell> {
       child: FocusTraversalGroup(
         child: Padding(
           padding: EdgeInsets.only(bottom: keyboard),
-          child: widget.shell,
+          // The page and the navigation repaint apart: a scrolling page
+          // never repaints the bar or the sidebar, and the other way round.
+          child: RepaintBoundary(child: widget.shell),
         ),
       ),
     );
@@ -152,26 +154,28 @@ class _AppShellState extends ConsumerState<AppShell> {
             Expanded(child: SafeArea(bottom: false, child: content)),
             if (keyboard == 0)
               FocusTraversalGroup(
-                child: ShellBottomBar(
-                  label: l10n.shellNavigationLabel,
-                  centerAction: NewTransactionButton(
-                    onPressed: _newTransaction,
-                  ),
-                  entries: [
-                    for (final d in ShellDestination.bar)
-                      ShellBarEntry(
-                        icon: d.icon,
-                        label: d.label(l10n),
-                        selected: d == current,
-                        onPressed: () => _select(d),
-                      ),
-                    ShellBarEntry(
-                      icon: LucideIcons.ellipsis300,
-                      label: l10n.navMore,
-                      selected: current.mobile == ShellPlacement.more,
-                      onPressed: () => unawaited(_openMore()),
+                child: RepaintBoundary(
+                  child: ShellBottomBar(
+                    label: l10n.shellNavigationLabel,
+                    centerAction: NewTransactionButton(
+                      onPressed: _newTransaction,
                     ),
-                  ],
+                    entries: [
+                      for (final d in ShellDestination.bar)
+                        ShellBarEntry(
+                          icon: d.icon,
+                          label: d.label(l10n),
+                          selected: d == current,
+                          onPressed: () => _select(d),
+                        ),
+                      ShellBarEntry(
+                        icon: LucideIcons.ellipsis300,
+                        label: l10n.navMore,
+                        selected: current.mobile == ShellPlacement.more,
+                        onPressed: () => unawaited(_openMore()),
+                      ),
+                    ],
+                  ),
                 ),
               ),
           ],
@@ -181,15 +185,17 @@ class _AppShellState extends ConsumerState<AppShell> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               FocusTraversalGroup(
-                child: ShellSidebar(
-                  expanded: breakpoint == MonthraBreakpoint.desktop,
-                  current: current,
-                  onSelect: _select,
-                  account: account,
-                  signingOut: _signingOut,
-                  onSignOut: () => unawaited(_signOut()),
-                  onCatalog: catalog ? _openCatalog : null,
-                  onNewTransaction: _newTransaction,
+                child: RepaintBoundary(
+                  child: ShellSidebar(
+                    expanded: breakpoint == MonthraBreakpoint.desktop,
+                    current: current,
+                    onSelect: _select,
+                    account: account,
+                    signingOut: _signingOut,
+                    onSignOut: () => unawaited(_signOut()),
+                    onCatalog: catalog ? _openCatalog : null,
+                    onNewTransaction: _newTransaction,
+                  ),
                 ),
               ),
               Expanded(child: content),

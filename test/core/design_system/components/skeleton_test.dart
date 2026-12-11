@@ -4,12 +4,17 @@ import 'package:monthra/core/design_system/design_system.dart';
 
 import '../../../helpers/frame.dart';
 
-double alphaOf(WidgetTester tester, Finder skeleton) {
-  final box = tester.widget<DecoratedBox>(
-    find.descendant(of: skeleton, matching: find.byType(DecoratedBox)),
-  );
-  return (box.decoration as BoxDecoration).color!.a;
-}
+double alphaOf(WidgetTester tester, Finder skeleton) => tester
+    .widget<FadeTransition>(
+      find.descendant(of: skeleton, matching: find.byType(FadeTransition)),
+    )
+    .opacity
+    .value;
+
+DecoratedBox boxOf(WidgetTester tester, Finder skeleton) =>
+    tester.widget<DecoratedBox>(
+      find.descendant(of: skeleton, matching: find.byType(DecoratedBox)),
+    );
 
 void main() {
   test('pulses from 1 down to 0.4 once per period', () {
@@ -37,6 +42,16 @@ void main() {
     expect(alphaOf(tester, a), alphaOf(tester, b));
   });
 
+  testWidgets('pulses without rebuilding', (tester) async {
+    await tester.pumpFrame(const Skeleton(width: 100));
+    final skeleton = find.byType(Skeleton);
+    final box = boxOf(tester, skeleton);
+    final first = alphaOf(tester, skeleton);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(alphaOf(tester, skeleton), isNot(first));
+    expect(identical(boxOf(tester, skeleton), box), isTrue);
+  });
+
   testWidgets('holds still when the platform asks for less motion', (
     tester,
   ) async {
@@ -44,6 +59,7 @@ void main() {
     await tester.pumpFrame(const Skeleton(width: 100));
     final skeleton = find.byType(Skeleton);
     final still = alphaOf(tester, skeleton);
+    expect(still, 1);
     await tester.pump(const Duration(milliseconds: 500));
     expect(alphaOf(tester, skeleton), still);
     // A running pulse would never settle.

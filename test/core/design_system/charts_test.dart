@@ -1,6 +1,8 @@
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:monthra/core/design_system/charts/chart_style.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 
 import '../../helpers/frame.dart';
@@ -138,6 +140,150 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.byType(MonthraLineChart)).height, 200);
+  });
+
+  group('the preview follows the pointer', () {
+    // 400 px wide: 48 for the axis, then four slots of 88 px.
+    const width = 400.0;
+    double slotCenter(int i) => ChartStyle.axisWidth + 88 * (i + 0.5);
+
+    Future<Offset> pumpBars(WidgetTester tester) async {
+      await tester.pumpFrame(
+        const Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: width,
+            child: MonthraBarChart(
+              semanticLabel: 'Entradas e saídas',
+              labels: ['set.', 'out.', 'nov.', 'dez.'],
+              series: [
+                BarSeries(
+                  name: 'Entradas',
+                  color: Color(0xFF1E6B52),
+                  values: [5, 6, 7, 8],
+                ),
+                BarSeries(
+                  name: 'Saídas',
+                  color: Color(0xFF737373),
+                  values: [4, 9, 3, 2],
+                ),
+              ],
+              formatAxis: _axis,
+              formatValue: _axis,
+            ),
+          ),
+        ),
+      );
+      return tester.getTopLeft(find.byType(MonthraBarChart));
+    }
+
+    List<int> tooltipGroups(WidgetTester tester) => [
+      for (final (i, g)
+          in tester
+              .widget<BarChart>(find.byType(BarChart))
+              .data
+              .barGroups
+              .indexed)
+        if (g.showingTooltipIndicators.isNotEmpty) i,
+    ];
+
+    testWidgets('bars: a mouse anywhere over a slot picks its group', (
+      tester,
+    ) async {
+      final origin = await pumpBars(tester);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: origin + const Offset(1, 1));
+      addTearDown(mouse.removePointer);
+
+      // Near the top, far above every bar.
+      await mouse.moveTo(origin + Offset(slotCenter(2), 8));
+      await tester.pump();
+      expect(tooltipGroups(tester), [2]);
+      final groups = tester
+          .widget<BarChart>(find.byType(BarChart))
+          .data
+          .barGroups;
+      // The tooltip sits on the taller bar and the other groups dim.
+      expect(groups[2].showingTooltipIndicators, [0]);
+      expect(groups[2].barRods.first.color!.a, 1);
+      expect(groups[0].barRods.first.color!.a, lessThan(1));
+
+      await mouse.moveTo(origin + Offset(slotCenter(1) + 30, 120));
+      await tester.pump();
+      expect(tooltipGroups(tester), [1]);
+      expect(
+        tester
+            .widget<BarChart>(find.byType(BarChart))
+            .data
+            .barGroups[1]
+            .showingTooltipIndicators,
+        [1],
+      );
+
+      await mouse.moveTo(origin + const Offset(width + 50, 8));
+      await tester.pump();
+      expect(tooltipGroups(tester), isEmpty);
+    });
+
+    testWidgets('bars: a tap keeps the preview a moment, then clears it', (
+      tester,
+    ) async {
+      final origin = await pumpBars(tester);
+      await tester.tapAt(origin + Offset(slotCenter(3), 40));
+      await tester.pump();
+      expect(tooltipGroups(tester), [3]);
+      await tester.pump(const Duration(milliseconds: 1000));
+      expect(tooltipGroups(tester), [3]);
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(tooltipGroups(tester), isEmpty);
+    });
+
+    testWidgets('line: a pointer far from the line still snaps to a month', (
+      tester,
+    ) async {
+      await tester.pumpFrame(
+        const Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: width,
+            child: MonthraLineChart(
+              semanticLabel: 'Patrimônio',
+              labels: ['set.', 'out.', 'nov.', 'dez.'],
+              values: [10, 20, 30, null],
+              color: Color(0xFF1E6B52),
+              formatAxis: _axis,
+              formatValue: _axis,
+            ),
+          ),
+        ),
+      );
+      final origin = tester.getTopLeft(find.byType(MonthraLineChart));
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: origin + const Offset(1, 1));
+      addTearDown(mouse.removePointer);
+
+      List<int> shown() => [
+        for (final i
+            in tester
+                .widget<LineChart>(find.byType(LineChart))
+                .data
+                .showingTooltipIndicators)
+          i.showingSpots.single.spotIndex,
+      ];
+
+      // The bottom-right corner: the nearest month with a value is nov.
+      await mouse.moveTo(origin + const Offset(width - 4, 170));
+      await tester.pump();
+      expect(shown(), [2]);
+
+      await mouse.moveTo(origin + const Offset(ChartStyle.axisWidth + 4, 4));
+      await tester.pump();
+      expect(shown(), [0]);
+
+      await mouse.moveTo(origin + const Offset(width + 50, 4));
+      await tester.pump();
+      expect(shown(), isEmpty);
+    });
   });
 
   testWidgets('charts hold still under reduced motion', (tester) async {
