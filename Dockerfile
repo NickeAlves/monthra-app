@@ -32,16 +32,21 @@ RUN flutter pub get --enforce-lockfile
 
 COPY --chown=flutter . .
 
-# env/<FLUTTER_ENV>.json: local, staging or production.
-ARG FLUTTER_ENV=local
+# env/<FLUTTER_ENV>.json: local, staging or production. Production unless
+# told otherwise: a host that builds the image without the argument (Railway)
+# must never ship the local configuration (catalog, testing captcha key).
+# docker-compose.yml, `make build` and CI pass it explicitly.
+ARG FLUTTER_ENV=production
 # --no-web-resources-cdn bundles CanvasKit and the fallback fonts (nothing is
 # fetched from gstatic.com); --csp keeps the JavaScript free of eval.
+# --wasm adds a dart2wasm + skwasm build next to the dart2js + CanvasKit one;
+# flutter.js picks it where the browser allows (Chromium), the rest fall back.
 # tool/prune_web_fonts.dart drops the icon font weights nothing draws with
 # (the engine would download them before the first frame).
 # Every compressible file gets a .gz twin for gzip_static, except index.html,
 # which nginx rewrites (CSP nonce). Debug symbols stay out of the image.
 RUN test -f "env/${FLUTTER_ENV}.json" \
- && flutter build web --release --csp --no-web-resources-cdn \
+ && flutter build web --release --csp --no-web-resources-cdn --wasm \
       --dart-define-from-file="env/${FLUTTER_ENV}.json" \
       --output /home/flutter/app/build/web \
  && dart run tool/prune_web_fonts.dart build/web \
