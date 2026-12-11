@@ -16,4 +16,13 @@ window.addEventListener(
   { once: true },
 );
 
-_flutter.loader.load({ config: { nonce: nonce || undefined } });
+// The WebAssembly build (skwasm) runs single-threaded: multi-threading needs
+// cross-origin isolation (COEP), which would block Cloudflare's frame inside
+// /turnstile.html. Browsers without WebAssembly GC (Safari, older ones) get
+// the dart2js + CanvasKit build.
+_flutter.loader.load({
+  config: {
+    nonce: nonce || undefined,
+    suppressMultithreadingWarning: true,
+  },
+});

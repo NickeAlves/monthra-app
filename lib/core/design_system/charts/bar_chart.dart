@@ -62,73 +62,76 @@ class MonthraBarChart extends StatelessWidget {
       // Charts sit on the page, in sections.
       for (final s in series) ensureContrast(s.color, scheme.background),
     ];
-    return Semantics(
-      container: true,
-      image: true,
-      label: semanticLabel,
-      child: ExcludeSemantics(
-        child: MediaQuery.withClampedTextScaling(
-          maxScaleFactor: ChartStyle.maxTextScale,
-          child: SizedBox(
-            height: height,
-            child: BarChart(
-              BarChartData(
-                minY: scale.min,
-                maxY: scale.max,
-                alignment: BarChartAlignment.spaceAround,
-                gridData: style.grid(scale),
-                borderData: FlBorderData(show: false),
-                titlesData: style.titles(
-                  scale: scale,
-                  formatAxis: formatAxis,
-                  labels: labels,
-                  highlight: highlight,
-                ),
-                barTouchData: BarTouchData(
-                  touchTooltipData: BarTouchTooltipData(
-                    getTooltipColor: (_) => scheme.popover,
-                    tooltipBorder: BorderSide(color: scheme.border),
-                    tooltipBorderRadius: MonthraRadii.smAll,
-                    tooltipPadding: ChartStyle.tooltipPadding,
-                    fitInsideHorizontally: true,
-                    fitInsideVertically: true,
-                    maxContentWidth: ChartStyle.tooltipMaxWidth,
-                    getTooltipItem: (group, groupIndex, rod, rodIndex) =>
-                        BarTooltipItem(
-                          '${labels[groupIndex]}\n',
-                          style.tooltipLabel,
-                          children: [
-                            TextSpan(
-                              text:
-                                  '${series[rodIndex].name} '
-                                  '${formatValue(rod.toY)}',
-                              style: style.tooltipValue,
-                            ),
-                          ],
-                        ),
+    // Its own layer: the page around it repaints without redrawing it.
+    return RepaintBoundary(
+      child: Semantics(
+        container: true,
+        image: true,
+        label: semanticLabel,
+        child: ExcludeSemantics(
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: ChartStyle.maxTextScale,
+            child: SizedBox(
+              height: height,
+              child: BarChart(
+                BarChartData(
+                  minY: scale.min,
+                  maxY: scale.max,
+                  alignment: BarChartAlignment.spaceAround,
+                  gridData: style.grid(scale),
+                  borderData: FlBorderData(show: false),
+                  titlesData: style.titles(
+                    scale: scale,
+                    formatAxis: formatAxis,
+                    labels: labels,
+                    highlight: highlight,
                   ),
-                ),
-                barGroups: [
-                  for (var i = 0; i < labels.length; i++)
-                    BarChartGroupData(
-                      x: i,
-                      barsSpace: barWidth / 3,
-                      barRods: [
-                        for (final (s, line) in series.indexed)
-                          BarChartRodData(
-                            toY: i < line.values.length ? line.values[i] : 0,
-                            color: colors[s],
-                            width: barWidth,
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(1),
-                            ),
+                  barTouchData: BarTouchData(
+                    touchTooltipData: BarTouchTooltipData(
+                      getTooltipColor: (_) => scheme.popover,
+                      tooltipBorder: BorderSide(color: scheme.border),
+                      tooltipBorderRadius: MonthraRadii.smAll,
+                      tooltipPadding: ChartStyle.tooltipPadding,
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      maxContentWidth: ChartStyle.tooltipMaxWidth,
+                      getTooltipItem: (group, groupIndex, rod, rodIndex) =>
+                          BarTooltipItem(
+                            '${labels[groupIndex]}\n',
+                            style.tooltipLabel,
+                            children: [
+                              TextSpan(
+                                text:
+                                    '${series[rodIndex].name} '
+                                    '${formatValue(rod.toY)}',
+                                style: style.tooltipValue,
+                              ),
+                            ],
                           ),
-                      ],
                     ),
-                ],
+                  ),
+                  barGroups: [
+                    for (var i = 0; i < labels.length; i++)
+                      BarChartGroupData(
+                        x: i,
+                        barsSpace: barWidth / 3,
+                        barRods: [
+                          for (final (s, line) in series.indexed)
+                            BarChartRodData(
+                              toY: i < line.values.length ? line.values[i] : 0,
+                              color: colors[s],
+                              width: barWidth,
+                              borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(1),
+                              ),
+                            ),
+                        ],
+                      ),
+                  ],
+                ),
+                duration: MonthraMotion.of(context, MonthraMotion.slow),
+                curve: MonthraMotion.curve,
               ),
-              duration: MonthraMotion.of(context, MonthraMotion.slow),
-              curve: MonthraMotion.curve,
             ),
           ),
         ),

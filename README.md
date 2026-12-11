@@ -68,7 +68,7 @@ make staging-up     # the staging build (env/staging.json) on http://localhost:3
 make staging-down
 ```
 
-**Railway:** the image proxies `/api` to `API_UPSTREAM` (`host:port`, default `monthra-api:8080` for the compose network). On the app service set `API_UPSTREAM=<server service name>.railway.internal:8080` (private networking) and the build variable `FLUTTER_ENV` (`staging` or `production`); the public domain targets port 8080. The resolver comes from the container's `/etc/resolv.conf`, so the same image works in both places.
+**Railway:** the image proxies `/api` to `API_UPSTREAM` (`host:port`, default `monthra-api:8080` for the compose network). On the app service set `API_UPSTREAM=<server service name>.railway.internal:8080` (private networking) and, for a staging service, the build variable `FLUTTER_ENV=staging` (the Dockerfile builds `production` when the argument is missing; `docker compose` and `make build` pass `local`); the public domain targets port 8080. The resolver comes from the container's `/etc/resolv.conf`, so the same image works in both places.
 
 A real staging deployment sits behind the monthra-infra proxy (TLS, `/api` routing). The server's `HTTP_TRUSTED_PROXIES` must then name that proxy, so rate limits see the client's address.
 

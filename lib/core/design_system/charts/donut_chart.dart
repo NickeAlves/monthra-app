@@ -65,35 +65,38 @@ class MonthraDonutChart extends StatelessWidget {
                 showTitle: false,
               ),
           ];
-    return Semantics(
-      container: true,
-      image: true,
-      label: semanticLabel,
-      child: ExcludeSemantics(
-        child: SizedBox.square(
-          dimension: size,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              PieChart(
-                PieChartData(
-                  sections: sections,
-                  centerSpaceRadius: size / 2 - thickness,
-                  sectionsSpace: parts.length > 1 ? 2 : 0,
-                  // The top, clockwise: the largest part starts at noon.
-                  startDegreeOffset: -90,
-                  pieTouchData: PieTouchData(enabled: false),
-                  borderData: FlBorderData(show: false),
+    // Its own layer: the page around it repaints without redrawing it.
+    return RepaintBoundary(
+      child: Semantics(
+        container: true,
+        image: true,
+        label: semanticLabel,
+        child: ExcludeSemantics(
+          child: SizedBox.square(
+            dimension: size,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                PieChart(
+                  PieChartData(
+                    sections: sections,
+                    centerSpaceRadius: size / 2 - thickness,
+                    sectionsSpace: parts.length > 1 ? 2 : 0,
+                    // The top, clockwise: the largest part starts at noon.
+                    startDegreeOffset: -90,
+                    pieTouchData: PieTouchData(enabled: false),
+                    borderData: FlBorderData(show: false),
+                  ),
+                  duration: MonthraMotion.of(context, MonthraMotion.slow),
+                  curve: MonthraMotion.curve,
                 ),
-                duration: MonthraMotion.of(context, MonthraMotion.slow),
-                curve: MonthraMotion.curve,
-              ),
-              if (center case final center?)
-                Padding(
-                  padding: EdgeInsets.all(thickness + MonthraSpacing.x2),
-                  child: center,
-                ),
-            ],
+                if (center case final center?)
+                  Padding(
+                    padding: EdgeInsets.all(thickness + MonthraSpacing.x2),
+                    child: center,
+                  ),
+              ],
+            ),
           ),
         ),
       ),

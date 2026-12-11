@@ -53,90 +53,93 @@ class MonthraLineChart extends StatelessWidget {
         else
           FlSpot.nullSpot,
     ];
-    return Semantics(
-      container: true,
-      image: true,
-      label: semanticLabel,
-      child: ExcludeSemantics(
-        child: MediaQuery.withClampedTextScaling(
-          maxScaleFactor: ChartStyle.maxTextScale,
-          child: SizedBox(
-            height: height,
-            child: LineChart(
-              LineChartData(
-                minX: 0,
-                maxX: labels.isEmpty ? 1 : labels.length - 1.0,
-                minY: scale.min,
-                maxY: scale.max,
-                gridData: style.grid(scale),
-                borderData: FlBorderData(show: false),
-                titlesData: style.titles(
-                  scale: scale,
-                  formatAxis: formatAxis,
-                  labels: labels,
-                  highlight: highlight,
-                ),
-                lineTouchData: LineTouchData(
-                  touchTooltipData: LineTouchTooltipData(
-                    getTooltipColor: (_) => scheme.popover,
-                    tooltipBorder: BorderSide(color: scheme.border),
-                    tooltipBorderRadius: MonthraRadii.smAll,
-                    tooltipPadding: ChartStyle.tooltipPadding,
-                    fitInsideHorizontally: true,
-                    fitInsideVertically: true,
-                    maxContentWidth: ChartStyle.tooltipMaxWidth,
-                    getTooltipItems: (spots) => [
-                      for (final spot in spots)
-                        LineTooltipItem(
-                          '${labels[spot.x.round()]}\n',
-                          style.tooltipLabel,
-                          children: [
-                            TextSpan(
-                              text: formatValue(spot.y),
-                              style: style.tooltipValue,
+    // Its own layer: the page around it repaints without redrawing it.
+    return RepaintBoundary(
+      child: Semantics(
+        container: true,
+        image: true,
+        label: semanticLabel,
+        child: ExcludeSemantics(
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: ChartStyle.maxTextScale,
+            child: SizedBox(
+              height: height,
+              child: LineChart(
+                LineChartData(
+                  minX: 0,
+                  maxX: labels.isEmpty ? 1 : labels.length - 1.0,
+                  minY: scale.min,
+                  maxY: scale.max,
+                  gridData: style.grid(scale),
+                  borderData: FlBorderData(show: false),
+                  titlesData: style.titles(
+                    scale: scale,
+                    formatAxis: formatAxis,
+                    labels: labels,
+                    highlight: highlight,
+                  ),
+                  lineTouchData: LineTouchData(
+                    touchTooltipData: LineTouchTooltipData(
+                      getTooltipColor: (_) => scheme.popover,
+                      tooltipBorder: BorderSide(color: scheme.border),
+                      tooltipBorderRadius: MonthraRadii.smAll,
+                      tooltipPadding: ChartStyle.tooltipPadding,
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      maxContentWidth: ChartStyle.tooltipMaxWidth,
+                      getTooltipItems: (spots) => [
+                        for (final spot in spots)
+                          LineTooltipItem(
+                            '${labels[spot.x.round()]}\n',
+                            style.tooltipLabel,
+                            children: [
+                              TextSpan(
+                                text: formatValue(spot.y),
+                                style: style.tooltipValue,
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
+                    getTouchedSpotIndicator: (bar, indexes) => [
+                      for (final _ in indexes)
+                        TouchedSpotIndicatorData(
+                          FlLine(color: scheme.border, strokeWidth: 1),
+                          FlDotData(
+                            getDotPainter: (_, _, _, _) => FlDotCirclePainter(
+                              radius: 4,
+                              color: line,
+                              strokeWidth: 2,
+                              strokeColor: scheme.background,
                             ),
-                          ],
+                          ),
                         ),
                     ],
                   ),
-                  getTouchedSpotIndicator: (bar, indexes) => [
-                    for (final _ in indexes)
-                      TouchedSpotIndicatorData(
-                        FlLine(color: scheme.border, strokeWidth: 1),
-                        FlDotData(
-                          getDotPainter: (_, _, _, _) => FlDotCirclePainter(
-                            radius: 4,
-                            color: line,
-                            strokeWidth: 2,
-                            strokeColor: scheme.background,
-                          ),
+                  lineBarsData: [
+                    LineChartBarData(
+                      spots: spots,
+                      color: line,
+                      barWidth: 1.75,
+                      isCurved: true,
+                      preventCurveOverShooting: true,
+                      isStrokeCapRound: true,
+                      dotData: FlDotData(
+                        checkToShowDot: (spot, _) =>
+                            highlight != null && spot.x == highlight,
+                        getDotPainter: (_, _, _, _) => FlDotCirclePainter(
+                          radius: 4,
+                          color: line,
+                          strokeWidth: 2,
+                          strokeColor: scheme.background,
                         ),
                       ),
+                    ),
                   ],
                 ),
-                lineBarsData: [
-                  LineChartBarData(
-                    spots: spots,
-                    color: line,
-                    barWidth: 1.75,
-                    isCurved: true,
-                    preventCurveOverShooting: true,
-                    isStrokeCapRound: true,
-                    dotData: FlDotData(
-                      checkToShowDot: (spot, _) =>
-                          highlight != null && spot.x == highlight,
-                      getDotPainter: (_, _, _, _) => FlDotCirclePainter(
-                        radius: 4,
-                        color: line,
-                        strokeWidth: 2,
-                        strokeColor: scheme.background,
-                      ),
-                    ),
-                  ),
-                ],
+                duration: MonthraMotion.of(context, MonthraMotion.slow),
+                curve: MonthraMotion.curve,
               ),
-              duration: MonthraMotion.of(context, MonthraMotion.slow),
-              curve: MonthraMotion.curve,
             ),
           ),
         ),

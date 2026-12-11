@@ -7,7 +7,7 @@ FLAVOR      ?= dev
 ENV_FILE    := env/$(if $(filter dev,$(FLAVOR)),local,$(if $(filter prod,$(FLAVOR)),production,$(FLAVOR))).json
 COMPOSE     := docker compose
 COMPOSE_STG := docker compose -f docker-compose.yml -f docker-compose.staging.yml
-WEB_FLAGS   := --release --csp --no-web-resources-cdn
+WEB_FLAGS   := --release --csp --no-web-resources-cdn --wasm
 # Release mobile builds strip symbols into build/symbols (keep them to read crash stacks).
 OBFUSCATE   := --obfuscate --split-debug-info=build/symbols
 
