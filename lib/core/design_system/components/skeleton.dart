@@ -45,28 +45,36 @@ class Skeleton extends StatefulWidget {
 
 class _SkeletonState extends State<Skeleton>
     with SingleTickerProviderStateMixin {
-  late final Ticker _ticker = createTicker(_tick);
-  double _opacity = 1;
-
-  void _tick(Duration _) {
-    final now = SchedulerBinding.instance.currentFrameTimeStamp;
-    setState(() => _opacity = skeletonOpacity(now));
-  }
+  // One turn of the controller is one pulse. The opacity goes through a
+  // FadeTransition, so a frame of the pulse repaints the box without
+  // rebuilding anything (a screen of skeletons used to rebuild each one on
+  // every frame).
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: MonthraMotion.pulse,
+  );
+  late final Animation<double> _opacity = _pulse.drive(const _PulseTween());
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (MediaQuery.disableAnimationsOf(context)) {
-      if (_ticker.isActive) _ticker.stop();
-      _opacity = 1;
-    } else if (!_ticker.isActive) {
-      _ticker.start();
+      _pulse
+        ..stop()
+        ..value = 0;
+    } else if (!_pulse.isAnimating) {
+      // Start at the shared clock's phase, so a screen pulses together.
+      final now = SchedulerBinding.instance.currentFrameTimeStamp;
+      final period = MonthraMotion.pulse.inMicroseconds;
+      _pulse
+        ..value = (now.inMicroseconds % period) / period
+        ..repeat();
     }
   }
 
   @override
   void dispose() {
-    _ticker.dispose();
+    _pulse.dispose();
     super.dispose();
   }
 
@@ -77,15 +85,28 @@ class _SkeletonState extends State<Skeleton>
       child: SizedBox(
         width: widget.width,
         height: widget.height,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: color.a * _opacity),
-            borderRadius: widget.radius,
+        child: FadeTransition(
+          opacity: _opacity,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: widget.radius,
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// A turn of the pulse (0..1) as [skeletonOpacity] reads it.
+class _PulseTween extends Animatable<double> {
+  const new();
+
+  @override
+  double transform(double t) => skeletonOpacity(
+    Duration(microseconds: (t * MonthraMotion.pulse.inMicroseconds).round()),
+  );
 }
 
 /// Lines of text loading: full lines and a shorter last one.

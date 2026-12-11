@@ -58,42 +58,46 @@ class MonthraPage extends StatelessWidget {
         child: SingleChildScrollView(
           controller: controller,
           padding: EdgeInsets.all(gutter(breakpoint)),
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: maxWidth),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (back case final back?) ...[
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: MonthraTapTarget(
-                        child: ShadButton.link(
-                          onPressed: back.onPressed,
-                          // The arrow lines up with the title.
-                          padding: const EdgeInsetsDirectional.only(
-                            end: MonthraSpacing.x2,
+          // Scrolling moves this layer instead of repainting the page
+          // (charts, long lists) on every frame.
+          child: RepaintBoundary(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxWidth),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (back case final back?) ...[
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: MonthraTapTarget(
+                          child: ShadButton.link(
+                            onPressed: back.onPressed,
+                            // The arrow lines up with the title.
+                            padding: const EdgeInsetsDirectional.only(
+                              end: MonthraSpacing.x2,
+                            ),
+                            leading: const Icon(LucideIcons.arrowLeft300),
+                            child: ButtonLabel(back.label),
                           ),
-                          leading: const Icon(LucideIcons.arrowLeft300),
-                          child: ButtonLabel(back.label),
                         ),
                       ),
+                      const SizedBox(height: MonthraSpacing.x2),
+                    ],
+                    MonthraPageHeader(
+                      title: title,
+                      description: description,
+                      actions: actions,
                     ),
-                    const SizedBox(height: MonthraSpacing.x2),
+                    SizedBox(
+                      height: breakpoint == MonthraBreakpoint.mobile
+                          ? MonthraSpacing.x6
+                          : MonthraSpacing.x8,
+                    ),
+                    child,
                   ],
-                  MonthraPageHeader(
-                    title: title,
-                    description: description,
-                    actions: actions,
-                  ),
-                  SizedBox(
-                    height: breakpoint == MonthraBreakpoint.mobile
-                        ? MonthraSpacing.x6
-                        : MonthraSpacing.x8,
-                  ),
-                  child,
-                ],
+                ),
               ),
             ),
           ),

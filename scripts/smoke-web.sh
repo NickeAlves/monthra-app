@@ -63,6 +63,15 @@ curl -sS "$base/verify-email" | grep -q 'flutter_bootstrap.js' || fail "app rout
 curl -sSf "$base/flutter_bootstrap.js" | grep -q '"useLocalCanvasKit":true' || fail "CanvasKit must be bundled"
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/canvaskit/canvaskit.wasm")" = application/wasm ] \
   || fail "wasm content type"
+# The WebAssembly build (--wasm) sits next to the dart2js one: its module
+# and its JavaScript glue must go out with types a browser will run.
+curl -sSf "$base/flutter_bootstrap.js" | grep -q '"compileTarget":"dart2wasm"' || fail "the wasm build must be listed"
+[ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/main.dart.wasm")" = application/wasm ] \
+  || fail "main.dart.wasm content type"
+case "$(curl -sS -o /dev/null -w '%{content_type}' "$base/main.dart.mjs")" in
+  application/javascript*|text/javascript*) ;;
+  *) fail "main.dart.mjs content type" ;;
+esac
 # The UI font is bundled (font-src 'self'), served as a font and compressed.
 font="$base/assets/assets/fonts/inter/Inter-Regular.ttf"
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$font")" = font/ttf ] || fail "font content type"

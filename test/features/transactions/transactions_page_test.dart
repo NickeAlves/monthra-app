@@ -382,7 +382,7 @@ void main() {
       tester.getCenter(find.text(pt.navTransactions).last).dx,
       lessThan(x),
     );
-    expect(tester.getCenter(find.text(pt.navBudgets)).dx, greaterThan(x));
+    expect(tester.getCenter(find.text(pt.navAccounts)).dx, greaterThan(x));
 
     await tester.tap(plus);
     await tester.settle();

@@ -370,12 +370,7 @@ void main() {
       expect(find.byType(ShellBottomBar), findsOneWidget);
       expect(find.byType(ShellSidebar), findsNothing);
       final lefts = [
-        for (final label in const [
-          'Painel',
-          'Transações',
-          'Orçamentos',
-          'Mais',
-        ])
+        for (final label in const ['Painel', 'Transações', 'Contas', 'Mais'])
           tester
               .getTopLeft(
                 find.descendant(
@@ -386,7 +381,7 @@ void main() {
               .dx,
       ];
       expect(lefts, orderedEquals([...lefts]..sort()));
-      // The new-transaction button sits between Transações and Orçamentos.
+      // The new-transaction button sits between Transações and Contas.
       final plus = tester.getCenter(find.byType(NewTransactionButton)).dx;
       expect(plus, inExclusiveRange(lefts[1], lefts[2]));
       expect(find.text('Configurações'), findsNothing);
@@ -394,7 +389,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(ShellBottomBar),
-          matching: find.text('Contas'),
+          matching: find.text('Orçamentos'),
         ),
         findsNothing,
       );
@@ -414,7 +409,7 @@ void main() {
       expect(find.text('ana@example.com'), findsOneWidget);
       expectInOrder(tester, within: find.byType(ShadSheet), const [
         'Recorrências',
-        'Contas',
+        'Orçamentos',
         'Categorias',
         'Configurações',
       ]);
