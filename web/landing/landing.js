@@ -1,4 +1,4 @@
-// The public page's story: a November walks from day 1 to today, then
+// The public page's story: a month walks from day 1 to today, then
 // four taps show which side moves. The figures of each day come computed in
 // #demo (tool/build_landing.dart, checked against the app's own rules);
 // here they only add up. No innerHTML and no inline styles: the page's CSP
