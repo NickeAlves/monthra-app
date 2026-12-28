@@ -195,7 +195,7 @@ Files are saved through `FileSaver` (`lib/core/files/file_saver.dart`, on `file_
 
 The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashboard/summary?month=YYYY-MM&asOf=YYYY-MM-DD` (`asOf` is the device's today). It joins the account and category ids with `GET /accounts?includeArchived=true` and `GET /categories`. The three reads go out together.
 
-- **Month:** the device's current month, or the one in the address (`/?month=2026-10`; a value the API does not take, outside 1900-01 to 2100-12, shows the current month). The arrows move a month and "This month" comes back. Each step is a new address, so the browser's back and links work. While the next month loads, the last one stays on screen, dimmed.
+- **Month:** the device's current month, or the one in the address (`/dashboard?month=2026-10`; a value the API does not take, outside 1900-01 to 2100-12, shows the current month). The arrows move a month and "This month" comes back. Each step is a new address, so the browser's back and links work. While the next month loads, the last one stays on screen, dimmed.
 - **By currency, never converted:** the profile's default currency (Settings) gets the full dashboard, or the first currency when the person holds none in it. Each other currency follows in a compact block under its name, with its figures and accounts and no charts.
 - **Figures:** the balance (the net worth on `asOf`: the month's last day, or today; a card's debt counts against it), the month's income and expenses (the whole month, the days still to come included, with what recurrences still add) and the result (income minus expenses).
 - **Coming up** (the current month only, right under the figures): the first five entries of the **next 30 days**, every currency, under their days: what the recurrences will record (`GET /recurrences/upcoming?from&to&asOf`, marked "Projected", opens the recurrence) and the transactions already saved for a later day (`GET /transactions?from&to&limit=100&asOf`, every page, marked "Scheduled", opens the form). "See all" opens Transactions. It loads, fails and retries on its own, never holding up the rest of the dashboard.
@@ -278,7 +278,7 @@ The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashb
 
 | Path | Who | Page |
 |---|---|---|
-| `/`, `/?month=YYYY-MM` | signed in | the dashboard of the current month, or of the month given |
+| `/dashboard`, `/dashboard?month=YYYY-MM` (`/` leads there) | signed in | the dashboard of the current month, or of the month given |
 | `/transactions?month=YYYY-MM&account=&category=&kind=&tag=&q=`, `&invoice=YYYY-MM` with `account` | signed in | a month's transactions, filtered; or a card's invoice |
 | `/accounts` | signed in | the accounts by currency |
 | `/accounts/:id`, `/accounts/:id?month=YYYY-MM`, `/accounts/:id?invoice=YYYY-MM` | signed in | an account's page and its statement (this month by default); for a card, the invoice given (the open one by default) and its entries |

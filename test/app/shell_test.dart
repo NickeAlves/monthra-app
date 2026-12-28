@@ -148,7 +148,7 @@ void main() {
 
       await tester.tap(menu('Painel'));
       await tester.pumpAndSettle();
-      expect(tester.appLocation.path, '/');
+      expect(tester.appLocation.path, '/dashboard');
       expect(find.byType(DashboardPage), findsOneWidget);
       semantics.dispose();
     });

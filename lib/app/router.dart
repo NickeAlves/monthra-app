@@ -31,8 +31,13 @@ part 'router.g.dart';
 ///   pending challenge goes back to it.
 /// - Signed in, the signed-out pages go on to `from` (when it is safe, see
 ///   [safeReturnPath]) or home.
+/// - [AppRoutes.root] is home in either state (see [homeFromRoot]).
 String? authRedirect(AuthState auth, Uri uri) {
   if (auth is AuthBooting || auth is AuthUnavailable) return null;
+  if (uri.path == AppRoutes.root) {
+    final home = homeFromRoot(uri);
+    return authRedirect(auth, Uri.parse(home)) ?? home;
+  }
   final path = uri.path;
   if (AppRoutes.open.contains(path)) return null;
   final from = safeReturnPath(uri.queryParameters['from']);
@@ -52,6 +57,13 @@ String? authRedirect(AuthState auth, Uri uri) {
   final here = Uri(path: path, query: uri.hasQuery ? uri.query : null);
   return AppRoutes.withFrom(AppRoutes.login, here.toString());
 }
+
+/// Home for a visit to the root, with its query: devices open the app there,
+/// and the dashboard's old links (`/?month=`) keep working.
+String homeFromRoot(Uri uri) => Uri(
+  path: AppRoutes.home,
+  query: uri.hasQuery ? uri.query : null,
+).toString();
 
 /// [from] when it is a path of this app, null otherwise: never a scheme, a
 /// host (`//evil.com`, `/\evil.com`), a control character or a fragment, so
@@ -105,6 +117,10 @@ GoRouter router(Ref ref) {
     redirect: (context, state) => authRedirect(auth.state, state.uri),
     errorBuilder: (context, state) => const NotFoundPage(),
     routes: [
+      GoRoute(
+        path: AppRoutes.root,
+        redirect: (_, state) => homeFromRoot(state.uri),
+      ),
       // The signed-in pages, one branch per destination (its own history
       // and scroll position), inside the app shell. The branches not shown
       // keep their state and take no focus (IndexedStack excludes it).

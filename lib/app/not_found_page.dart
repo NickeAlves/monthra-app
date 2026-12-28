@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:monthra/app/routes.dart';
 import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -26,7 +27,7 @@ class NotFoundPage extends StatelessWidget {
                 message: l10n.notFoundMessage,
                 action: MonthraTapTarget(
                   child: ShadButton(
-                    onPressed: () => context.go('/'),
+                    onPressed: () => context.go(AppRoutes.home),
                     child: ButtonLabel(l10n.notFoundHome),
                   ),
                 ),

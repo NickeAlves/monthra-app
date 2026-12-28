@@ -25,7 +25,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// and expenses, the split by category, 12 months of cash flow and net
 /// worth, and each account's balance, by currency and never converted.
 ///
-/// `/?month=YYYY-MM` picks the month (a link or the browser's back moves
+/// `/dashboard?month=YYYY-MM` picks the month (a link or the browser's back moves
 /// it too); without it, or with a month the API does not take, the
 /// device's current month shows. While another month loads, the last one
 /// stays on screen, dimmed.
@@ -39,7 +39,7 @@ class DashboardPage extends ConsumerStatefulWidget {
   static YearMonth? monthOf(Uri uri) =>
       YearMonth.tryParse(uri.queryParameters['month']);
 
-  /// The address of [month]'s dashboard: `/` for [current].
+  /// The address of [month]'s dashboard: `/dashboard` for [current].
   static String location(YearMonth month, YearMonth current) => month == current
       ? AppRoutes.home
       : Uri(
