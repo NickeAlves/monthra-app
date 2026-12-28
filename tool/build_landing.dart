@@ -35,7 +35,8 @@ enum SiteLanguage {
   String get locale => tag.replaceAll('-', '_');
 }
 
-/// Ana's November: the entries on each side and the figures of every day.
+/// The demonstration's November: the entries on each side and the figures
+/// of every day.
 /// The rules are the app's; test/tool/build_landing_test.dart checks them
 /// against its own code.
 abstract final class Demo {
@@ -247,6 +248,7 @@ class _Site {
         'demo': _json(_demo()),
         'icons': read('icons.svg').trim(),
         'days': [for (var d = 1; d <= Demo.lastDay; d++) _day(d)].join('\n'),
+        'day': '${Demo.today}',
         'today': _html(
           text('js.story23', {'amount': format.money(Demo.netOn(Demo.today))}),
         ),
@@ -280,7 +282,7 @@ class _Site {
             : '',
         'name': _field('name'),
         'email': _field('email'),
-        'hosting': _field('hosting'),
+        'database': _field('database.${language.code}'),
         'updated': _isDraft(controller['updated']!)
             ? _field('updated')
             : DateFormat.yMMMMd(language.locale)

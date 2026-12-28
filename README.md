@@ -84,7 +84,7 @@ make landing-check   # fails on a stale page or a text missing from a language
 ```
 
 - **Texts:** `landing/strings/{pt,es,en}.json`, the same keys in each.
-- **Privacy policy:** fill in `landing/controller.json` (`name`, `email`, `hosting` with the country, `updated` as `YYYY-MM-DD`), review the text (it is a technical draft, not legal advice) and run `make landing`. Until then the pages carry a draft notice.
+- **Privacy policy:** fill in `landing/controller.json` (`name`, `email`, `database.*` with the country of the database in each language, `updated` as `YYYY-MM-DD`), review the text (it is a technical draft, not legal advice) and run `make landing`. Until then the pages carry a draft notice.
 - **Share images:** `web/landing/og-{pt,es,en}.png`, 1200 × 630.
 - With `make run-web` the app answers `/`; the page is at `/landing/pt.html`.
 

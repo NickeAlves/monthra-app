@@ -23,8 +23,10 @@ Map<String, Object?> _demoOf(String page) => jsonDecode(
       .firstMatch(page)![1]!,
 ) as Map<String, Object?>;
 
-void main() {
-  setUpAll(initializeDateFormatting);
+Future<void> main() async {
+  // Before the pages are built below, not in a setUpAll: the privacy
+  // policy writes its date.
+  await initializeDateFormatting();
 
   final files = buildLanding(Directory('landing'));
 

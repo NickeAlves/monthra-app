@@ -1,6 +1,8 @@
 {
-  "name": "[RESPONSÁVEL]",
-  "email": "[E-MAIL]",
-  "hosting": "[HOSPEDAGEM E PAÍS]",
-  "updated": "[DATA]"
+  "name": "Nicolas Alves Rodrigues",
+  "email": "nicke.rodrigues1125@gmail.com",
+  "database.pt": "[REGIÃO DO MONGODB ATLAS]",
+  "database.es": "[REGIÓN DE MONGODB ATLAS]",
+  "database.en": "[MONGODB ATLAS REGION]",
+  "updated": "2026-12-28"
 }
