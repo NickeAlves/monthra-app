@@ -22,7 +22,14 @@ void main() {
         null,
       ),
       // Signed out.
-      ('signed out at home', signedOut, '/', '/login'),
+      ('signed out at home', signedOut, '/dashboard', '/login'),
+      ('signed out at the root', signedOut, '/', '/login'),
+      (
+        'signed out at the root with a month',
+        signedOut,
+        '/?month=2026-10',
+        '/login?from=%2Fdashboard%3Fmonth%3D2026-10',
+      ),
       (
         'signed out on a protected page',
         signedOut,
@@ -72,8 +79,15 @@ void main() {
       ('reset link signed in', signedIn, '/reset-password#token=t', null),
       ('catalog', signedOut, '/design-system', null),
       // Signed in.
-      ('signed in at home', signedIn, '/', null),
-      ('signed in on sign-in', signedIn, '/login', '/'),
+      ('signed in at home', signedIn, '/dashboard', null),
+      ('signed in at the root', signedIn, '/', '/dashboard'),
+      (
+        'signed in at the root with a month',
+        signedIn,
+        '/?month=2026-10',
+        '/dashboard?month=2026-10',
+      ),
+      ('signed in on sign-in', signedIn, '/login', '/dashboard'),
       (
         'signed in goes back to from',
         signedIn,
@@ -81,18 +95,33 @@ void main() {
         '/budgets?month=2026-11',
       ),
       ('signed in on the MFA page', signedIn, '/login/mfa?from=%2Fa', '/a'),
-      ('signed in on sign-up', signedIn, '/register', '/'),
+      ('signed in on sign-up', signedIn, '/register', '/dashboard'),
       // A crafted from never leaves the app.
-      ('from another host', signedIn, '/login?from=%2F%2Fevil.com', '/'),
-      ('from with a backslash', signedIn, '/login?from=%2F%5Cevil.com', '/'),
+      (
+        'from another host',
+        signedIn,
+        '/login?from=%2F%2Fevil.com',
+        '/dashboard',
+      ),
+      (
+        'from with a backslash',
+        signedIn,
+        '/login?from=%2F%5Cevil.com',
+        '/dashboard',
+      ),
       (
         'from with a scheme',
         signedIn,
         '/login?from=https%3A%2F%2Fevil.com',
-        '/',
+        '/dashboard',
       ),
-      ('from relative', signedIn, '/login?from=budgets', '/'),
-      ('from to a signed-out page', signedIn, '/login?from=%2Flogin', '/'),
+      ('from relative', signedIn, '/login?from=budgets', '/dashboard'),
+      (
+        'from to a signed-out page',
+        signedIn,
+        '/login?from=%2Flogin',
+        '/dashboard',
+      ),
     ];
     for (final (name, auth, location, expected) in cases) {
       test(name, () {

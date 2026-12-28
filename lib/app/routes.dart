@@ -7,7 +7,12 @@ const bool productionBuild = String.fromEnvironment('APP_ENV') == 'production';
 /// (`{APP_PUBLIC_URL}/verify-email#token=…`), budget alerts at [budgets]
 /// (`?month=YYYY-MM`).
 abstract final class AppRoutes {
-  static const home = '/';
+  /// The site's root: the public page on the web (static, outside the app),
+  /// where devices start. Inside the app it leads to [home].
+  static const root = '/';
+
+  /// The dashboard, `?month=YYYY-MM` for another month.
+  static const home = '/dashboard';
   static const login = '/login';
   static const mfa = '/login/mfa';
   static const register = '/register';
