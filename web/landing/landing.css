@@ -50,7 +50,7 @@
 }
 
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -295,6 +295,22 @@ td {
   max-width: 1180px;
   margin: auto;
   padding-inline: clamp(16px,4cqi,48px);
+}
+
+/* The menu goes along with the scroll. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg);
+  border-bottom: 1px solid var(--edge);
+}
+
+/* A phone on its side has no height to spare. */
+@media (max-height: 420px) {
+  .top {
+    position: static;
+  }
 }
 
 .lh {
