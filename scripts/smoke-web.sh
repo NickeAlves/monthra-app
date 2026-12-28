@@ -14,7 +14,7 @@ page_nonce() { grep -o 'nonce="[0-9a-f]\{32\}"' "$1" | cut -d'"' -f2 | sort -u; 
 
 curl -sSf "$base/nginx-health" | grep -qx ok || fail "health check"
 
-curl -sS -D "$tmp/headers" -o "$tmp/index.html" "$base/"
+curl -sS -D "$tmp/headers" -o "$tmp/index.html" "$base/login"
 nonce=$(page_nonce "$tmp/index.html")
 [ -n "$nonce" ] || fail "index.html has no nonce"
 [ "$(wc -l <<< "$nonce")" -eq 1 ] || fail "index.html scripts carry different nonces"
@@ -38,6 +38,7 @@ for h in strict-transport-security x-content-type-options x-frame-options referr
 done
 ! grep -qi '^server: nginx/' "$tmp/headers" || fail "nginx version exposed"
 
+[ "$(header x-robots-tag < "$tmp/headers")" = noindex ] || fail "the app must not be indexed"
 [[ "$csp" == *"frame-src 'self'"* ]] || fail "CSP frame-src (the captcha frame): $csp"
 [ "$(header x-frame-options < "$tmp/headers")" = DENY ] || fail "the app must not be framed"
 
@@ -54,11 +55,35 @@ grep -q '<script src="turnstile.js">' "$tmp/turnstile.html" || fail "turnstile.h
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/turnstile.js")" = application/javascript ] \
   || fail "turnstile.js content type"
 
-curl -sS -o "$tmp/second.html" "$base/"
+curl -sS -o "$tmp/second.html" "$base/login"
 [ "$(page_nonce "$tmp/second.html")" != "$nonce" ] || fail "the nonce must change on every response"
 
 curl -sS "$base/verify-email" | grep -q 'flutter_bootstrap.js' || fail "app routes must serve index.html"
 [ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/missing.js")" = 404 ] || fail "a missing file must be a 404"
+
+# The public pages: plain HTML at their own addresses, the strictest CSP, and
+# not indexed while PUBLIC_ORIGIN is unset (scripts/smoke-public-origin.sh
+# checks it set).
+for page in "/ pt-BR" "/es es-ES" "/en en-US" "/privacidade pt-BR" "/es/privacidad es-ES" "/en/privacy en-US"; do
+  read -r path lang <<< "$page"
+  curl -sSf -D "$tmp/page-headers" -o "$tmp/page.html" "$base$path" || fail "$path must be served"
+  grep -q "<html lang=\"$lang\">" "$tmp/page.html" || fail "$path must be in $lang"
+  ! grep -q 'flutter_bootstrap.js\|__PUBLIC_ORIGIN__' "$tmp/page.html" || fail "$path is not the finished public page"
+  [ "$(header x-robots-tag < "$tmp/page-headers")" = noindex ] || fail "$path must be noindex without PUBLIC_ORIGIN"
+  page_csp=$(header content-security-policy < "$tmp/page-headers")
+  [[ "$page_csp" == *"script-src 'self'; style-src 'self';"* && "$page_csp" != *unsafe* ]] || fail "$path CSP: $page_csp"
+  [ "$(header x-frame-options < "$tmp/page-headers")" = DENY ] || fail "$path must not be framed"
+done
+curl -sSf "$base/" | grep -q 'href="/register"' || fail "the public page must lead to the sign-up"
+[ "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/es/")" = "301 $base/es" ] || fail "/es/ must lead to /es"
+[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/landing/pt.html")" = 404 ] || fail "the pages have one address each"
+[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/sitemap.xml")" = 404 ] || fail "no sitemap without PUBLIC_ORIGIN"
+curl -sSf "$base/robots.txt" > "$tmp/robots.txt" || fail "robots.txt"
+! grep -qi sitemap "$tmp/robots.txt" || fail "robots.txt must name no sitemap without PUBLIC_ORIGIN"
+for file in landing-boot.js landing.js landing.css og-pt.png; do
+  curl -sSf -o /dev/null "$base/landing/$file" || fail "/landing/$file"
+done
+curl -sS "$base/dashboard" | grep -q 'flutter_bootstrap.js' || fail "/dashboard must serve the app"
 
 curl -sSf "$base/flutter_bootstrap.js" | grep -q '"useLocalCanvasKit":true' || fail "CanvasKit must be bundled"
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/canvaskit/canvaskit.wasm")" = application/wasm ] \

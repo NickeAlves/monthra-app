@@ -1,0 +1,164 @@
+{{@head}}
+  <script type="application/ld+json">{{@jsonld}}</script>
+  <script type="application/json" id="demo">{{@demo}}</script>
+  <script src="/landing/landing.js" defer></script>
+</head>
+<body class="stage">
+{{@icons}}
+<a class="skip" href="#main">{{skip}}</a>
+<header class="lh in">
+  <a class="home" href="{{@path}}" aria-label="Monthra">{{@logo}}</a>
+  <nav aria-label="{{navLabel}}">
+    <a href="#month">{{navMonth}}</a>
+    <a href="#safety">{{navSafety}}</a>
+    <a href="#questions">{{navQuestions}}</a>
+  </nav>
+  <a class="btn gho" href="/login">{{signIn}}</a>
+</header>
+<main id="main">
+  <section class="d-hero">
+    <div class="in">
+      <div class="a-head">
+        <h1>{{h1}}</h1>
+        <div>
+          <p class="sub">{{sub}}</p>
+          <a class="btn pri" href="/register">{{cta}}</a>
+        </div>
+      </div>
+      <div class="lanes">
+        <div class="lname" aria-hidden="true"><span>{{accounts}}</span><span>{{portfolio}}</span></div>
+        <div class="lane" id="lane" role="group" aria-label="{{laneLabel}}">
+{{@days}}
+          <span class="walker" aria-hidden="true">A</span>
+        </div>
+      </div>
+      <div class="d-cap">
+        <p class="d-say" id="say"><span class="talk">{{@today}}</span></p>
+        <button class="btn out needs-js" id="play" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span></span></button>
+      </div>
+      <div class="d-body">
+        <div>
+          <h2 class="h3">{{accounts}}</h2>
+          <p class="mut small" id="balance-label">{{js.balanceToday}}</p>
+          <p class="big num" id="balance">{{@balance}}</p>
+          <p class="kv"><span>{{monthResult}}</span> <strong class="num up" id="net">{{@net}}</strong></p>
+        </div>
+        <div class="c-r">
+          <h2 class="h3">{{portfolio}}</h2>
+          <p class="mut small">{{portfolioValue}}</p>
+          <p class="big num" id="value">{{@value}}</p>
+          <p class="kv"><span>{{fundReturn}}</span> <strong class="num" id="rate">{{@rate}}</strong></p>
+        </div>
+      </div>
+      <div class="d-tap needs-js">
+        <div><h2>{{tapTitle}}</h2><p class="mut">{{tapHint}}</p></div>
+        <div class="taps">
+          <button type="button" data-tap="expense"><span class="tile">{{#utensils}}</span><span><b>{{tapDinner}}</b><span class="mut num">{{$12000}}</span></span></button>
+          <button type="button" data-tap="income"><span class="tile">{{#laptop}}</span><span><b>{{tapExtra}}</b><span class="mut num">{{$90000}}</span></span></button>
+          <button type="button" data-tap="buy"><span class="tile">{{#chart-candlestick}}</span><span><b>{{tapBuy}}</b><span class="mut num">{{tapBuyPrice amount=$4150}}</span></span></button>
+          <button type="button" data-tap="pay"><span class="tile">{{#banknote}}</span><span><b>{{tapPayout}}</b><span class="mut num">{{$1250}}</span></span></button>
+        </div>
+        <button class="btn gho" type="button" id="reset" disabled>{{#undo-2}}{{tapReset}}</button>
+      </div>
+      <p class="demo-note">{{demoNote}}</p>
+    </div>
+  </section>
+
+  <div id="month">
+    <section class="sc" data-scene>
+      <div class="in">
+        <div><h2>{{repTitle}}</h2><p>{{repText}}</p></div>
+        <div class="art">
+          <ul class="rep">
+            <li><span class="tile">{{#briefcase}}</span><span class="g"><b>{{evSalary}}</b><span class="mut small">{{repSalaryDay}}</span></span><span class="end"><span class="num">{{+$850000}}</span><span class="pill ok">{{#check}}{{recorded}}</span></span></li>
+            <li><span class="tile">{{#house}}</span><span class="g"><b>{{evRent}}</b><span class="mut small">{{repRentDay}}</span></span><span class="end"><span class="num">{{+$-165000}}</span><span class="pill ok">{{#check}}{{recorded}}</span></span></li>
+            <li><span class="tile">{{#repeat}}</span><span class="g"><b>{{repStreaming}}</b><span class="mut small">{{repStreamingDay}}</span></span><span class="end"><span class="num">{{+$-3990}}</span><span class="pill">{{projected}}</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="sc flip" data-scene>
+      <div class="in">
+        <div><h2>{{eatTitle}}</h2><p>{{eatText}}</p></div>
+        <div class="art">
+          <div class="plate"><span class="tile">{{#utensils}}</span><div><b>{{evDining}}</b><p class="num mut" id="eat-used">{{js.of used=$49481 limit=$60000}}</p></div></div>
+          <div class="bar fat"><i id="eat-bar"></i></div>
+          <p id="eat-status" aria-live="polite"><strong class="warn">{{js.near}}</strong> <span>{{js.nearText amount=$10519}}</span></p>
+          <div class="pair needs-js">
+            <button class="btn pri" type="button" id="eat-more">{{#plus}}{{eatMore amount=$4500}}</button>
+            <button class="btn gho" type="button" id="eat-undo" disabled>{{undo}}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sc" data-scene>
+      <div class="in">
+        <div><h2>{{cardTitle}}</h2><p>{{cardText}}</p></div>
+        <div class="art">
+          <p class="buy">{{cardBuy amount=$120000}}</p>
+          <ul class="bills">
+            <li><span class="slot"><span class="bit num">{{$40000}}</span></span><span class="small">{{monthDec}}</span></li>
+            <li><span class="slot"><span class="bit num">{{$40000}}</span></span><span class="small">{{monthJan}}</span></li>
+            <li><span class="slot"><span class="bit num">{{$40000}}</span></span><span class="small">{{monthFeb}}</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="sc flip green" data-scene>
+      <div class="in">
+        <div><h2>{{quoteTitle}}</h2><p>{{quoteText}}</p></div>
+        <div class="art">
+          <p class="small mut">{{quoteWorth n=11}}</p>
+          <p class="big num" id="fund">{{@fund}}</p>
+          <div class="two-bars">
+            <span>{{averagePrice}}</span><div class="bar fat"><i id="average-bar"></i></div><span class="num">{{@average}}</span>
+            <span>{{quote}}</span><div class="bar fat"><i id="quote-bar"></i></div><span class="num" id="quote">{{$4150}}</span>
+          </div>
+          <p class="small" id="gain" aria-live="polite">{{@gain}}</p>
+          <div class="pair needs-js">
+            <button class="btn out" type="button" data-quote="-200">{{quoteDown amount=$200}}</button>
+            <button class="btn lite" type="button" data-quote="200">{{quoteUp amount=$200}}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" id="safety">
+    <div class="in">
+      <h2>{{factsTitle}}</h2>
+      <p>{{factsText}}</p>
+      <ul class="facts">
+        <li>{{#banknote}}<div><h3>{{factBankTitle}}</h3><p>{{factBankText}}</p></div></li>
+        <li>{{#shield-check}}<div><h3>{{factMfaTitle}}</h3><p>{{factMfaText}}</p></div></li>
+        <li>{{#key-round}}<div><h3>{{factPasswordTitle}}</h3><p>{{factPasswordText}}</p></div></li>
+        <li>{{#monitor-smartphone}}<div><h3>{{factSessionsTitle}}</h3><p>{{factSessionsText}}</p></div></li>
+        <li>{{#download}}<div><h3>{{factExportTitle}}</h3><p>{{factExportText}}</p></div></li>
+        <li>{{#trash-2}}<div><h3>{{factDeleteTitle}}</h3><p>{{factDeleteText}}</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="questions">
+    <div class="in split">
+      <div><h2>{{faqTitle}}</h2><p>{{faqText}}</p></div>
+      <div>
+        <details open><summary>{{q1}}{{#chevron-down}}</summary><p>{{a1}}</p></details>
+        <details><summary>{{q2}}{{#chevron-down}}</summary><p>{{a2}}</p></details>
+        <details><summary>{{q3}}{{#chevron-down}}</summary><p>{{a3}}</p></details>
+        <details><summary>{{q4}}{{#chevron-down}}</summary><p>{{a4}}</p></details>
+        <details><summary>{{q5}}{{#chevron-down}}</summary><p>{{a5}}</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer green">
+    <div class="in">
+      <div><h2>{{offerTitle}}</h2><p>{{offerText}}</p></div>
+      <a class="btn lite" href="/register">{{cta}}</a>
+    </div>
+  </section>
+</main>
+{{@footer}}
+</body>
+</html>

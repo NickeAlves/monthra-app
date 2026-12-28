@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>__PUBLIC_ORIGIN__/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="__PUBLIC_ORIGIN__/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="__PUBLIC_ORIGIN__/es"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="__PUBLIC_ORIGIN__/en"/>
+  </url>
+  <url>
+    <loc>__PUBLIC_ORIGIN__/es</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="__PUBLIC_ORIGIN__/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="__PUBLIC_ORIGIN__/es"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="__PUBLIC_ORIGIN__/en"/>
+  </url>
+  <url>
+    <loc>__PUBLIC_ORIGIN__/en</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="__PUBLIC_ORIGIN__/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="__PUBLIC_ORIGIN__/es"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="__PUBLIC_ORIGIN__/en"/>
+  </url>
+  <url>
+    <loc>__PUBLIC_ORIGIN__/privacidade</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="__PUBLIC_ORIGIN__/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="__PUBLIC_ORIGIN__/es/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="__PUBLIC_ORIGIN__/en/privacy"/>
+  </url>
+  <url>
+    <loc>__PUBLIC_ORIGIN__/es/privacidad</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="__PUBLIC_ORIGIN__/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="__PUBLIC_ORIGIN__/es/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="__PUBLIC_ORIGIN__/en/privacy"/>
+  </url>
+  <url>
+    <loc>__PUBLIC_ORIGIN__/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="__PUBLIC_ORIGIN__/privacidade"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="__PUBLIC_ORIGIN__/es/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="__PUBLIC_ORIGIN__/en/privacy"/>
+  </url>
+</urlset>
