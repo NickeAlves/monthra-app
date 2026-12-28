@@ -570,6 +570,7 @@ details p {
 }
 
 .lane button>span {
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1161,10 +1162,6 @@ html:not(.js) .walker {
   margin-top: 20px;
 }
 
-.lane button > span {
-  grid-row: 1;
-}
-
 .lane button > b {
   grid-row: 2;
 }
@@ -1223,6 +1220,7 @@ html:not(.js) .walker {
 }
 
 .foot p {
+  align-self: center;
   margin-right: auto;
 }
 
@@ -1246,10 +1244,6 @@ html:not(.js) .walker {
 .foot a[aria-current] {
   color: var(--ink);
   text-decoration: none;
-}
-
-.foot p {
-  align-self: center;
 }
 
 @container (max-width: 880px) {

@@ -38,7 +38,7 @@ for h in strict-transport-security x-content-type-options x-frame-options referr
 done
 ! grep -qi '^server: nginx/' "$tmp/headers" || fail "nginx version exposed"
 
-[ "$(header x-robots-tag < "$tmp/headers")" = noindex ] || fail "the app must not be indexed"
+[[ "$(header x-robots-tag < "$tmp/headers")" = noindex ]] || fail "the app must not be indexed"
 [[ "$csp" == *"frame-src 'self'"* ]] || fail "CSP frame-src (the captcha frame): $csp"
 [ "$(header x-frame-options < "$tmp/headers")" = DENY ] || fail "the app must not be framed"
 
@@ -69,15 +69,15 @@ for page in "/ pt-BR" "/es es-ES" "/en en-US" "/privacidade pt-BR" "/es/privacid
   curl -sSf -D "$tmp/page-headers" -o "$tmp/page.html" "$base$path" || fail "$path must be served"
   grep -q "<html lang=\"$lang\">" "$tmp/page.html" || fail "$path must be in $lang"
   ! grep -q 'flutter_bootstrap.js\|__PUBLIC_ORIGIN__' "$tmp/page.html" || fail "$path is not the finished public page"
-  [ "$(header x-robots-tag < "$tmp/page-headers")" = noindex ] || fail "$path must be noindex without PUBLIC_ORIGIN"
+  [[ "$(header x-robots-tag < "$tmp/page-headers")" = noindex ]] || fail "$path must be noindex without PUBLIC_ORIGIN"
   page_csp=$(header content-security-policy < "$tmp/page-headers")
   [[ "$page_csp" == *"script-src 'self'; style-src 'self';"* && "$page_csp" != *unsafe* ]] || fail "$path CSP: $page_csp"
-  [ "$(header x-frame-options < "$tmp/page-headers")" = DENY ] || fail "$path must not be framed"
+  [[ "$(header x-frame-options < "$tmp/page-headers")" = DENY ]] || fail "$path must not be framed"
 done
 curl -sSf "$base/" | grep -q 'href="/register"' || fail "the public page must lead to the sign-up"
-[ "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/es/")" = "301 $base/es" ] || fail "/es/ must lead to /es"
-[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/landing/pt.html")" = 404 ] || fail "the pages have one address each"
-[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/sitemap.xml")" = 404 ] || fail "no sitemap without PUBLIC_ORIGIN"
+[[ "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/es/")" = "301 $base/es" ]] || fail "/es/ must lead to /es"
+[[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/landing/pt.html")" = 404 ]] || fail "the pages have one address each"
+[[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/sitemap.xml")" = 404 ]] || fail "no sitemap without PUBLIC_ORIGIN"
 curl -sSf "$base/robots.txt" > "$tmp/robots.txt" || fail "robots.txt"
 ! grep -qi sitemap "$tmp/robots.txt" || fail "robots.txt must name no sitemap without PUBLIC_ORIGIN"
 for file in landing-boot.js landing.js landing.css og-pt.png; do

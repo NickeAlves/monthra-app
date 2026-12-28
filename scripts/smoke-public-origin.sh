@@ -13,11 +13,11 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 flags=(--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true)
 
 refuses() { # <PUBLIC_ORIGIN> <words of the reason>
-  local out
-  if out=$(docker run --rm "${flags[@]}" -e "PUBLIC_ORIGIN=$1" "$image" nginx -t 2>&1); then
-    fail "PUBLIC_ORIGIN='$1' must stop the container"
+  local origin=$1 reason=$2 out
+  if out=$(docker run --rm "${flags[@]}" -e "PUBLIC_ORIGIN=$origin" "$image" nginx -t 2>&1); then
+    fail "PUBLIC_ORIGIN='$origin' must stop the container"
   fi
-  grep -q "$2" <<< "$out" || fail "PUBLIC_ORIGIN='$1' stopped for another reason: $out"
+  grep -q "$reason" <<< "$out" || fail "PUBLIC_ORIGIN='$origin' stopped for another reason: $out"
 }
 refuses 'http://monthra.example' 'must be https'
 refuses 'https://monthra.example/path' 'must be https'
@@ -35,18 +35,23 @@ chmod -R a+rX "$tmp"
 
 docker run -d --name "$name" "${flags[@]}" -e "PUBLIC_ORIGIN=$origin" \
   -v "$tmp/landing:/usr/share/nginx/html/landing:ro" -p 127.0.0.1::8080 "$image" >/dev/null
-base="http://$(docker port "$name" 8080/tcp | head -1)"
-for _ in $(seq 50); do curl -sf "$base/nginx-health" >/dev/null && break; sleep 0.2; done
+address=$(docker port "$name" 8080/tcp | head -1)
+get() { # <path> [curl options]
+  local path=$1
+  shift
+  curl -sSf "$@" "http://$address$path" # NOSONAR: the container's port on 127.0.0.1
+}
+for _ in $(seq 50); do get /nginx-health >/dev/null 2>&1 && break; sleep 0.2; done
 
-curl -sSf -D "$tmp/headers" -o "$tmp/en.html" "$base/en"
+get /en -D "$tmp/headers" -o "$tmp/en.html"
 ! grep -qi '^x-robots-tag' "$tmp/headers" || fail "the public pages must be indexable"
 grep -q "<link rel=\"canonical\" href=\"$origin/en\">" "$tmp/en.html" || fail "canonical address"
 grep -q "hreflang=\"es-ES\" href=\"$origin/es\"" "$tmp/en.html" || fail "alternate languages"
 ! grep -q __PUBLIC_ORIGIN__ "$tmp/en.html" || fail "address placeholder left in the page"
-curl -sSf "$base/robots.txt" | grep -qx "Sitemap: $origin/sitemap.xml" || fail "robots.txt names the sitemap"
-curl -sSf "$base/sitemap.xml" > "$tmp/sitemap.xml"
-[ "$(grep -c "<loc>$origin/" "$tmp/sitemap.xml")" -eq 6 ] || fail "the sitemap lists the six pages"
+get /robots.txt | grep -qx "Sitemap: $origin/sitemap.xml" || fail "robots.txt names the sitemap"
+get /sitemap.xml > "$tmp/sitemap.xml"
+[[ "$(grep -c "<loc>$origin/" "$tmp/sitemap.xml")" -eq 6 ]] || fail "the sitemap lists the six pages"
 ! grep -q __PUBLIC_ORIGIN__ "$tmp/sitemap.xml" || fail "address placeholder left in the sitemap"
-curl -sSf -D - -o /dev/null "$base/login" | grep -qi '^x-robots-tag: noindex' || fail "the app must stay noindex"
+get /login -D - -o /dev/null | grep -qi '^x-robots-tag: noindex' || fail "the app must stay noindex"
 
 echo "public origin test passed ($image)"

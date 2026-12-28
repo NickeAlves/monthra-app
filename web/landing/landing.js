@@ -19,7 +19,10 @@
     maximumFractionDigits: 2,
     useGrouping: 'always',
   });
-  const sign = (n, always) => (n < 0 ? '\u2212' : always && n > 0 ? '+' : '');
+  const sign = (n, always) => {
+    if (n < 0) return '\u2212';
+    return always && n > 0 ? '+' : '';
+  };
   const money = (cents, always) =>
     sign(cents, always) + demo.money.replace('#', digits.format(Math.abs(cents) / 100));
   const percent = (hundredths) =>
@@ -137,6 +140,10 @@
     return list.length ? list.join(' ' + text.and + ' ') + '.' : text.quiet;
   }
 
+  function balanceLabel() {
+    if (day > TODAY) return text.balanceAhead;
+    return day === TODAY ? text.balanceToday : fill(text.balanceOn, { day });
+  }
   function draw(playing) {
     days.forEach((b, i) => {
       const d = i + 1;
@@ -156,8 +163,7 @@
       say.replaceChildren(talk);
     }
     const now = at(day);
-    $('#balance-label').textContent =
-      day > TODAY ? text.balanceAhead : day === TODAY ? text.balanceToday : fill(text.balanceOn, { day });
+    $('#balance-label').textContent = balanceLabel();
     count($('#balance'), now.balance, (v) => money(v));
     count($('#net'), now.net, (v) => money(v, true));
     $('#net').classList.toggle('up', now.net > 0);
@@ -186,7 +192,8 @@
   const play = $('#play');
   function label() {
     play.querySelector('use').setAttribute('href', timer ? '#i-pause' : '#i-play');
-    play.lastElementChild.textContent = timer ? text.pause : day >= TODAY ? text.replay : text.resume;
+    const next = day >= TODAY ? text.replay : text.resume;
+    play.lastElementChild.textContent = timer ? text.pause : next;
   }
   function stop() {
     clearTimeout(timer);

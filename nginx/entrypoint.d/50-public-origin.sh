@@ -17,6 +17,7 @@ if [ -n "$origin" ]; then
     "" | *[!A-Za-z0-9.:-]* | .* | -* | :*)
       echo "$0: PUBLIC_ORIGIN must be https://host, got '$origin'" >&2
       exit 1 ;;
+    *) ;;
   esac
   if grep -lq 'data-draft' "$pages"/privacy-*.html; then
     echo "$0: the privacy policy still has fields to fill in" \
