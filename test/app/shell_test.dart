@@ -10,6 +10,7 @@ import 'package:monthra/app/shell/app_shell.dart';
 import 'package:monthra/app/shell/shell_bottom_bar.dart';
 import 'package:monthra/app/shell/shell_sidebar.dart';
 import 'package:monthra/app/shell/widgets/new_transaction_button.dart';
+import 'package:monthra/app/shell/widgets/shell_brand.dart';
 import 'package:monthra/core/config/env.dart';
 import 'package:monthra/core/design_system/catalog/design_system_catalog.dart';
 import 'package:monthra/core/design_system/design_system.dart';
@@ -148,7 +149,7 @@ void main() {
 
       await tester.tap(menu('Painel'));
       await tester.pumpAndSettle();
-      expect(tester.appLocation.path, '/');
+      expect(tester.appLocation.path, '/dashboard');
       expect(find.byType(DashboardPage), findsOneWidget);
       semantics.dispose();
     });
@@ -322,6 +323,61 @@ void main() {
         {'locale': 'en-US'},
       ]);
       expect(tester.appContainer.read(appLocaleProvider), AppLocale.enUs);
+    });
+  });
+
+  group('in a short window', () {
+    for (final size in const [Size(1280, 520), Size(800, 520)]) {
+      testWidgets('only the destinations scroll at $size', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpShell(tester, size: size);
+        Finder icon(IconData icon) => find.descendant(
+          of: find.byType(ShellSidebar),
+          matching: find.byIcon(icon),
+        );
+        final fixed = [
+          find.descendant(
+            of: find.byType(ShellSidebar),
+            matching: find.byType(ShellBrand),
+          ),
+          icon(LucideIcons.plus300),
+          icon(LucideIcons.logOut300),
+        ];
+        final before = [for (final f in fixed) tester.getRect(f)];
+        for (final rect in before) {
+          expect(rect.top, greaterThanOrEqualTo(0));
+          expect(rect.bottom, lessThanOrEqualTo(size.height));
+        }
+        final settings = icon(LucideIcons.settings300);
+        final settingsBefore = tester.getRect(settings);
+
+        await tester.drag(
+          icon(LucideIcons.layoutDashboard300),
+          const Offset(0, -400),
+        );
+        await tester.pumpAndSettle();
+
+        expect([for (final f in fixed) tester.getRect(f)], before);
+        expect(tester.getRect(settings).top, lessThan(settingsBefore.top));
+        await tester.tap(settings);
+        await tester.pumpAndSettle();
+        expect(find.byType(SettingsPage), findsOneWidget);
+        semantics.dispose();
+      });
+    }
+
+    testWidgets('the whole column scrolls when there is no room for a list', (
+      tester,
+    ) async {
+      await pumpShell(tester, size: const Size(800, 340));
+      expect(tester.takeException(), isNull);
+      final signOut = find.descendant(
+        of: find.byType(ShellSidebar),
+        matching: find.byIcon(LucideIcons.logOut300),
+      );
+      await tester.ensureVisible(signOut);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(signOut).bottom, lessThanOrEqualTo(340));
     });
   });
 

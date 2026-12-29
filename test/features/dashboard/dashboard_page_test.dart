@@ -268,7 +268,7 @@ void main() {
     expect(find.text(pt.accountFormNewDescription), findsNothing);
     expect(find.text(pt.accountFormCreated), findsOneWidget);
     // Still on the dashboard, read again.
-    expect(tester.appLocation.path, '/');
+    expect(tester.appLocation.path, '/dashboard');
     expect(summaryQueries(server).length, greaterThan(summaries));
     expect(find.text(pt.dashboardEmptyTitle), findsNothing);
   });
@@ -286,7 +286,7 @@ void main() {
     expect(find.text(pt.dashboardThisMonth), findsNothing);
 
     await tester.tapLabel(pt.dashboardPreviousMonth);
-    expect(tester.appLocation.toString(), '/?month=2026-10');
+    expect(tester.appLocation.toString(), '/dashboard?month=2026-10');
     expect(find.text('Outubro de 2026'), findsOneWidget);
     expect(summaryQueries(server).last, {
       'month': '2026-10',
@@ -295,29 +295,43 @@ void main() {
 
     await tester.tapLabel(pt.dashboardNextMonth);
     await tester.tapLabel(pt.dashboardNextMonth);
-    expect(tester.appLocation.toString(), '/?month=2026-12');
+    expect(tester.appLocation.toString(), '/dashboard?month=2026-12');
     // A month to come: no net worth past today, the balance of today.
     expect(find.text(brl(demoNetWorth)), findsOneWidget);
 
     await tester.tap(find.text(pt.dashboardThisMonth));
     await tester.settle();
-    expect(tester.appLocation.toString(), '/');
+    expect(tester.appLocation.toString(), '/dashboard');
     expect(find.text('Novembro de 2026'), findsOneWidget);
   });
 
   testWidgets('a link opens its month; a wrong one the current month', (
     tester,
   ) async {
-    final server = await pumpDashboard(tester, location: '/?month=2026-03');
+    final server = await pumpDashboard(
+      tester,
+      location: '/dashboard?month=2026-03',
+    );
     expect(find.text('Março de 2026'), findsOneWidget);
     expect(summaryQueries(server).single['month'], '2026-03');
     expect(find.text(pt.dashboardThisMonth), findsOneWidget);
   });
 
+  testWidgets('the root opens the dashboard and keeps the month', (
+    tester,
+  ) async {
+    await pumpDashboard(tester, location: '/?month=2026-03');
+    expect(tester.appLocation.toString(), '/dashboard?month=2026-03');
+    expect(find.text('Março de 2026'), findsOneWidget);
+  });
+
   testWidgets('an address with a month the API refuses shows this month', (
     tester,
   ) async {
-    final server = await pumpDashboard(tester, location: '/?month=2026-13');
+    final server = await pumpDashboard(
+      tester,
+      location: '/dashboard?month=2026-13',
+    );
     expect(find.text('Novembro de 2026'), findsOneWidget);
     expect(summaryQueries(server).single['month'], '2026-11');
   });
@@ -325,7 +339,7 @@ void main() {
   testWidgets('the oldest month the API takes has no month before', (
     tester,
   ) async {
-    await pumpDashboard(tester, location: '/?month=1900-01');
+    await pumpDashboard(tester, location: '/dashboard?month=1900-01');
     final previous = tester.widget<ShadIconButton>(
       button(pt.dashboardPreviousMonth),
     );
@@ -445,16 +459,16 @@ void main() {
 
   test('the address of a month', () {
     const now = YearMonth(2026, 11);
-    expect(DashboardPage.location(now, now), '/');
+    expect(DashboardPage.location(now, now), '/dashboard');
     expect(
       DashboardPage.location(const YearMonth(2026, 3), now),
-      '/?month=2026-03',
+      '/dashboard?month=2026-03',
     );
     expect(
-      DashboardPage.monthOf(Uri.parse('/?month=2026-03')),
+      DashboardPage.monthOf(Uri.parse('/dashboard?month=2026-03')),
       const YearMonth(2026, 3),
     );
-    expect(DashboardPage.monthOf(Uri.parse('/')), isNull);
+    expect(DashboardPage.monthOf(Uri.parse('/dashboard')), isNull);
   });
 
   group('coming up', () {
@@ -502,7 +516,10 @@ void main() {
     });
 
     testWidgets('only on the current month', (tester) async {
-      final server = await pumpDashboard(tester, location: '/?month=2026-10');
+      final server = await pumpDashboard(
+        tester,
+        location: '/dashboard?month=2026-10',
+      );
       expect(find.text(pt.dashboardUpcomingTitle), findsNothing);
       expect(sentTo(server, 'GET', '/api/v1/recurrences/upcoming'), isEmpty);
     });
@@ -664,7 +681,7 @@ void main() {
             ),
           ],
         ),
-        location: '/?month=2026-10',
+        location: '/dashboard?month=2026-10',
         size: tall,
       );
 
