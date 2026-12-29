@@ -48,10 +48,13 @@ get /en -D "$tmp/headers" -o "$tmp/en.html"
 grep -q "<link rel=\"canonical\" href=\"$origin/en\">" "$tmp/en.html" || fail "canonical address"
 grep -q "hreflang=\"es-ES\" href=\"$origin/es\"" "$tmp/en.html" || fail "alternate languages"
 ! grep -q __PUBLIC_ORIGIN__ "$tmp/en.html" || fail "address placeholder left in the page"
-get /robots.txt | grep -qx "Sitemap: $origin/sitemap.xml" || fail "robots.txt names the sitemap"
+# To a file first: `get | grep -q` fails now and then with pipefail (see smoke-web.sh).
+get /robots.txt -o "$tmp/robots.txt"
+grep -qx "Sitemap: $origin/sitemap.xml" "$tmp/robots.txt" || fail "robots.txt names the sitemap"
 get /sitemap.xml > "$tmp/sitemap.xml"
 [[ "$(grep -c "<loc>$origin/" "$tmp/sitemap.xml")" -eq 6 ]] || fail "the sitemap lists the six pages"
 ! grep -q __PUBLIC_ORIGIN__ "$tmp/sitemap.xml" || fail "address placeholder left in the sitemap"
-get /login -D - -o /dev/null | grep -qi '^x-robots-tag: noindex' || fail "the app must stay noindex"
+get /login -D "$tmp/login-headers" -o /dev/null
+grep -qi '^x-robots-tag: noindex' "$tmp/login-headers" || fail "the app must stay noindex"
 
 echo "public origin test passed ($image)"
