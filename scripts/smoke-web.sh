@@ -7,12 +7,16 @@ base=${1:-http://127.0.0.1:8080}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+# Answers go to a file before grep reads them: with pipefail, `curl | grep -q`
+# fails now and then, because grep leaves at the first match and curl then
+# cannot write the rest (exit 23).
 fail() { echo "FAIL: $*" >&2; exit 1; }
 header() { grep -i "^$1:" | head -1 | cut -d' ' -f2- | tr -d '\r'; }
 # Every script tag carries the same per-response nonce (boot.js, flutter_bootstrap.js).
 page_nonce() { grep -o 'nonce="[0-9a-f]\{32\}"' "$1" | cut -d'"' -f2 | sort -u; }
 
-curl -sSf "$base/nginx-health" | grep -qx ok || fail "health check"
+curl -sSf -o "$tmp/health" "$base/nginx-health" || fail "health check"
+grep -qx ok "$tmp/health" || fail "health check"
 
 curl -sS -D "$tmp/headers" -o "$tmp/index.html" "$base/login"
 nonce=$(page_nonce "$tmp/index.html")
@@ -58,7 +62,8 @@ grep -q '<script src="turnstile.js">' "$tmp/turnstile.html" || fail "turnstile.h
 curl -sS -o "$tmp/second.html" "$base/login"
 [ "$(page_nonce "$tmp/second.html")" != "$nonce" ] || fail "the nonce must change on every response"
 
-curl -sS "$base/verify-email" | grep -q 'flutter_bootstrap.js' || fail "app routes must serve index.html"
+curl -sS -o "$tmp/verify-email.html" "$base/verify-email"
+grep -q 'flutter_bootstrap.js' "$tmp/verify-email.html" || fail "app routes must serve index.html"
 [ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/missing.js")" = 404 ] || fail "a missing file must be a 404"
 
 # The public pages: plain HTML at their own addresses, the strictest CSP, and
@@ -74,7 +79,8 @@ for page in "/ pt-BR" "/es es-ES" "/en en-US" "/privacidade pt-BR" "/es/privacid
   [[ "$page_csp" == *"script-src 'self'; style-src 'self';"* && "$page_csp" != *unsafe* ]] || fail "$path CSP: $page_csp"
   [[ "$(header x-frame-options < "$tmp/page-headers")" = DENY ]] || fail "$path must not be framed"
 done
-curl -sSf "$base/" | grep -q 'href="/register"' || fail "the public page must lead to the sign-up"
+curl -sSf -o "$tmp/landing.html" "$base/" || fail "/ must be served"
+grep -q 'href="/register"' "$tmp/landing.html" || fail "the public page must lead to the sign-up"
 [[ "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/es/")" = "301 $base/es" ]] || fail "/es/ must lead to /es"
 [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/landing/pt.html")" = 404 ]] || fail "the pages have one address each"
 [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/sitemap.xml")" = 404 ]] || fail "no sitemap without PUBLIC_ORIGIN"
@@ -83,14 +89,16 @@ curl -sSf "$base/robots.txt" > "$tmp/robots.txt" || fail "robots.txt"
 for file in landing-boot.js landing.js landing.css og-pt.png; do
   curl -sSf -o /dev/null "$base/landing/$file" || fail "/landing/$file"
 done
-curl -sS "$base/dashboard" | grep -q 'flutter_bootstrap.js' || fail "/dashboard must serve the app"
+curl -sS -o "$tmp/dashboard.html" "$base/dashboard"
+grep -q 'flutter_bootstrap.js' "$tmp/dashboard.html" || fail "/dashboard must serve the app"
 
-curl -sSf "$base/flutter_bootstrap.js" | grep -q '"useLocalCanvasKit":true' || fail "CanvasKit must be bundled"
+curl -sSf -o "$tmp/flutter_bootstrap.js" "$base/flutter_bootstrap.js" || fail "flutter_bootstrap.js must be served"
+grep -q '"useLocalCanvasKit":true' "$tmp/flutter_bootstrap.js" || fail "CanvasKit must be bundled"
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/canvaskit/canvaskit.wasm")" = application/wasm ] \
   || fail "wasm content type"
 # The WebAssembly build (--wasm) sits next to the dart2js one: its module
 # and its JavaScript glue must go out with types a browser will run.
-curl -sSf "$base/flutter_bootstrap.js" | grep -q '"compileTarget":"dart2wasm"' || fail "the wasm build must be listed"
+grep -q '"compileTarget":"dart2wasm"' "$tmp/flutter_bootstrap.js" || fail "the wasm build must be listed"
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/main.dart.wasm")" = application/wasm ] \
   || fail "main.dart.wasm content type"
 case "$(curl -sS -o /dev/null -w '%{content_type}' "$base/main.dart.mjs")" in
@@ -100,16 +108,18 @@ esac
 # The UI font is bundled (font-src 'self'), served as a font and compressed.
 font="$base/assets/assets/fonts/inter/Inter-Regular.ttf"
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$font")" = font/ttf ] || fail "font content type"
-curl -sS -H 'Accept-Encoding: gzip' -D - -o /dev/null "$font" | grep -qi '^content-encoding: gzip' \
+curl -sS -H 'Accept-Encoding: gzip' -D "$tmp/font-headers" -o /dev/null "$font"
+grep -qi '^content-encoding: gzip' "$tmp/font-headers" \
   || fail "fonts must be served compressed"
 # tool/prune_web_fonts.dart ran: the icon font weights the app does not draw
 # with are gone, and the one it does (300, the 1.5 px stroke) stays.
 manifest=$(curl -sSf "$base/assets/FontManifest.json")
-! printf '%s' "$manifest" | grep -q 'lucide_icons_flutter/Lucide[124-6]00' \
+! grep -q 'lucide_icons_flutter/Lucide[124-6]00' <<< "$manifest" \
   || fail "unused Lucide weights still in FontManifest.json"
-printf '%s' "$manifest" | grep -q 'lucide_icons_flutter/Lucide300"' \
+grep -q 'lucide_icons_flutter/Lucide300"' <<< "$manifest" \
   || fail "the Lucide 300 weight the app draws with is missing"
-curl -sS -H 'Accept-Encoding: gzip' -D - -o /dev/null "$base/main.dart.js" | grep -qi '^content-encoding: gzip' \
+curl -sS -H 'Accept-Encoding: gzip' -D "$tmp/js-headers" -o /dev/null "$base/main.dart.js"
+grep -qi '^content-encoding: gzip' "$tmp/js-headers" \
   || fail "main.dart.js must be served compressed"
 
 echo "smoke test passed ($base)"
