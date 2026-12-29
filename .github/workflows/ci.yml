@@ -53,6 +53,8 @@ jobs:
       # §7.6: every language has every key (gen-l10n only warns).
       - name: Translations agree
         run: dart run tool/check_l10n.dart
+      - name: Public pages are current
+        run: dart run tool/build_landing.dart --check
       # The localizations and Riverpod providers are generated and committed:
       # regenerate them and fail on any difference (make gen).
       - name: Generated code is current
@@ -155,6 +157,7 @@ jobs:
             sleep 1
           done
           scripts/smoke-web.sh http://127.0.0.1:8080
+          scripts/smoke-public-origin.sh monthra-app:ci
 
   android:
     name: android

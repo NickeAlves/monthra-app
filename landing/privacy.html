@@ -1,0 +1,61 @@
+{{@head}}
+</head>
+<body class="stage">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="top">
+  <div class="lh in">
+    <a class="home" href="{{@homePath}}" aria-label="Monthra">{{@logo}}</a>
+    <a class="btn gho" href="{{@homePath}}">{{backHome}}</a>
+  </div>
+</header>
+<main id="main" class="in policy">
+{{@draft}}
+  <h1>{{p.title}}</h1>
+  <p class="mut">{{p.updated}} {{@updated}}</p>
+  <p class="sub">{{p.intro}}</p>
+  <h2>{{p.whoTitle}}</h2>
+  <p>{{p.whoText}} {{@name}}. {{p.contact}} {{@email}}.</p>
+  <h2>{{p.storedTitle}}</h2>
+  <ul>
+    <li>{{p.stored1}}</li>
+    <li>{{p.stored2}}</li>
+    <li>{{p.stored3}}</li>
+    <li>{{p.stored4}}</li>
+    <li>{{p.stored5}}</li>
+    <li>{{p.stored6}}</li>
+  </ul>
+  <h2>{{p.notTitle}}</h2>
+  <p>{{p.notText}}</p>
+  <h2>{{p.whyTitle}}</h2>
+  <ul>
+    <li>{{p.why1}}</li>
+    <li>{{p.why2}}</li>
+    <li>{{p.why3}}</li>
+  </ul>
+  <h2>{{p.keepTitle}}</h2>
+  <ul>
+    <li>{{p.keep1}}</li>
+    <li>{{p.keep2}}</li>
+  </ul>
+  <h2>{{p.shareTitle}}</h2>
+  <ul>
+    <li>{{p.share1}}</li>
+    <li>{{p.shareDatabase}} {{@database}}.</li>
+    <li>{{p.share2}}</li>
+    <li>{{p.share3}}</li>
+  </ul>
+  <h2>{{p.cookiesTitle}}</h2>
+  <p>{{p.cookiesText}}</p>
+  <h2>{{p.rightsTitle}}</h2>
+  <ul>
+    <li>{{p.rights1}}</li>
+    <li>{{p.rights2}}</li>
+    <li>{{p.rights3}}</li>
+    <li>{{p.rights4}}</li>
+  </ul>
+  <h2>{{p.changesTitle}}</h2>
+  <p>{{p.changesText}}</p>
+</main>
+{{@footer}}
+</body>
+</html>

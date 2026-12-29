@@ -382,6 +382,10 @@ final class InvestmentStore {
     ),
   };
 
+  /// The position of investment [id], as `GET /investments` answers it.
+  Map<String, Object?> positionOf(String id) =>
+      _shown(_find(id)!)['position']! as Map<String, Object?>;
+
   Reply _portfolio() {
     final shown = [for (final i in investments) _shown(i)];
     final byCurrency = <String, List<Map<String, Object?>>>{};

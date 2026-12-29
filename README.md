@@ -70,7 +70,23 @@ make staging-down
 
 **Railway:** the image proxies `/api` to `API_UPSTREAM` (`host:port`, default `monthra-api:8080` for the compose network). On the app service set `API_UPSTREAM=<server service name>.railway.internal:8080` (private networking) and, for a staging service, the build variable `FLUTTER_ENV=staging` (the Dockerfile builds `production` when the argument is missing; `docker compose` and `make build` pass `local`); the public domain targets port 8080. The resolver comes from the container's `/etc/resolv.conf`, so the same image works in both places.
 
+**`PUBLIC_ORIGIN`** (runtime, `https://host` with no path) is the site's public address. Without it every page answers `X-Robots-Tag: noindex` and there is no sitemap: leave it unset on staging. Set it in production to let search engines in; the container refuses to start while the privacy policy has fields to fill in (see [Public page](#public-page)).
+
 A real staging deployment sits behind the monthra-infra proxy (TLS, `/api` routing). The server's `HTTP_TRUSTED_PROXIES` must then name that proxy, so rate limits see the client's address.
+
+## Public page
+
+`/` (pt-BR), `/es` and `/en` are plain HTML, built from `landing/` into `web/landing/`, and so is the privacy policy (`/privacidade`, `/es/privacidad`, `/en/privacy`). Someone signed in on the browser goes on to `/dashboard`; `/?ver=1` shows the page anyway.
+
+```bash
+make landing         # rebuild after editing landing/ (commit the result)
+make landing-check   # fails on a stale page or a text missing from a language
+```
+
+- **Texts:** `landing/strings/{pt,es,en}.json`, the same keys in each.
+- **Privacy policy:** fill in `landing/controller.json` (`name`, `email`, `database.*` with the country of the database in each language, `updated` as `YYYY-MM-DD`), review the text (it is a technical draft, not legal advice) and run `make landing`. Until then the pages carry a draft notice.
+- **Share images:** `web/landing/og-{pt,es,en}.png`, 1200 × 630.
+- With `make run-web` the app answers `/`; the page is at `/landing/pt.html`.
 
 ## Builds
 
