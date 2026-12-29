@@ -70,7 +70,23 @@ make staging-down
 
 **Railway:** the image proxies `/api` to `API_UPSTREAM` (`host:port`, default `monthra-api:8080` for the compose network). On the app service set `API_UPSTREAM=<server service name>.railway.internal:8080` (private networking) and, for a staging service, the build variable `FLUTTER_ENV=staging` (the Dockerfile builds `production` when the argument is missing; `docker compose` and `make build` pass `local`); the public domain targets port 8080. The resolver comes from the container's `/etc/resolv.conf`, so the same image works in both places.
 
+**`PUBLIC_ORIGIN`** (runtime, `https://host` with no path) is the site's public address. Without it every page answers `X-Robots-Tag: noindex` and there is no sitemap: leave it unset on staging. Set it in production to let search engines in; the container refuses to start while the privacy policy has fields to fill in (see [Public page](#public-page)).
+
 A real staging deployment sits behind the monthra-infra proxy (TLS, `/api` routing). The server's `HTTP_TRUSTED_PROXIES` must then name that proxy, so rate limits see the client's address.
+
+## Public page
+
+`/` (pt-BR), `/es` and `/en` are plain HTML, built from `landing/` into `web/landing/`, and so is the privacy policy (`/privacidade`, `/es/privacidad`, `/en/privacy`). Someone signed in on the browser goes on to `/dashboard`; `/?ver=1` shows the page anyway.
+
+```bash
+make landing         # rebuild after editing landing/ (commit the result)
+make landing-check   # fails on a stale page or a text missing from a language
+```
+
+- **Texts:** `landing/strings/{pt,es,en}.json`, the same keys in each.
+- **Privacy policy:** fill in `landing/controller.json` (`name`, `email`, `database.*` with the country of the database in each language, `updated` as `YYYY-MM-DD`), review the text (it is a technical draft, not legal advice) and run `make landing`. Until then the pages carry a draft notice.
+- **Share images:** `web/landing/og-{pt,es,en}.png`, 1200 × 630.
+- With `make run-web` the app answers `/`; the page is at `/landing/pt.html`.
 
 ## Builds
 
@@ -195,7 +211,7 @@ Files are saved through `FileSaver` (`lib/core/files/file_saver.dart`, on `file_
 
 The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashboard/summary?month=YYYY-MM&asOf=YYYY-MM-DD` (`asOf` is the device's today). It joins the account and category ids with `GET /accounts?includeArchived=true` and `GET /categories`. The three reads go out together.
 
-- **Month:** the device's current month, or the one in the address (`/?month=2026-10`; a value the API does not take, outside 1900-01 to 2100-12, shows the current month). The arrows move a month and "This month" comes back. Each step is a new address, so the browser's back and links work. While the next month loads, the last one stays on screen, dimmed.
+- **Month:** the device's current month, or the one in the address (`/dashboard?month=2026-10`; a value the API does not take, outside 1900-01 to 2100-12, shows the current month). The arrows move a month and "This month" comes back. Each step is a new address, so the browser's back and links work. While the next month loads, the last one stays on screen, dimmed.
 - **By currency, never converted:** the profile's default currency (Settings) gets the full dashboard, or the first currency when the person holds none in it. Each other currency follows in a compact block under its name, with its figures and accounts and no charts.
 - **Figures:** the balance (the net worth on `asOf`: the month's last day, or today; a card's debt counts against it), the month's income and expenses (the whole month, the days still to come included, with what recurrences still add) and the result (income minus expenses).
 - **Coming up** (the current month only, right under the figures): the first five entries of the **next 30 days**, every currency, under their days: what the recurrences will record (`GET /recurrences/upcoming?from&to&asOf`, marked "Projected", opens the recurrence) and the transactions already saved for a later day (`GET /transactions?from&to&limit=100&asOf`, every page, marked "Scheduled", opens the form). "See all" opens Transactions. It loads, fails and retries on its own, never holding up the rest of the dashboard.
@@ -278,7 +294,7 @@ The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashb
 
 | Path | Who | Page |
 |---|---|---|
-| `/`, `/?month=YYYY-MM` | signed in | the dashboard of the current month, or of the month given |
+| `/dashboard`, `/dashboard?month=YYYY-MM` (`/` leads there) | signed in | the dashboard of the current month, or of the month given |
 | `/transactions?month=YYYY-MM&account=&category=&kind=&tag=&q=`, `&invoice=YYYY-MM` with `account` | signed in | a month's transactions, filtered; or a card's invoice |
 | `/accounts` | signed in | the accounts by currency |
 | `/accounts/:id`, `/accounts/:id?month=YYYY-MM`, `/accounts/:id?invoice=YYYY-MM` | signed in | an account's page and its statement (this month by default); for a card, the invoice given (the open one by default) and its entries |

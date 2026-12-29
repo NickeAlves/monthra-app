@@ -12,7 +12,7 @@ WEB_FLAGS   := --release --csp --no-web-resources-cdn --wasm
 OBFUSCATE   := --obfuscate --split-debug-info=build/symbols
 
 .PHONY: help deps network run-web run fmt gen l10n-check lint analyze test test-live cover goldens-pull outdated \
-        icons fonts build-web build-apk build-ios build smoke up down logs ps staging-up staging-down
+        icons fonts landing landing-check build-web build-apk build-ios build smoke up down logs ps staging-up staging-down
 
 help: ## List the available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -40,9 +40,15 @@ gen: ## Regenerate the committed code: localizations (lib/l10n/generated) and Ri
 l10n-check: ## Fail when the ARB files disagree (a missing key, placeholder or description)
 	dart run tool/check_l10n.dart
 
+landing: ## Rebuild the public pages (landing/ -> web/landing/, web/sitemap.xml, web/robots.txt)
+	dart run tool/build_landing.dart
+
+landing-check: ## Fail when the public pages are stale or a language lacks a text
+	dart run tool/build_landing.dart --check
+
 # dart analyze, not flutter analyze: only dart analyze runs the analyzer
 # plugins (riverpod_lint).
-analyze: l10n-check ## Check the ARB files and formatting, run the analyzer with its plugins (infos fail too)
+analyze: l10n-check landing-check ## Check the ARB files and formatting, run the analyzer with its plugins (infos fail too)
 	dart format --output=none --set-exit-if-changed lib test tool
 	dart analyze --fatal-infos
 
