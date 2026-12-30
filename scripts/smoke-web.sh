@@ -86,7 +86,7 @@ grep -q 'href="/register"' "$tmp/landing.html" || fail "the public page must lea
 [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/sitemap.xml")" = 404 ]] || fail "no sitemap without PUBLIC_ORIGIN"
 curl -sSf "$base/robots.txt" > "$tmp/robots.txt" || fail "robots.txt"
 ! grep -qi sitemap "$tmp/robots.txt" || fail "robots.txt must name no sitemap without PUBLIC_ORIGIN"
-for file in landing-boot.js landing.js landing.css og-pt.png; do
+for file in landing-boot.js landing.js app-prefetch.js landing.css og-pt.png; do
   curl -sSf -o /dev/null "$base/landing/$file" || fail "/landing/$file"
 done
 curl -sS -o "$tmp/dashboard.html" "$base/dashboard"
@@ -120,8 +120,29 @@ manifest=$(curl -sSf "$base/assets/FontManifest.json")
   || fail "unused Geist fonts still in FontManifest.json"
 grep -q 'lucide_icons_flutter/Lucide300"' <<< "$manifest" \
   || fail "the Lucide 300 weight the app draws with is missing"
-curl -sS -H 'Accept-Encoding: gzip' -D "$tmp/js-headers" -o /dev/null "$base/main.dart.js"
-grep -qi '^content-encoding: gzip' "$tmp/js-headers" \
-  || fail "main.dart.js must be served compressed"
+# Precompressed files: Brotli for whoever accepts it, gzip for the rest, never
+# mixed up by a cache, with their own type and security headers.
+while read -r file type; do
+  for encoding in br gzip; do
+    accept=gzip
+    [ "$encoding" = gzip ] || accept='gzip, deflate, br'
+    curl -sSf -H "Accept-Encoding: $accept" -D "$tmp/file-headers" -o /dev/null "$base/$file" || fail "$file"
+    [ "$(header content-encoding < "$tmp/file-headers")" = "$encoding" ] || fail "$file must be served as $encoding"
+    [ "$(header content-type < "$tmp/file-headers")" = "$type" ] || fail "$file content type as $encoding"
+    grep -qi '^vary:.*accept-encoding' "$tmp/file-headers" || fail "$file must vary on Accept-Encoding"
+    [ "$(header x-content-type-options < "$tmp/file-headers")" = nosniff ] || fail "$file headers as $encoding"
+  done
+done <<'FILES'
+main.dart.js application/javascript
+main.dart.wasm application/wasm
+canvaskit/canvaskit.wasm application/wasm
+canvaskit/skwasm.wasm application/wasm
+assets/assets/fonts/inter/Inter-Regular.ttf font/ttf
+FILES
+# index.html preloads every font of the manifest, and nothing else: the engine
+# asks for them late, and a preload nobody uses is a wasted download.
+grep -o '"asset":"[^"]*"' <<< "$manifest" | cut -d'"' -f4 | sort > "$tmp/fonts"
+grep -o 'rel="preload"[^>]*href="assets/[^"]*' "$tmp/index.html" | sed 's|.*href="assets/||' | grep -v FontManifest | sort > "$tmp/preloads"
+diff "$tmp/fonts" "$tmp/preloads" || fail "index.html must preload the fonts of FontManifest.json"
 
 echo "smoke test passed ($base)"
