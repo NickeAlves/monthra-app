@@ -139,6 +139,12 @@ canvaskit/canvaskit.wasm application/wasm
 canvaskit/skwasm.wasm application/wasm
 assets/assets/fonts/inter/Inter-Regular.ttf font/ttf
 FILES
+# The HTML has no precompressed twin (nginx rewrites it): gzipped as it goes
+# out, for a browser that takes Brotli too.
+for page in / /login /privacidade; do
+  curl -sSf -H 'Accept-Encoding: gzip, deflate, br' -D "$tmp/html-headers" -o /dev/null "$base$page" || fail "$page"
+  [ "$(header content-encoding < "$tmp/html-headers")" = gzip ] || fail "$page must be served compressed"
+done
 # index.html preloads every font of the manifest, and nothing else: the engine
 # asks for them late, and a preload nobody uses is a wasted download.
 grep -o '"asset":"[^"]*"' <<< "$manifest" | cut -d'"' -f4 | sort > "$tmp/fonts"
