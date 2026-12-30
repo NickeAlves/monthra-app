@@ -158,6 +158,11 @@ jobs:
           done
           scripts/smoke-web.sh http://127.0.0.1:8080
           scripts/smoke-public-origin.sh monthra-app:ci
+      # Pull requests only: it downloads the browser image and a package, and
+      # a network failure on staging or main would hold the Railway deploy.
+      - name: Public pages scroll in WebKit
+        if: github.event_name == 'pull_request'
+        run: scripts/smoke-scroll.sh web
 
   android:
     name: android
