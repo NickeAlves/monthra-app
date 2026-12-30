@@ -80,6 +80,7 @@ icons: ## Regenerate the launcher icons and native splash screens
 build-web: ## Build the web app for production (APP_ENV=production) into build/web
 	flutter build web $(WEB_FLAGS) --dart-define-from-file=env/production.json --output build/web
 	dart run tool/prune_web_fonts.dart build/web
+	dart run tool/version_web_build.dart build/web
 
 build-apk: ## Build a release APK (FLAVOR=dev|staging|prod)
 	flutter build apk --release --flavor $(FLAVOR) --dart-define-from-file=$(ENV_FILE) $(OBFUSCATE)

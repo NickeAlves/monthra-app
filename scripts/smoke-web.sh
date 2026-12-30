@@ -15,18 +15,25 @@ header() { grep -i "^$1:" | head -1 | cut -d' ' -f2- | tr -d '\r'; }
 # Every script tag carries the same per-response nonce (boot.js, flutter_bootstrap.js).
 page_nonce() { grep -o 'nonce="[0-9a-f]\{32\}"' "$1" | cut -d'"' -f2 | sort -u; }
 
+entries=$tmp/entries
+. "$(dirname "$0")/static-paths.sh"
+
 curl -sSf -o "$tmp/health" "$base/nginx-health" || fail "health check"
 grep -qx ok "$tmp/health" || fail "health check"
 
 curl -sS -D "$tmp/headers" -o "$tmp/index.html" "$base/login"
+read_entries
+for group in engine assets app shell landing; do
+  [ "$(folder "$group" | wc -l)" -eq 1 ] || fail "the entry files must name one $group folder"
+done
 nonce=$(page_nonce "$tmp/index.html")
 [ -n "$nonce" ] || fail "index.html has no nonce"
 [ "$(wc -l <<< "$nonce")" -eq 1 ] || fail "index.html scripts carry different nonces"
 [ "$(grep -c 'nonce="' "$tmp/index.html")" -ge 2 ] || fail "boot.js and flutter_bootstrap.js must both carry the nonce"
 ! grep -q __CSP_NONCE__ "$tmp/index.html" || fail "nonce placeholder left in index.html"
 # boot.js applies the saved theme before the first paint: a synchronous head script.
-grep -q '<script src="boot.js" nonce=' "$tmp/index.html" || fail "index.html must load boot.js"
-[ "$(curl -sS -o "$tmp/boot.js" -w '%{content_type}' "$base/boot.js")" = application/javascript ] \
+grep -q '<script src="/static/shell-[0-9a-f]*/boot.js" nonce=' "$tmp/index.html" || fail "index.html must load boot.js"
+[ "$(curl -sS -o "$tmp/boot.js" -w '%{content_type}' "$(at boot.js)")" = application/javascript ] \
   || fail "boot.js content type"
 grep -q "monthra.boot" "$tmp/boot.js" || fail "boot.js must read the monthra.boot hint"
 csp=$(header content-security-policy < "$tmp/headers")
@@ -86,34 +93,35 @@ grep -q 'href="/register"' "$tmp/landing.html" || fail "the public page must lea
 [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/sitemap.xml")" = 404 ]] || fail "no sitemap without PUBLIC_ORIGIN"
 curl -sSf "$base/robots.txt" > "$tmp/robots.txt" || fail "robots.txt"
 ! grep -qi sitemap "$tmp/robots.txt" || fail "robots.txt must name no sitemap without PUBLIC_ORIGIN"
-for file in landing-boot.js landing.js app-prefetch.js landing.css og-pt.png; do
-  curl -sSf -o /dev/null "$base/landing/$file" || fail "/landing/$file"
+for file in landing-boot.js landing.js app-prefetch.js landing.css; do
+  curl -sSf -o /dev/null "$(at "landing/$file")" || fail "landing/$file"
 done
+curl -sSf -o /dev/null "$base/landing/og-pt.png" || fail "/landing/og-pt.png"
 curl -sS -o "$tmp/dashboard.html" "$base/dashboard"
 grep -q 'flutter_bootstrap.js' "$tmp/dashboard.html" || fail "/dashboard must serve the app"
 
 curl -sSf -o "$tmp/flutter_bootstrap.js" "$base/flutter_bootstrap.js" || fail "flutter_bootstrap.js must be served"
 grep -q '"useLocalCanvasKit":true' "$tmp/flutter_bootstrap.js" || fail "CanvasKit must be bundled"
-[ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/canvaskit/canvaskit.wasm")" = application/wasm ] \
+[ "$(curl -sS -o /dev/null -w '%{content_type}' "$(at canvaskit/canvaskit.wasm)")" = application/wasm ] \
   || fail "wasm content type"
 # The WebAssembly build (--wasm) sits next to the dart2js one: its module
 # and its JavaScript glue must go out with types a browser will run.
 grep -q '"compileTarget":"dart2wasm"' "$tmp/flutter_bootstrap.js" || fail "the wasm build must be listed"
-[ "$(curl -sS -o /dev/null -w '%{content_type}' "$base/main.dart.wasm")" = application/wasm ] \
+[ "$(curl -sS -o /dev/null -w '%{content_type}' "$(at main.dart.wasm)")" = application/wasm ] \
   || fail "main.dart.wasm content type"
-case "$(curl -sS -o /dev/null -w '%{content_type}' "$base/main.dart.mjs")" in
+case "$(curl -sS -o /dev/null -w '%{content_type}' "$(at main.dart.mjs)")" in
   application/javascript*|text/javascript*) ;;
   *) fail "main.dart.mjs content type" ;;
 esac
 # The UI font is bundled (font-src 'self'), served as a font and compressed.
-font="$base/assets/assets/fonts/inter/Inter-Regular.ttf"
+font=$(at assets/assets/fonts/inter/Inter-Regular.ttf)
 [ "$(curl -sS -o /dev/null -w '%{content_type}' "$font")" = font/ttf ] || fail "font content type"
 curl -sS -H 'Accept-Encoding: gzip' -D "$tmp/font-headers" -o /dev/null "$font"
 grep -qi '^content-encoding: gzip' "$tmp/font-headers" \
   || fail "fonts must be served compressed"
 # tool/prune_web_fonts.dart ran: the icon font weights and the Geist fonts the
 # app does not draw with are gone; the weight it does (300, 1.5 px) stays.
-manifest=$(curl -sSf "$base/assets/FontManifest.json")
+manifest=$(curl -sSf "$(at assets/FontManifest.json)")
 ! grep -q 'lucide_icons_flutter/Lucide[124-6]00' <<< "$manifest" \
   || fail "unused Lucide weights still in FontManifest.json"
 ! grep -q 'shadcn_ui/Geist' <<< "$manifest" \
@@ -126,7 +134,7 @@ while read -r file type; do
   for encoding in br gzip; do
     accept=gzip
     [ "$encoding" = gzip ] || accept='gzip, deflate, br'
-    curl -sSf -H "Accept-Encoding: $accept" -D "$tmp/file-headers" -o /dev/null "$base/$file" || fail "$file"
+    curl -sSf -H "Accept-Encoding: $accept" -D "$tmp/file-headers" -o /dev/null "$(at "$file")" || fail "$file"
     [ "$(header content-encoding < "$tmp/file-headers")" = "$encoding" ] || fail "$file must be served as $encoding"
     [ "$(header content-type < "$tmp/file-headers")" = "$type" ] || fail "$file content type as $encoding"
     grep -qi '^vary:.*accept-encoding' "$tmp/file-headers" || fail "$file must vary on Accept-Encoding"
@@ -148,7 +156,24 @@ done
 # index.html preloads every font of the manifest, and nothing else: the engine
 # asks for them late, and a preload nobody uses is a wasted download.
 grep -o '"asset":"[^"]*"' <<< "$manifest" | cut -d'"' -f4 | sort > "$tmp/fonts"
-grep -o 'rel="preload"[^>]*href="assets/[^"]*' "$tmp/index.html" | sed 's|.*href="assets/||' | grep -v FontManifest | sort > "$tmp/preloads"
+grep -o 'rel="preload"[^>]*href="/static/assets-[^"]*' "$tmp/index.html" | sed 's|.*href="/static/assets-[0-9a-f]*/assets/||' | grep -v FontManifest | sort > "$tmp/preloads"
 diff "$tmp/fonts" "$tmp/preloads" || fail "index.html must preload the fonts of FontManifest.json"
+
+# Browser cache: a year for the files whose address follows their content, a
+# question to the server for everything at a fixed address, never for a 404.
+caching() { curl -sS -o /dev/null -D - "$@" | header cache-control; }
+for file in canvaskit/skwasm.wasm assets/FontManifest.json main.dart.js boot.js splash/symbol.svg landing/landing.css; do
+  url=$(at "$file")
+  [ "$(caching "$url")" = 'public, max-age=31536000, immutable' ] || fail "$file must be cached for a year"
+  etag=$(curl -sS -o /dev/null -D - "$url" | header etag)
+  [ "$(caching -H "If-None-Match: $etag" "$url")" = 'public, max-age=31536000, immutable' ] || fail "$file: Cache-Control of a 304"
+done
+for path in / /login /flutter_bootstrap.js /manifest.json /favicon.svg /turnstile.html /turnstile.js \
+            /static/app-000000000000/main.dart.js; do
+  [ "$(caching "$base$path")" = no-cache ] || fail "$path must be revalidated"
+done
+for path in /static/app-000000000000/main.dart.js /main.dart.js /boot.js /canvaskit/canvaskit.js; do
+  [ "$(curl -sS -o /dev/null -w '%{http_code}' "$base$path")" = 404 ] || fail "$path must be a 404"
+done
 
 echo "smoke test passed ($base)"

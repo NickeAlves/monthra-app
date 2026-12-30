@@ -38,12 +38,44 @@ window.addEventListener(
   { once: true },
 );
 
+// Where the build's files are: tool/version_web_build.dart writes the folders
+// of this release here (static/<group>-<hash>/, cached for a year). Empty in
+// `flutter run`: the files sit next to index.html.
+const bases = {/* tool/version_web_build.dart */};
+
+// A deploy between this file and the ones it names leaves the page asking for
+// folders that are gone, with the splash up for good. When the start fails and
+// the server already has another release, load that one, once per release.
+async function reloadIfDeployed() {
+  if (!bases.entrypointBaseUrl) return;
+  stopWatching();
+  try {
+    const answer = await fetch('/flutter_bootstrap.js', { cache: 'no-store' });
+    if (!answer.ok || (await answer.text()).includes(JSON.stringify(bases))) return;
+    const key = 'monthra.reloaded';
+    if (sessionStorage.getItem(key) === bases.entrypointBaseUrl) return;
+    sessionStorage.setItem(key, bases.entrypointBaseUrl);
+    window.location.reload();
+  } catch (_) {
+    // Offline or storage blocked: the page stays as it is.
+  }
+}
+function stopWatching() {
+  // Capture: a script that fails to load does not bubble.
+  window.removeEventListener('error', reloadIfDeployed, true);
+  window.removeEventListener('unhandledrejection', reloadIfDeployed);
+}
+window.addEventListener('error', reloadIfDeployed, true);
+window.addEventListener('unhandledrejection', reloadIfDeployed);
+window.addEventListener('flutter-first-frame', stopWatching, { once: true });
+
 // The WebAssembly build (skwasm) runs single-threaded: multi-threading needs
 // cross-origin isolation (COEP), which would block Cloudflare's frame inside
 // /turnstile.html. Browsers without WebAssembly GC (Safari, older ones) get
 // the dart2js + CanvasKit build.
 _flutter.loader.load({
   config: {
+    ...bases,
     nonce: nonce || undefined,
     suppressMultithreadingWarning: true,
   },
