@@ -36,6 +36,23 @@ Future<void> main() async {
     }
   });
 
+  test('the body leaves the vertical scroll alone', () {
+    // The body's overflow becomes the window's, where `clip` means
+    // `hidden`: with it on both axes Safari does not scroll the page.
+    final css = File('web/landing/landing.css').readAsStringSync();
+    for (final selector in ['html', 'body', r'\.stage']) {
+      final rules = RegExp('^$selector \\{([^}]*)\\}', multiLine: true);
+      for (final rule in rules.allMatches(css)) {
+        expect(
+          rule[1],
+          isNot(matches(RegExp(r'overflow(-y)?:\s*(clip|hidden)\s*;'))),
+          reason: selector,
+        );
+      }
+    }
+    expect(css, contains('overflow: clip visible;'));
+  });
+
   group("the demonstration follows the app's rules", () {
     test('the fund is worth what the portfolio says', () {
       // The same movements as the tests' portfolio, under another name.
