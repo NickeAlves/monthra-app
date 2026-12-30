@@ -41,7 +41,7 @@ ARG FLUTTER_ENV=production
 # fetched from gstatic.com); --csp keeps the JavaScript free of eval.
 # --wasm adds a dart2wasm + skwasm build next to the dart2js + CanvasKit one;
 # flutter.js picks it where the browser allows (Chromium), the rest fall back.
-# tool/prune_web_fonts.dart drops the icon font weights nothing draws with
+# tool/prune_web_fonts.dart drops the fonts nothing draws with
 # (the engine would download them before the first frame).
 # Every compressible file gets a .gz twin for gzip_static, except index.html,
 # which nginx rewrites (CSP nonce). Debug symbols stay out of the image.
