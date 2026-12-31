@@ -31,7 +31,14 @@ while read -r font; do
   shared+=("assets/${font//%/%25}")
 done < <(grep -o '"asset":"[^"]*"' <<< "$manifest" | cut -d'"' -f4)
 
-size() { curl -sSf -H 'Accept-Encoding: br, gzip' -o /dev/null -w '%{size_download}' "$(at "$1")"; }
+size() {
+  local path=$1
+  curl --fail --silent --show-error \
+    --header 'Accept-Encoding: br, gzip' \
+    --output /dev/null \
+    --write-out '%{size_download}' \
+    "$(at "$path")"
+}
 
 failed=0
 measure() {

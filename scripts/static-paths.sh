@@ -6,17 +6,18 @@ read_entries() {
   curl -sSf "$base/login" "$base/" "$base/flutter_bootstrap.js" > "$entries"
 }
 folder() { # <group>
-  grep -oh "/static/$1-[0-9a-f]\{12\}/" "$entries" | sort -u
+  local group=$1
+  grep -oh "/static/$group-[0-9a-f]\{12\}/" "$entries" | sort -u
 }
 at() { # <path in the build>: its address
-  local group
-  case "$1" in
+  local path=$1 group
+  case "$path" in
     canvaskit/*) group=engine ;;
     assets/*) group=assets ;;
     main.dart.*) group=app ;;
     boot.js | splash*) group=shell ;;
     landing/*.js | landing/*.css) group=landing ;;
-    *) echo "$base/$1"; return ;;
+    *) echo "$base/$path"; return ;;
   esac
-  echo "$base$(folder "$group")$1"
+  echo "$base$(folder "$group")$path"
 }

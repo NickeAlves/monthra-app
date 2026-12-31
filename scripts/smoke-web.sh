@@ -24,7 +24,7 @@ grep -qx ok "$tmp/health" || fail "health check"
 curl -sS -D "$tmp/headers" -o "$tmp/index.html" "$base/login"
 read_entries
 for group in engine assets app shell landing; do
-  [ "$(folder "$group" | wc -l)" -eq 1 ] || fail "the entry files must name one $group folder"
+  [[ "$(folder "$group" | wc -l)" -eq 1 ]] || fail "the entry files must name one $group folder"
 done
 nonce=$(page_nonce "$tmp/index.html")
 [ -n "$nonce" ] || fail "index.html has no nonce"
@@ -33,7 +33,7 @@ nonce=$(page_nonce "$tmp/index.html")
 ! grep -q __CSP_NONCE__ "$tmp/index.html" || fail "nonce placeholder left in index.html"
 # boot.js applies the saved theme before the first paint: a synchronous head script.
 grep -q '<script src="/static/shell-[0-9a-f]*/boot.js" nonce=' "$tmp/index.html" || fail "index.html must load boot.js"
-[ "$(curl -sS -o "$tmp/boot.js" -w '%{content_type}' "$(at boot.js)")" = application/javascript ] \
+[[ "$(curl -sS -o "$tmp/boot.js" -w '%{content_type}' "$(at boot.js)")" = application/javascript ]] \
   || fail "boot.js content type"
 grep -q "monthra.boot" "$tmp/boot.js" || fail "boot.js must read the monthra.boot hint"
 csp=$(header content-security-policy < "$tmp/headers")
@@ -102,12 +102,12 @@ grep -q 'flutter_bootstrap.js' "$tmp/dashboard.html" || fail "/dashboard must se
 
 curl -sSf -o "$tmp/flutter_bootstrap.js" "$base/flutter_bootstrap.js" || fail "flutter_bootstrap.js must be served"
 grep -q '"useLocalCanvasKit":true' "$tmp/flutter_bootstrap.js" || fail "CanvasKit must be bundled"
-[ "$(curl -sS -o /dev/null -w '%{content_type}' "$(at canvaskit/canvaskit.wasm)")" = application/wasm ] \
+[[ "$(curl -sS -o /dev/null -w '%{content_type}' "$(at canvaskit/canvaskit.wasm)")" = application/wasm ]] \
   || fail "wasm content type"
 # The WebAssembly build (--wasm) sits next to the dart2js one: its module
 # and its JavaScript glue must go out with types a browser will run.
 grep -q '"compileTarget":"dart2wasm"' "$tmp/flutter_bootstrap.js" || fail "the wasm build must be listed"
-[ "$(curl -sS -o /dev/null -w '%{content_type}' "$(at main.dart.wasm)")" = application/wasm ] \
+[[ "$(curl -sS -o /dev/null -w '%{content_type}' "$(at main.dart.wasm)")" = application/wasm ]] \
   || fail "main.dart.wasm content type"
 case "$(curl -sS -o /dev/null -w '%{content_type}' "$(at main.dart.mjs)")" in
   application/javascript*|text/javascript*) ;;
@@ -164,16 +164,16 @@ diff "$tmp/fonts" "$tmp/preloads" || fail "index.html must preload the fonts of 
 caching() { curl -sS -o /dev/null -D - "$@" | header cache-control; }
 for file in canvaskit/skwasm.wasm assets/FontManifest.json main.dart.js boot.js splash/symbol.svg landing/landing.css; do
   url=$(at "$file")
-  [ "$(caching "$url")" = 'public, max-age=31536000, immutable' ] || fail "$file must be cached for a year"
+  [[ "$(caching "$url")" = 'public, max-age=31536000, immutable' ]] || fail "$file must be cached for a year"
   etag=$(curl -sS -o /dev/null -D - "$url" | header etag)
-  [ "$(caching -H "If-None-Match: $etag" "$url")" = 'public, max-age=31536000, immutable' ] || fail "$file: Cache-Control of a 304"
+  [[ "$(caching -H "If-None-Match: $etag" "$url")" = 'public, max-age=31536000, immutable' ]] || fail "$file: Cache-Control of a 304"
 done
 for path in / /login /flutter_bootstrap.js /manifest.json /favicon.svg /turnstile.html /turnstile.js \
             /static/app-000000000000/main.dart.js; do
-  [ "$(caching "$base$path")" = no-cache ] || fail "$path must be revalidated"
+  [[ "$(caching "$base$path")" = no-cache ]] || fail "$path must be revalidated"
 done
 for path in /static/app-000000000000/main.dart.js /main.dart.js /boot.js /canvaskit/canvaskit.js; do
-  [ "$(curl -sS -o /dev/null -w '%{http_code}' "$base$path")" = 404 ] || fail "$path must be a 404"
+  [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base$path")" = 404 ]] || fail "$path must be a 404"
 done
 
 echo "smoke test passed ($base)"
