@@ -23,13 +23,13 @@ DateTime _today(Ref ref) {
 /// The signed-in person's portfolio: the investments page, an
 /// investment's page (an id not in it is "not found") and, later, the
 /// dashboard read it. Reset when the signed-in person changes, read again
-/// after any write ([dataRevisionProvider]); empty signed out.
+/// after a write that changes it ([dataRevisionProvider]); empty signed out.
 @Riverpod(retry: noProviderRetry)
 Future<Portfolio> portfolio(Ref ref) {
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.investments]));
   if (userId == null) return Future.value(Portfolio.empty);
   return ref.watch(investmentsApiProvider).portfolio();
 }
@@ -53,7 +53,8 @@ abstract class MovementsFeedState with _$MovementsFeedState {
 
 /// Investment [investmentId]'s movements (only [type]'s when given),
 /// newest first, a page at a time: the first on build, the next through
-/// [loadMore]. Read again from the first page after any write.
+/// [loadMore]. Read again from the first page after a write to the
+/// investments.
 @Riverpod(retry: noProviderRetry)
 class MovementsFeed extends _$MovementsFeed {
   @override
@@ -64,7 +65,7 @@ class MovementsFeed extends _$MovementsFeed {
     final userId = ref.watch(
       authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
     );
-    ref.watch(dataRevisionProvider);
+    ref.watch(dataRevisionProvider.select((r) => r[DataSet.investments]));
     if (userId == null) {
       return const MovementsFeedState(items: [], nextCursor: null);
     }
@@ -109,12 +110,13 @@ class MovementsFeed extends _$MovementsFeed {
 }
 
 /// The investment writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the portfolio, the
-/// movements and (an income movement) the dashboard read again.
+/// ([dataRevisionProvider]) what it changed once the server answered: the
+/// portfolio and its movements, and the dashboard when a payout is
+/// involved.
 @Riverpod(keepAlive: true)
 InvestmentWrites investmentWrites(Ref ref) => InvestmentWrites(
   api: ref.watch(investmentsApiProvider),
-  written: () => ref.read(dataRevisionProvider.notifier).bump(),
+  written: (changed) => ref.read(dataRevisionProvider.notifier).bump(changed),
   today: () => _today(ref),
 );
 
@@ -122,29 +124,29 @@ final class InvestmentWrites {
   const new({required this._api, required this._written, required this._today});
 
   final InvestmentsApi _api;
-  final void Function() _written;
+  final void Function(Set<DataSet> changed) _written;
   final DateTime Function() _today;
 
   Future<Investment> create(InvestmentDraft draft) async {
     final saved = await _api.create(draft);
-    _written();
+    _written(const {DataSet.investments});
     return saved;
   }
 
   Future<Investment> update(String id, InvestmentChanges changes) async {
     final saved = await _api.update(id, changes);
-    _written();
+    _written(const {DataSet.investments});
     return saved;
   }
 
   Future<void> delete(String id) async {
     await _api.delete(id);
-    _written();
+    _written(const {DataSet.investments, DataSet.summary});
   }
 
   Future<Movement> createMovement(String id, MovementDraft draft) async {
     final saved = await _api.createMovement(id, draft, today: _today());
-    _written();
+    _written(_movementTouches(saved));
     return saved;
   }
 
@@ -159,15 +161,22 @@ final class InvestmentWrites {
       changes,
       today: _today(),
     );
-    _written();
+    _written(_movementTouches(saved));
     return saved;
   }
 
-  Future<void> deleteMovement(String id, String movementId) async {
-    await _api.deleteMovement(id, movementId);
-    _written();
+  Future<void> deleteMovement(String id, Movement movement) async {
+    await _api.deleteMovement(id, movement.id);
+    _written(_movementTouches(movement));
   }
 
   /// Reads again after a refusal that says the lists are stale.
-  void refresh() => _written();
+  void refresh() => _written(const {DataSet.investments, DataSet.summary});
+
+  /// A payout is income of its month on the dashboard; the other
+  /// movements stay in the portfolio.
+  static Set<DataSet> _movementTouches(Movement movement) => {
+    DataSet.investments,
+    if (movement.type == MovementType.income) DataSet.summary,
+  };
 }

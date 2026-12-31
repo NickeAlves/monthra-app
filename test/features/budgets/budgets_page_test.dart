@@ -198,7 +198,9 @@ void main() {
           categoryId: 'cat-dining',
         ),
       ];
-      tester.appContainer.read(dataRevisionProvider.notifier).bump();
+      tester.appContainer
+          .read(dataRevisionProvider.notifier)
+          .bump(DataSet.ledger);
       await tester.settle();
 
       expect(find.text(pt.budgetStatusExceeded), findsNWidgets(2));

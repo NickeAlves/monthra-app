@@ -10,22 +10,22 @@ part of 'transactions_providers.dart';
 // ignore_for_file: type=lint, type=warning
 /// The transactions [query] selects, a page (50) at a time: the first on
 /// build, the next ones through [loadMore]. Reset when the signed-in
-/// person changes and read again from the first page after any write
-/// ([dataRevisionProvider]), so balances, invoices and lists agree.
+/// person changes and read again from the first page after a write that
+/// changes transactions ([dataRevisionProvider]).
 
 @ProviderFor(TransactionsFeed)
 final transactionsFeedProvider = TransactionsFeedFamily._();
 
 /// The transactions [query] selects, a page (50) at a time: the first on
 /// build, the next ones through [loadMore]. Reset when the signed-in
-/// person changes and read again from the first page after any write
-/// ([dataRevisionProvider]), so balances, invoices and lists agree.
+/// person changes and read again from the first page after a write that
+/// changes transactions ([dataRevisionProvider]).
 final class TransactionsFeedProvider
     extends $AsyncNotifierProvider<TransactionsFeed, TransactionsFeedState> {
   /// The transactions [query] selects, a page (50) at a time: the first on
   /// build, the next ones through [loadMore]. Reset when the signed-in
-  /// person changes and read again from the first page after any write
-  /// ([dataRevisionProvider]), so balances, invoices and lists agree.
+  /// person changes and read again from the first page after a write that
+  /// changes transactions ([dataRevisionProvider]).
   TransactionsFeedProvider._({
     required TransactionsFeedFamily super.from,
     required TransactionsQuery super.argument,
@@ -62,12 +62,12 @@ final class TransactionsFeedProvider
   }
 }
 
-String _$transactionsFeedHash() => r'653aa68fd9fb9120c591f7d5106a5b2a98a4be5e';
+String _$transactionsFeedHash() => r'7e85e1eafd37318a429948e513d30a8a771b2514';
 
 /// The transactions [query] selects, a page (50) at a time: the first on
 /// build, the next ones through [loadMore]. Reset when the signed-in
-/// person changes and read again from the first page after any write
-/// ([dataRevisionProvider]), so balances, invoices and lists agree.
+/// person changes and read again from the first page after a write that
+/// changes transactions ([dataRevisionProvider]).
 
 final class TransactionsFeedFamily extends $Family
     with
@@ -89,8 +89,8 @@ final class TransactionsFeedFamily extends $Family
 
   /// The transactions [query] selects, a page (50) at a time: the first on
   /// build, the next ones through [loadMore]. Reset when the signed-in
-  /// person changes and read again from the first page after any write
-  /// ([dataRevisionProvider]), so balances, invoices and lists agree.
+  /// person changes and read again from the first page after a write that
+  /// changes transactions ([dataRevisionProvider]).
 
   TransactionsFeedProvider call(TransactionsQuery query) =>
       TransactionsFeedProvider._(argument: query, from: this);
@@ -101,8 +101,8 @@ final class TransactionsFeedFamily extends $Family
 
 /// The transactions [query] selects, a page (50) at a time: the first on
 /// build, the next ones through [loadMore]. Reset when the signed-in
-/// person changes and read again from the first page after any write
-/// ([dataRevisionProvider]), so balances, invoices and lists agree.
+/// person changes and read again from the first page after a write that
+/// changes transactions ([dataRevisionProvider]).
 
 abstract class _$TransactionsFeed
     extends $AsyncNotifier<TransactionsFeedState> {
@@ -291,7 +291,7 @@ final class TransactionTagsProvider
   }
 }
 
-String _$transactionTagsHash() => r'beaf1696cda5ca717ef62d84df6c4aac874df324';
+String _$transactionTagsHash() => r'47fbfb0e4118253b954c4582a1d624eca6b27163';
 
 /// The account of the last transaction written in this session: the
 /// form's default for the next one. Forgotten with the signed-in person.
@@ -357,15 +357,17 @@ abstract class _$LastTransactionAccount extends $Notifier<String?> {
 }
 
 /// The transaction writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the lists, the
-/// balances, the invoices and the dashboard read again.
+/// ([dataRevisionProvider]) what it changed once the server answered. A
+/// scope beyond the transaction itself changes the recurrence too, when
+/// the series is one.
 
 @ProviderFor(transactionWrites)
 final transactionWritesProvider = TransactionWritesProvider._();
 
 /// The transaction writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the lists, the
-/// balances, the invoices and the dashboard read again.
+/// ([dataRevisionProvider]) what it changed once the server answered. A
+/// scope beyond the transaction itself changes the recurrence too, when
+/// the series is one.
 
 final class TransactionWritesProvider
     extends
@@ -376,8 +378,9 @@ final class TransactionWritesProvider
         >
     with $Provider<TransactionWrites> {
   /// The transaction writes of the screens. Each one tells the readers
-  /// ([dataRevisionProvider]) once the server answered: the lists, the
-  /// balances, the invoices and the dashboard read again.
+  /// ([dataRevisionProvider]) what it changed once the server answered. A
+  /// scope beyond the transaction itself changes the recurrence too, when
+  /// the series is one.
   TransactionWritesProvider._()
     : super(
         from: null,
@@ -412,4 +415,4 @@ final class TransactionWritesProvider
   }
 }
 
-String _$transactionWritesHash() => r'0fda2b73d118f42011c931654ecdfa877aee1c2b';
+String _$transactionWritesHash() => r'c2bbb7fedadeab5692c2541e1ab787f820ac0023';
