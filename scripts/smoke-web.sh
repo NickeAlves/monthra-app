@@ -111,11 +111,13 @@ font="$base/assets/assets/fonts/inter/Inter-Regular.ttf"
 curl -sS -H 'Accept-Encoding: gzip' -D "$tmp/font-headers" -o /dev/null "$font"
 grep -qi '^content-encoding: gzip' "$tmp/font-headers" \
   || fail "fonts must be served compressed"
-# tool/prune_web_fonts.dart ran: the icon font weights the app does not draw
-# with are gone, and the one it does (300, the 1.5 px stroke) stays.
+# tool/prune_web_fonts.dart ran: the icon font weights and the Geist fonts the
+# app does not draw with are gone; the weight it does (300, 1.5 px) stays.
 manifest=$(curl -sSf "$base/assets/FontManifest.json")
 ! grep -q 'lucide_icons_flutter/Lucide[124-6]00' <<< "$manifest" \
   || fail "unused Lucide weights still in FontManifest.json"
+! grep -q 'shadcn_ui/Geist' <<< "$manifest" \
+  || fail "unused Geist fonts still in FontManifest.json"
 grep -q 'lucide_icons_flutter/Lucide300"' <<< "$manifest" \
   || fail "the Lucide 300 weight the app draws with is missing"
 curl -sS -H 'Accept-Encoding: gzip' -D "$tmp/js-headers" -o /dev/null "$base/main.dart.js"

@@ -8,7 +8,8 @@
 // and icon tree shaking leaves whole the ones nothing uses. The app draws
 // with the 1.5 px stroke, Lucide300 ("Silêncio"), and shadcn_ui with the
 // base family: every other weight goes (test/tool/prune_web_fonts_test.dart
-// keeps lib/ on Lucide300).
+// keeps lib/ on Lucide300). shadcn_ui's own text fonts, Geist and Geist
+// Mono (~170 KB gzipped), go too: every style is in Inter.
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,9 +17,10 @@ import 'dart:io';
 const int lucideWeight = 300;
 
 /// Families removed from the web build: the Lucide weights but
-/// [lucideWeight].
+/// [lucideWeight], and the Geist fonts of shadcn_ui.
 final RegExp unusedFamily = RegExp(
-  '^packages/lucide_icons_flutter/Lucide(?!$lucideWeight\$)[1-9]00\$',
+  '^packages/(lucide_icons_flutter/Lucide(?!$lucideWeight\$)[1-9]00'
+  r'|shadcn_ui/Geist(Mono)?)$',
 );
 
 /// The manifest without the [unusedFamily] entries, and their asset paths.
