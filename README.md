@@ -72,6 +72,8 @@ make staging-down
 
 **`PUBLIC_ORIGIN`** (runtime, `https://host` with no path) is the site's public address. Without it every page answers `X-Robots-Tag: noindex` and there is no sitemap: leave it unset on staging. Set it in production to let search engines in; the container refuses to start while the privacy policy has fields to fill in (see [Public page](#public-page)).
 
+Production uses `https://monthra-app-production.up.railway.app` since 2026-12-31. When a custom domain replaces it, change the variable to the new address, redirect the old address to it and submit the new `/sitemap.xml` to the search engines. A staging environment duplicated from production copies the variable: remove it there.
+
 A real staging deployment sits behind the monthra-infra proxy (TLS, `/api` routing). The server's `HTTP_TRUSTED_PROXIES` must then name that proxy, so rate limits see the client's address.
 
 ## Public page
