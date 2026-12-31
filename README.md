@@ -108,7 +108,9 @@ Release builds are obfuscated (`--obfuscate --split-debug-info=build/symbols`); 
 - SPA routing: paths without an extension serve the app (`/verify-email`, `/budgets`), a missing file is a 404.
 - `no-cache` with ETag revalidation everywhere: Flutter 3.47 builds carry no content hash (`--web-content-hash` needs 3.50).
 - `/api` goes to `API_UPSTREAM`, written at start by `nginx/entrypoint.d/40-api-upstream.sh` (it refuses anything but `host:port`).
-- Precompressed `.gz` files (`gzip_static`); a JSON access log without query strings.
+- Precompressed `.br` and `.gz` files (`brotli_static`, `gzip_static`); a JSON access log without query strings.
+
+**First load.** `scripts/first-load-size.sh [url]` adds up what a first visit downloads before the first frame, for Chromium (WebAssembly build) and for Safari and Firefox (JavaScript build), and fails over the budget (2700 and 3600 KB); CI runs it on the image. `web/index.html` preloads the fonts, and the public page downloads the engine and the code while idle (`web/landing/app-prefetch.js`), except with data saver on or on a 2G/3G network, where the browser says so. To time it in headless Chromium, turn WebGL on (`--use-angle=swiftshader --enable-unsafe-swiftshader`): without it `flutter.js` falls back to the JavaScript build, which Chrome on a phone does not use.
 
 ## Design system
 
