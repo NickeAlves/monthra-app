@@ -73,6 +73,11 @@ Iterable<Map<String, String>> summaryQueries(ProfileServer server) => server
     .where((r) => r.path == '/api/v1/dashboard/summary')
     .map((r) => r.query);
 
+/// The months whose budgets were read, in order.
+Iterable<String?> budgetMonths(ProfileServer server) => server.adapter.sent
+    .where((r) => r.path == '/api/v1/budgets')
+    .map((r) => r.query['month']);
+
 /// [finder] within the primary currency's figures.
 Finder inFigures(Finder finder) =>
     find.descendant(of: find.byType(KpiTiles).first, matching: finder);
@@ -93,6 +98,13 @@ extension on WidgetTester {
     for (var i = 0; i < 5; i++) {
       await pumpAndSettle();
       await pump(Duration.zero);
+    }
+  }
+
+  /// Lets the calls under way finish while a gate holds another one.
+  Future<void> settleHeld() async {
+    for (var i = 0; i < 20; i++) {
+      await pump(const Duration(milliseconds: 10));
     }
   }
 
@@ -214,6 +226,80 @@ void main() {
     await tester.settle();
     expect(find.byType(DashboardSkeleton), findsNothing);
     expect(find.text(brl(demoNetWorth)), findsOneWidget);
+  });
+
+  testWidgets('every read starts at once, without waiting for the figures', (
+    tester,
+  ) async {
+    final server = ProfileServer();
+    final gate = server.holdSummary();
+    await pumpDashboard(tester, server: server, settle: false);
+    await tester.pumpUntilFound(find.byType(DashboardSkeleton));
+    await tester.settleHeld();
+
+    expect(find.byType(DashboardSkeleton), findsOneWidget);
+    expect(server.adapter.paths, containsAll(dashboardReads));
+
+    gate.complete();
+    await tester.settle();
+    // The sections found their reads done: nothing went twice.
+    expect(find.byType(UpcomingSection), findsOneWidget);
+    expect(
+      server.adapter.paths.where(dashboardReads.contains),
+      unorderedEquals(dashboardReads),
+    );
+  });
+
+  testWidgets("another month's budgets start with its summary", (tester) async {
+    final server = await pumpDashboard(tester);
+    final gate = server.holdSummary();
+
+    await tester.tap(button(pt.dashboardPreviousMonth));
+    await tester.settleHeld();
+
+    expect(find.bySemanticsLabel(pt.dashboardLoading), findsOneWidget);
+    expect(summaryQueries(server).last['month'], '2026-10');
+    expect(budgetMonths(server), ['2026-11', '2026-10']);
+
+    gate.complete();
+    await tester.settle();
+    expect(find.bySemanticsLabel(pt.dashboardLoading), findsNothing);
+    expect(budgetMonths(server), ['2026-11', '2026-10']);
+    expect(server.adapter.count('GET', '/api/v1/transactions'), 1);
+    expect(server.adapter.count('GET', '/api/v1/recurrences/upcoming'), 1);
+  });
+
+  testWidgets('another month reads its budgets, not what comes next', (
+    tester,
+  ) async {
+    final server = await pumpDashboard(
+      tester,
+      location: '/dashboard?month=2026-03',
+    );
+    expect(budgetMonths(server), ['2026-03']);
+    expect(server.adapter.count('GET', '/api/v1/transactions'), 0);
+    expect(server.adapter.count('GET', '/api/v1/recurrences/upcoming'), 0);
+  });
+
+  testWidgets('sections that fail before the figures do not hold them', (
+    tester,
+  ) async {
+    final server = ProfileServer()
+      ..fail('/api/v1/recurrences/upcoming', Reply.problem(500, 'internal'))
+      ..fail('/api/v1/budgets', Reply.problem(500, 'internal'));
+    final gate = server.holdSummary();
+    await pumpDashboard(tester, server: server, settle: false);
+    await tester.pumpUntilFound(find.byType(DashboardSkeleton));
+    await tester.settleHeld();
+    expect(server.adapter.count('GET', '/api/v1/budgets'), 1);
+    expect(find.byType(ErrorState), findsNothing);
+
+    gate.complete();
+    await tester.settle();
+    expect(find.text(brl(demoNetWorth)), findsOneWidget);
+    expect(find.text(pt.dashboardLoadError), findsNothing);
+    expect(find.text(pt.dashboardUpcomingLoadError), findsOneWidget);
+    expect(find.text(pt.dashboardBudgetsTitle), findsNothing);
   });
 
   testWidgets('a failed load offers to try again', (tester) async {
