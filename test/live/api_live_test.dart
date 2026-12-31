@@ -9,6 +9,7 @@ import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_problem.dart';
 import 'package:monthra/core/network/http_adapter.dart';
 import 'package:monthra/core/network/session_refresher.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/auth_tokens.dart';
 import 'package:monthra/core/security/token_store.dart';
 import 'package:monthra/features/auth/data/auth_api.dart';
@@ -40,6 +41,9 @@ void main() {
       apiRoot: api.replace(path: '/api/v1'),
       mode: SessionMode.bearer,
       tokens: tokens,
+      accessExpiry: MemoryAccessExpiry(),
+      readCsrfCookie: () async => null,
+      now: DateTime.now,
       languageTag: () => language,
       onSessionEvent: events.add,
       adapter: createHttpAdapter(),
@@ -85,6 +89,8 @@ void main() {
       final tokens = MemoryTokenStore();
       final c = client(tokens);
       final auth = AuthApi(
+        accessExpiry: MemoryAccessExpiry(),
+        now: DateTime.now,
         api: c.api,
         mode: SessionMode.bearer,
         tokens: tokens,

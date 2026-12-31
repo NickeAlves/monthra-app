@@ -10,6 +10,7 @@ import 'package:monthra/core/network/interceptors/log_interceptor.dart';
 import 'package:monthra/core/network/interceptors/request_id_interceptor.dart';
 import 'package:monthra/core/network/interceptors/retry_interceptor.dart';
 import 'package:monthra/core/network/session_refresher.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/token_store.dart';
 
 /// The API's `Dio`, with its interceptors in this order:
@@ -19,7 +20,8 @@ import 'package:monthra/core/security/token_store.dart';
 /// 3. [LocaleInterceptor]: `Accept-Language`.
 /// 4. [CsrfInterceptor] (cookie mode only): `X-CSRF-Token`, and one new
 ///    attempt after `csrf_invalid`.
-/// 5. [AuthInterceptor]: the Bearer token, and the renewal on `401`.
+/// 5. [AuthInterceptor]: the Bearer token, and the renewal on `401` (or
+///    before the request, when the browser's token is known to be expired).
 /// 6. [RetryInterceptor]: reads sent again on transient failures.
 ///
 /// Errors go through them in the same order. The client never sends an
@@ -30,6 +32,9 @@ Dio createApiDio({
   required Uri apiRoot,
   required SessionMode mode,
   required TokenStore tokens,
+  required AccessExpiry accessExpiry,
+  required Future<String?> Function() readCsrfCookie,
+  required DateTime Function() now,
   required String Function() languageTag,
   required void Function(SessionEvent) onSessionEvent,
   required HttpClientAdapter adapter,
@@ -52,13 +57,16 @@ Dio createApiDio({
     dio: dio,
     mode: mode,
     tokens: tokens,
+    expiry: accessExpiry,
+    now: now,
     onEvent: onSessionEvent,
   );
   dio.interceptors.addAll([
     RequestIdInterceptor(),
     if (log != null) ApiLogInterceptor(log),
     LocaleInterceptor(languageTag),
-    if (mode == SessionMode.cookie) CsrfInterceptor(dio),
+    if (mode == SessionMode.cookie)
+      CsrfInterceptor(dio, readCookie: readCsrfCookie),
     AuthInterceptor(dio: dio, refresher: refresher, mode: mode, tokens: tokens),
     retry?.call(dio) ?? RetryInterceptor(dio),
   ]);
