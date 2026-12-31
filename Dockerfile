@@ -43,6 +43,9 @@ ARG FLUTTER_ENV=production
 # flutter.js picks it where the browser allows (Chromium), the rest fall back.
 # tool/prune_web_fonts.dart drops the fonts nothing draws with
 # (the engine would download them before the first frame).
+# tool/version_web_build.dart moves the files to static/<group>-<hash>/,
+# which nginx lets browsers keep (after every change to them, before the
+# compression).
 # Every compressible file gets a .br and a .gz twin (brotli_static, gzip_static;
 # Brotli takes about a quarter off), except the HTML, which nginx rewrites
 # (CSP nonce, public address). Debug symbols stay out of the image.
@@ -52,6 +55,7 @@ RUN test -f "env/${FLUTTER_ENV}.json" \
       --output /home/flutter/app/build/web \
  && dart run tool/prune_web_fonts.dart build/web \
  && find build/web -name '*.symbols' -delete \
+ && dart run tool/version_web_build.dart build/web \
  && find build/web -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.wasm' -o -name '*.json' \
       -o -name '*.css' -o -name '*.svg' -o -name '*.otf' -o -name '*.ttf' -o -name 'NOTICES' \) \
       -print0 | xargs -0 -P "$(nproc)" -n 1 sh -c 'gzip -9 -k "$1" && brotli -q 11 -k "$1"' _

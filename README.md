@@ -106,7 +106,7 @@ Release builds are obfuscated (`--obfuscate --split-debug-info=build/symbols`); 
 - **CSP without `unsafe-inline`:** nginx writes a fresh nonce (the request id) on the script tags of every `index.html` (`boot.js` and the bootstrap); `web/flutter_bootstrap.js` hands it to the engine, which tags the styles and scripts it creates. CanvasKit and the fallback fonts are bundled (`--no-web-resources-cdn`), so nothing loads from another origin; `--csp` keeps the JavaScript free of `eval`; Trusted Types are enforced.
 - HSTS, `nosniff`, `frame-ancestors 'none'` / `X-Frame-Options: DENY`, `Referrer-Policy`, a restrictive `Permissions-Policy`, COOP/CORP, no nginx version.
 - SPA routing: paths without an extension serve the app (`/verify-email`, `/budgets`), a missing file is a 404.
-- `no-cache` with ETag revalidation everywhere: Flutter 3.47 builds carry no content hash (`--web-content-hash` needs 3.50).
+- **Browser cache:** `tool/version_web_build.dart` moves the build's files to `/static/<group>-<hash>/` (`engine`: CanvasKit, `assets`, `app`: the compiled code, `shell`: boot script and splash, `landing`: the public pages' CSS and JavaScript), served as `max-age=31536000, immutable`. The hash follows the content of the group, so a deploy that only changes the code leaves the engine and the fonts cached. The pages, `flutter_bootstrap.js`, the icons and the captcha page keep their addresses and answer `no-cache` (ETag). A page caught by a deploy halfway through its start reloads once.
 - `/api` goes to `API_UPSTREAM`, written at start by `nginx/entrypoint.d/40-api-upstream.sh` (it refuses anything but `host:port`).
 - Precompressed `.br` and `.gz` files (`brotli_static`, `gzip_static`); a JSON access log without query strings.
 

@@ -10,6 +10,12 @@ base=${1:-http://127.0.0.1:8080}
 budget_chromium=${BUDGET_CHROMIUM_KB:-2700}
 budget_others=${BUDGET_OTHERS_KB:-3600}
 
+entries=$(mktemp)
+report=$(mktemp)
+trap 'rm -f "$entries" "$report"' EXIT
+. "$(dirname "$0")/static-paths.sh"
+read_entries
+
 # Every browser: the page, its scripts and styles, the asset lists. The fonts
 # come from FontManifest.json (the engine loads all of them).
 shared=(login boot.js splash.css splash/symbol.svg flutter_bootstrap.js
@@ -19,23 +25,28 @@ shared=(login boot.js splash.css splash/symbol.svg flutter_bootstrap.js
 chromium=(canvaskit/skwasm.wasm main.dart.wasm canvaskit/skwasm.js main.dart.mjs)
 others=(canvaskit/canvaskit.wasm main.dart.js canvaskit/canvaskit.js)
 
-manifest=$(curl -sSf "$base/assets/FontManifest.json")
+manifest=$(curl -sSf "$(at assets/FontManifest.json)")
 while read -r font; do
   # The engine encodes the manifest's path once more.
   shared+=("assets/${font//%/%25}")
 done < <(grep -o '"asset":"[^"]*"' <<< "$manifest" | cut -d'"' -f4)
 
-size() { curl -sSf -H 'Accept-Encoding: br, gzip' -o /dev/null -w '%{size_download}' "$base/$1"; }
+size() {
+  local path=$1
+  curl --fail --silent --show-error \
+    --header 'Accept-Encoding: br, gzip' \
+    --output /dev/null \
+    --write-out '%{size_download}' \
+    "$(at "$path")"
+}
 
-report=$(mktemp)
-trap 'rm -f "$report"' EXIT
 failed=0
 measure() {
   local name=$1 budget=$2 total=0 bytes file verdict=ok
   shift 2
   printf '\n**%s**\n\n| File | KB |\n|---|---:|\n' "$name" >> "$report"
   for file in "$@"; do
-    bytes=$(size "$file") || { echo "FAIL: $base/$file" >&2; exit 1; }
+    bytes=$(size "$file") || { echo "FAIL: $file" >&2; exit 1; }
     total=$((total + bytes))
     printf '| `%s` | %d |\n' "$file" $((bytes / 1000)) >> "$report"
   done
