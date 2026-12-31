@@ -56,7 +56,11 @@ void main() {
     testWidgets('shows its limit and the open invoice with its months', (
       tester,
     ) async {
-      final server = await pumpAccounts(tester, location: '/accounts/acc-card');
+      final server = await pumpAccounts(
+        tester,
+        location: '/accounts/acc-card',
+        size: tall,
+      );
       expect(find.text(pt.accountCardLimit), findsOneWidget);
       expect(findAmount(brl(demoCardLimit)), findsOneWidget);
       expect(
@@ -113,7 +117,7 @@ void main() {
     });
 
     testWidgets('a month of the list comes into focus', (tester) async {
-      await pumpAccounts(tester, location: '/accounts/acc-card');
+      await pumpAccounts(tester, location: '/accounts/acc-card', size: tall);
       await tester.ensureVisible(find.text('Outubro de 2026'));
       await tester.tap(find.text('Outubro de 2026'));
       await tester.settle();

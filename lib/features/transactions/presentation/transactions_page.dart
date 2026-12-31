@@ -173,15 +173,17 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
 
     final Widget body;
     if (accounts.value case []) {
-      body = EmptyState(
-        icon: LucideIcons.wallet300,
-        title: l10n.transactionsNoAccountsTitle,
-        message: l10n.transactionsNoAccountsMessage,
-        action: MonthraTapTarget(
-          child: ShadButton(
-            onPressed: () => showAccountForm(context),
-            leading: const Icon(LucideIcons.plus300),
-            child: ButtonLabel(l10n.accountsCreateFirst),
+      body = SliverBlock(
+        child: EmptyState(
+          icon: LucideIcons.wallet300,
+          title: l10n.transactionsNoAccountsTitle,
+          message: l10n.transactionsNoAccountsMessage,
+          action: MonthraTapTarget(
+            child: ShadButton(
+              onPressed: () => showAccountForm(context),
+              leading: const Icon(LucideIcons.plus300),
+              child: ButtonLabel(l10n.accountsCreateFirst),
+            ),
           ),
         ),
       );
@@ -198,25 +200,14 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
             scheduled.isLoading ||
             accounts.isLoading ||
             categories.isLoading) {
-      body = Semantics(
-        container: true,
+      body = DimmedSliver(
         label: l10n.transactionsLoading,
-        liveRegion: true,
-        child: ExcludeSemantics(
-          child: IgnorePointer(
-            child: AnimatedOpacity(
-              opacity: 0.5,
-              duration: MonthraMotion.of(context, MonthraMotion.fast),
-              curve: MonthraMotion.curve,
-              child: _list(
-                query,
-                shown.feed,
-                shown.scheduled,
-                shown.lookups,
-                current,
-              ),
-            ),
-          ),
+        sliver: _list(
+          query,
+          shown.feed,
+          shown.scheduled,
+          shown.lookups,
+          current,
         ),
       );
     } else if (feed.error ??
@@ -224,18 +215,22 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
             accounts.error ??
             categories.error
         case final error?) {
-      body = ErrorState(
-        title: l10n.transactionsLoadError,
-        message: error is ApiException ? l10n.apiError(error).message : null,
-        onRetry: () => _refresh(query),
-        retryLabel: l10n.appRetry,
+      body = SliverBlock(
+        child: ErrorState(
+          title: l10n.transactionsLoadError,
+          message: error is ApiException ? l10n.apiError(error).message : null,
+          onRetry: () => _refresh(query),
+          retryLabel: l10n.appRetry,
+        ),
       );
     } else {
-      body = TransactionListSkeleton(label: l10n.transactionsLoading);
+      body = SliverBlock(
+        child: TransactionListSkeleton(label: l10n.transactionsLoading),
+      );
     }
 
     final mobile = context.monthraBreakpoint == MonthraBreakpoint.mobile;
-    return MonthraPage(
+    return MonthraPage.slivers(
       title: l10n.navTransactions,
       controller: _scroll,
       actions: [
@@ -261,29 +256,31 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
             ),
           ),
       ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (accounts.value?.isNotEmpty ?? true) ...[
-            _Toolbar(
-              search: _search,
-              query: query,
-              lookups: lookups,
-              onSearch: _searchChanged,
-              onSearchNow: _searchNow,
-              onFilters: lookups == null
-                  ? null
-                  : () => _openFilters(query, lookups),
-              onChange: _go,
+      slivers: [
+        if (accounts.value?.isNotEmpty ?? true)
+          SliverBlock(
+            key: const ValueKey('toolbar'),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: MonthraSpacing.x6),
+              child: _Toolbar(
+                search: _search,
+                query: query,
+                lookups: lookups,
+                onSearch: _searchChanged,
+                onSearchNow: _searchNow,
+                onFilters: lookups == null
+                    ? null
+                    : () => _openFilters(query, lookups),
+                onChange: _go,
+              ),
             ),
-            const SizedBox(height: MonthraSpacing.x6),
-          ],
-          body,
-        ],
-      ),
+          ),
+        body,
+      ],
     );
   }
 
+  /// The list as a sliver, or why it is empty.
   Widget _list(
     TransactionsQuery query,
     TransactionsFeedState feed,
@@ -295,33 +292,37 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
     if (feed.items.isEmpty && scheduled.isEmpty) {
       // An invoice comes with its card: those two alone narrow nothing.
       if (query.filterCount > (query.invoice == null ? 0 : 2)) {
-        return EmptyState(
-          icon: LucideIcons.searchX300,
-          title: l10n.transactionsNoMatchTitle,
-          message: l10n.transactionsNoMatchMessage,
-          action: MonthraTapTarget(
-            child: ShadButton.outline(
-              onPressed: () => _go(query.cleared),
-              child: ButtonLabel(l10n.transactionsFiltersClear),
+        return SliverBlock(
+          child: EmptyState(
+            icon: LucideIcons.searchX300,
+            title: l10n.transactionsNoMatchTitle,
+            message: l10n.transactionsNoMatchMessage,
+            action: MonthraTapTarget(
+              child: ShadButton.outline(
+                onPressed: () => _go(query.cleared),
+                child: ButtonLabel(l10n.transactionsFiltersClear),
+              ),
             ),
           ),
         );
       }
       final format = DisplayFormat.of(context);
-      return EmptyState(
-        icon: LucideIcons.arrowLeftRight300,
-        title: switch (query.invoice) {
-          final invoice? => l10n.transactionsInvoiceEmptyTitle(
-            format.monthCompact(invoice),
-          ),
-          null => l10n.transactionsEmptyTitle(format.month(query.month)),
-        },
-        message: l10n.transactionsEmptyMessage,
-        action: MonthraTapTarget(
-          child: ShadButton(
-            onPressed: () => showTransactionForm(context),
-            leading: const Icon(LucideIcons.plus300),
-            child: ButtonLabel(l10n.shellNewTransaction),
+      return SliverBlock(
+        child: EmptyState(
+          icon: LucideIcons.arrowLeftRight300,
+          title: switch (query.invoice) {
+            final invoice? => l10n.transactionsInvoiceEmptyTitle(
+              format.monthCompact(invoice),
+            ),
+            null => l10n.transactionsEmptyTitle(format.month(query.month)),
+          },
+          message: l10n.transactionsEmptyMessage,
+          action: MonthraTapTarget(
+            child: ShadButton(
+              onPressed: () => showTransactionForm(context),
+              leading: const Icon(LucideIcons.plus300),
+              child: ButtonLabel(l10n.shellNewTransaction),
+            ),
           ),
         ),
       );
