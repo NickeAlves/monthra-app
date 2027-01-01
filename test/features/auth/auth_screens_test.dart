@@ -132,6 +132,44 @@ void main() {
     });
   }
 
+  // Filled fields: empty ones cannot show text off its line (issue #66).
+  for (final (name, location, size) in [
+    ('login_filled_phone', AppRoutes.login, phone),
+    ('login_filled_desktop', AppRoutes.login, desktop),
+    ('register_filled_phone', AppRoutes.register, phone),
+    ('register_filled_desktop', AppRoutes.register, desktop),
+  ]) {
+    group(name, () {
+      for (final brightness in Brightness.values) {
+        testWidgets(brightness.name, tags: ['golden'], (tester) async {
+          await pumpScreen(
+            tester,
+            location,
+            size: size,
+            brightness: brightness,
+          );
+          final fields = find.byType(EditableText);
+          await tester.enterText(fields.first, 'Ana Souza');
+          await tester.enterText(
+            fields.at(fields.evaluate().length - 2),
+            'ana@example.com',
+          );
+          await tester.enterText(fields.last, 'a password');
+          FocusManager.instance.primaryFocus?.unfocus();
+          await tester.pumpAndSettle();
+          if (!goldensRunHere) {
+            markTestSkipped('image comparison runs on Linux only (see README)');
+            return;
+          }
+          await expectLater(
+            find.byType(MonthraApp),
+            matchesGoldenFile('goldens/${name}_${brightness.name}.png'),
+          );
+        });
+      }
+    });
+  }
+
   group('login with the security check', () {
     /// The sign-in page after the server asked for a check, the widget on
     /// screen (a stand-in: tests have no webview).

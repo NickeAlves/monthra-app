@@ -77,6 +77,7 @@ class SecondFactorField extends StatelessWidget {
               id: 'code',
               controller: controller.recovery,
               constraints: authFieldConstraints,
+              padding: authFieldPadding,
               focusNode: controller.focusNode,
               autofocus: autofocus,
               label: Text(l10n.authMfaRecoveryLabel),
@@ -92,6 +93,11 @@ class SecondFactorField extends StatelessWidget {
               id: 'code',
               controller: controller.totp,
               constraints: authFieldConstraints,
+              // The amount style's line is 24 px.
+              padding: monthraFieldPadding(
+                MonthraLayout.fieldWithButtonHeight,
+                line: 24,
+              ),
               focusNode: controller.focusNode,
               autofocus: autofocus,
               label: Text(l10n.authMfaCodeLabel),

@@ -402,12 +402,21 @@ class _Toolbar extends StatelessWidget {
               child: ShadInput(
                 controller: search,
                 placeholder: Text(l10n.transactionsSearch),
-                constraints: BoxConstraints(
-                  minHeight: context.monthraDensity.fieldHeight,
+                constraints: const BoxConstraints(),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: MonthraSpacing.x3,
                 ),
-                leading: const Padding(
-                  padding: EdgeInsetsDirectional.only(end: MonthraSpacing.x2),
-                  child: Icon(LucideIcons.search300, size: 16),
+                // As tall as the inside of the field with its clear button,
+                // so the field never changes height and its text is centered.
+                leading: SizedBox(
+                  height: switch (context.monthraDensity) {
+                    MonthraDensity.touch => MonthraLayout.minTouchTarget,
+                    MonthraDensity.pointer => MonthraLayout.controlHeight - 2,
+                  },
+                  child: const Padding(
+                    padding: EdgeInsetsDirectional.only(end: MonthraSpacing.x2),
+                    child: Icon(LucideIcons.search300, size: 16),
+                  ),
                 ),
                 trailing: search.text.isEmpty
                     ? null

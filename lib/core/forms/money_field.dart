@@ -216,6 +216,11 @@ class _MoneyFieldState extends State<MoneyField> {
       style: theme.textTheme.amount.copyWith(
         color: theme.colorScheme.foreground,
       ),
+      // The amount style's line is 24 px.
+      padding: monthraFieldPadding(
+        context.monthraDensity.fieldHeight,
+        line: 24,
+      ),
       keyboardType: TextInputType.number,
       textInputAction: widget.textInputAction,
       autocorrect: false,
