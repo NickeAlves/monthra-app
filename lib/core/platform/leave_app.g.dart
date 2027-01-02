@@ -9,15 +9,15 @@ part of 'leave_app.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Sends the person to an address outside the app. In a browser this page
-/// gives its place to it, so going back never returns to what was just
-/// finished here; on a device it opens in the browser.
+/// gives its place to it in the history (an earlier entry may still lead
+/// here, such as a sign-in on the way); on a device it opens in the browser.
 
 @ProviderFor(leaveApp)
 final leaveAppProvider = LeaveAppProvider._();
 
 /// Sends the person to an address outside the app. In a browser this page
-/// gives its place to it, so going back never returns to what was just
-/// finished here; on a device it opens in the browser.
+/// gives its place to it in the history (an earlier entry may still lead
+/// here, such as a sign-in on the way); on a device it opens in the browser.
 
 final class LeaveAppProvider
     extends
@@ -28,8 +28,8 @@ final class LeaveAppProvider
         >
     with $Provider<Future<void> Function(String address)> {
   /// Sends the person to an address outside the app. In a browser this page
-  /// gives its place to it, so going back never returns to what was just
-  /// finished here; on a device it opens in the browser.
+  /// gives its place to it in the history (an earlier entry may still lead
+  /// here, such as a sign-in on the way); on a device it opens in the browser.
   LeaveAppProvider._()
     : super(
         from: null,
