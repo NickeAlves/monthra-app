@@ -4916,6 +4916,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This movement no longer exists.'**
   String get movementGone;
+
+  /// Title of the settings card with the connected AI assistants.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistants'**
+  String get assistantsTitle;
+
+  /// Line under the title of the assistants card.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistants that read your finances. Changing your password disconnects them all.'**
+  String get assistantsDescription;
+
+  /// The permission to read, on the page that connects an assistant and in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'See your finances: accounts, transactions, budgets and investments. It changes nothing.'**
+  String get assistantsScopeRead;
+
+  /// A permission this version of the app does not know, by its technical name.
+  ///
+  /// In en, this message translates to:
+  /// **'Another permission: {scope}'**
+  String assistantsScopeUnknown(String scope);
+
+  /// Badge of an assistant that reads nothing for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get assistantsPaused;
+
+  /// Line under an assistant that was connected and never used.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not read anything yet'**
+  String get assistantsNeverUsed;
+
+  /// Line under an assistant: when it last read something.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {date}'**
+  String assistantsLastUsed(String date);
+
+  /// Button that pauses an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get assistantsPause;
+
+  /// Read by screen readers for the button that pauses an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause {name}'**
+  String assistantsPauseLabel(String name);
+
+  /// Button that lets a paused assistant read again.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get assistantsResume;
+
+  /// Read by screen readers for the button that resumes an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume {name}'**
+  String assistantsResumeLabel(String name);
+
+  /// Button that disconnects an assistant, on the card and in the question asked first.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get assistantsDisconnect;
+
+  /// Read by screen readers for the button that disconnects an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {name}'**
+  String assistantsDisconnectLabel(String name);
+
+  /// Title of the question before disconnecting an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {name}?'**
+  String assistantsDisconnectTitle(String name);
+
+  /// Text of the question before disconnecting an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Its access ends now. To use it again, connect it again from the assistant.'**
+  String get assistantsDisconnectDescription;
+
+  /// Toast after pausing an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is paused.'**
+  String assistantsPausedToast(String name);
+
+  /// Toast after resuming an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can read again.'**
+  String assistantsResumedToast(String name);
+
+  /// Toast after disconnecting an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was disconnected.'**
+  String assistantsDisconnectedToast(String name);
+
+  /// Toast when the assistant to pause or resume was disconnected elsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} had already been disconnected.'**
+  String assistantsGone(String name);
+
+  /// Title of the error when pausing, resuming or disconnecting an assistant fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changed for {name}'**
+  String assistantsChangeFailed(String name);
+
+  /// Error title on the assistants card.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistants could not be loaded'**
+  String get assistantsLoadFailed;
+
+  /// Title of the part that explains how to connect an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an assistant'**
+  String get assistantsConnectTitle;
+
+  /// How to connect an assistant, above the address of the MCP server.
+  ///
+  /// In en, this message translates to:
+  /// **'In Claude or ChatGPT, add a custom connector with this address. You come back here to allow it.'**
+  String get assistantsConnectHelp;
+
+  /// Button that copies the address of the MCP server.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get assistantsCopyAddress;
+
+  /// Toast after copying the address of the MCP server.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied.'**
+  String get assistantsAddressCopied;
+
+  /// Title of the page that connects an assistant while it reads who is asking.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an assistant'**
+  String get connectAssistantLoadingTitle;
+
+  /// Title of the page where the person allows an assistant. {name} is the name the assistant gives itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {name} to Monthra?'**
+  String connectAssistantTitle(String name);
+
+  /// Line under the title of the page that connects an assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue only if you started this connection.'**
+  String get connectAssistantSubtitle;
+
+  /// The domain the server checked the assistant against.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified domain: {host}'**
+  String connectAssistantHost(String host);
+
+  /// The signed-in account the assistant would read.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {email}'**
+  String connectAssistantAccount(String email);
+
+  /// Warning that the data read leaves Monthra.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} looks up is sent to the company behind it.'**
+  String connectAssistantSharing(String name);
+
+  /// How to take the access back.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pause or disconnect it at any time, in Settings.'**
+  String get connectAssistantControl;
+
+  /// Button that allows the assistant, after the password.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get connectAssistantApprove;
+
+  /// Button that refuses the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t connect'**
+  String get connectAssistantDeny;
+
+  /// Title once the assistant was allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is connected'**
+  String connectAssistantDoneTitle(String name);
+
+  /// Title once the assistant was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was connected'**
+  String get connectAssistantDeniedTitle;
+
+  /// Shown while the browser goes back to the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking you back to {name}. If nothing happens, use the button.'**
+  String connectAssistantLeaving(String name);
+
+  /// Button that goes back to the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {name}'**
+  String connectAssistantReturn(String name);
+
+  /// Title when the request expired, was answered or belongs to another account.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer valid'**
+  String get connectAssistantGoneTitle;
+
+  /// Explains a request that can no longer be answered.
+  ///
+  /// In en, this message translates to:
+  /// **'It expired, was already answered or was opened with another account. Start again from the assistant.'**
+  String get connectAssistantGone;
+
+  /// Title when the server could not take the assistant's request.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect'**
+  String get connectAssistantRefusedTitle;
+
+  /// The server could not read who the assistant is.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant did not answer the check. Try again in a few minutes.'**
+  String get connectAssistantUnavailable;
+
+  /// The assistant is not one of those the server allows.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthra does not recognize this assistant. Claude and ChatGPT work today.'**
+  String get connectAssistantUnknownClient;
+
+  /// The assistant's request was malformed, or any other reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant\'s request arrived incomplete. Start again from it.'**
+  String get connectAssistantInvalid;
+
+  /// Title when the account holds as many assistants as it can.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant limit reached'**
+  String get connectAssistantFullTitle;
+
+  /// What to do when the account holds as many assistants as it can.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect one in Settings and start again from the assistant.'**
+  String get connectAssistantFull;
+
+  /// Button that leaves the page when there is nothing to answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the dashboard'**
+  String get connectAssistantHome;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'package:monthra/app/shell/app_shell.dart';
 import 'package:monthra/app/shell/shell_destinations.dart';
 import 'package:monthra/core/config/env_provider.dart';
 import 'package:monthra/core/design_system/catalog/design_system_catalog.dart';
+import 'package:monthra/features/assistants/presentation/connect_assistant_page.dart';
 import 'package:monthra/features/auth/application/auth_controller.dart';
 import 'package:monthra/features/auth/application/auth_state.dart';
 import 'package:monthra/features/auth/presentation/forgot_password_page.dart';
@@ -32,6 +33,9 @@ part 'router.g.dart';
 /// - Signed in, the signed-out pages go on to `from` (when it is safe, see
 ///   [safeReturnPath]) or home.
 /// - [AppRoutes.root] is home in either state (see [homeFromRoot]).
+/// - An assistant's request needs a session and comes back to itself after
+///   the sign-in (see [connectAssistantRedirect]); without a request there
+///   is only an error to show, in either state.
 String? authRedirect(AuthState auth, Uri uri) {
   if (auth is AuthBooting || auth is AuthUnavailable) return null;
   if (uri.path == AppRoutes.root) {
@@ -40,6 +44,11 @@ String? authRedirect(AuthState auth, Uri uri) {
   }
   final path = uri.path;
   if (AppRoutes.open.contains(path)) return null;
+  if (path == AppRoutes.connectAssistant) {
+    final moved = connectAssistantRedirect(uri);
+    if (moved != null) return authRedirect(auth, Uri.parse(moved)) ?? moved;
+    if (ConnectAssistantPage.requestOf(uri) == null) return null;
+  }
   final from = safeReturnPath(uri.queryParameters['from']);
   final signedOutOnly = AppRoutes.signedOutOnly.contains(path);
   if (auth is SignedIn) {
@@ -64,6 +73,27 @@ String homeFromRoot(Uri uri) => Uri(
   path: AppRoutes.home,
   query: uri.hasQuery ? uri.query : null,
 ).toString();
+
+/// The assistant's page with what the server put in the fragment
+/// (`#request=…`, `#error=…`) moved to the query, which the sign-in carries
+/// in `from`, or null when it is there already. The request's id is no
+/// secret: it lasts 10 minutes and belongs to the first account to open it.
+String? connectAssistantRedirect(Uri uri) {
+  if (!uri.hasFragment) return null;
+  var sent = const <String, String>{};
+  try {
+    sent = Uri.splitQueryString(uri.fragment);
+  } on Object {
+    // Malformed: the page says the request is not valid.
+  }
+  final kept = {
+    for (final key in const ['request', 'error']) key: ?sent[key],
+  };
+  return Uri(
+    path: uri.path,
+    queryParameters: kept.isEmpty ? null : kept,
+  ).toString();
+}
 
 /// [from] when it is a path of this app, null otherwise: never a scheme, a
 /// host (`//evil.com`, `/\evil.com`), a control character or a fragment, so
@@ -162,6 +192,15 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: AppRoutes.verifyEmail,
         builder: (_, state) => VerifyEmailPage(token: linkToken(state.uri)),
+      ),
+      GoRoute(
+        path: AppRoutes.connectAssistant,
+        builder: (_, state) => ConnectAssistantPage(
+          // Another request is another page.
+          key: ValueKey(state.uri),
+          requestId: ConnectAssistantPage.requestOf(state.uri),
+          error: ConnectAssistantPage.errorOf(state.uri),
+        ),
       ),
       // Outside the shell, above it when opened from it (back keeps the
       // branch as it was).

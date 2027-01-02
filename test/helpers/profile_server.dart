@@ -24,6 +24,30 @@ const String testOtpauthUri =
     'otpauth://totp/Monthra:ana%40example.com?algorithm=SHA1&digits=6'
     '&issuer=Monthra&period=30&secret=$testMfaSecret';
 
+/// The request to connect an assistant [ProfileServer] knows.
+const String testAssistantRequestId =
+    'Zk3vQ0x-7hT1mB9sLr2eYc8uWp4aNdJf6gKoXi5tEbM';
+
+/// Where [ProfileServer] sends the browser once a request is answered.
+const String assistantReturn = 'https://claude.ai/api/mcp/auth_callback';
+
+/// An assistant as `GET /assistants` lists it.
+Map<String, Object?> assistantJson({
+  String id = 'as-claude',
+  String name = 'Claude',
+  String host = 'claude.ai',
+  bool paused = false,
+  String? lastUsedAt = '2026-11-22T14:30:00Z',
+}) => {
+  'id': id,
+  'clientName': name,
+  'clientHost': host,
+  'scopes': ['finance:read'],
+  'connectedAt': '2026-11-20T09:00:00Z',
+  'lastUsedAt': lastUsedAt,
+  'paused': paused,
+};
+
 /// The archive [ProfileServer] exports: an empty ZIP (its end record).
 final List<int> testExportZip = [0x50, 0x4B, 0x05, 0x06, ...List.filled(18, 0)];
 
@@ -81,6 +105,10 @@ List<Map<String, Object?>> defaultSessions() => [
 /// budgets in [budgets] (a [BudgetStore], none by default; [demoBudgets]),
 /// the investments in [investments] (an [InvestmentStore], none by
 /// default; [demoPortfolio]).
+/// The AI assistants are off ([assistants] null: every route of theirs is a
+/// `404`) until a test gives a list; then [assistantRequest] is who asks to
+/// connect under [testAssistantRequestId] (null: no longer valid), answered
+/// once with an address in [assistantReturn].
 /// Anything else is a `404`.
 ///
 /// [hold] makes the next `PATCH` wait for a completer, [holdSummary] the
@@ -103,6 +131,7 @@ final class ProfileServer {
     this._recurrences,
     this._budgets,
     this._portfolio,
+    this.assistants,
   }) : me = me ?? meJson(),
        invoicesFor = invoicesFor ?? ((_, from, to) => demoInvoices(from, to)),
        sessions = sessions ?? defaultSessions(),
@@ -117,6 +146,20 @@ final class ProfileServer {
 
   /// The active sessions, in the order `GET /me/sessions` lists them.
   List<Map<String, Object?>> sessions;
+
+  /// The connected assistants; null while the feature is off.
+  List<Map<String, Object?>>? assistants;
+
+  /// Who asks to connect; null once answered.
+  Map<String, Object?>? assistantRequest = {
+    'clientName': 'Claude',
+    'clientHost': 'claude.ai',
+    'scopes': ['finance:read'],
+    'expiresAt': '2026-11-23T13:10:00Z',
+  };
+
+  /// How many assistants an account may hold (the server's cap is 20).
+  int maxAssistants = 20;
 
   String password = testPassword;
 
@@ -555,6 +598,7 @@ final class ProfileServer {
       );
     }
     password = next;
+    if (assistants != null) assistants = [];
     sessions = [
       for (final s in sessions)
         if (s['current'] == true) s,
@@ -600,6 +644,48 @@ final class ProfileServer {
     return Reply.problem(404, 'not_found');
   }
 
+  Reply _assistants(SentRequest r, Map<String, Object?> body) {
+    final list = assistants;
+    if (list == null) return Reply.problem(404, 'not_found');
+    final path = r.path.substring('/api/v1/assistants'.length);
+    if (path.isEmpty) {
+      return Reply.json({
+        'mcpUrl': 'https://app.monthra.test/mcp',
+        'assistants': list,
+      });
+    }
+    if (path.startsWith('/requests/')) {
+      final asked = assistantRequest;
+      final parts = path.split('/');
+      if (asked == null || parts[2] != testAssistantRequestId) {
+        return Reply.problem(404, 'assistant_request_invalid');
+      }
+      if (r.method == 'GET') return Reply.json(asked);
+      if (parts.last == 'approve') {
+        if (list.length >= maxAssistants) {
+          return Reply.problem(409, 'limit_reached');
+        }
+        final refused = _accountStepUp(body);
+        if (refused != null) return refused;
+        assistants = [...list, assistantJson(lastUsedAt: null)];
+      }
+      assistantRequest = null;
+      final answer = parts.last == 'approve'
+          ? 'code=secret'
+          : 'error=access_denied';
+      return Reply.json({'redirectTo': '$assistantReturn?$answer'});
+    }
+    final i = list.indexWhere((a) => path == '/${a['id']}');
+    if (i < 0) return Reply.problem(404, 'not_found');
+    if (r.method == 'DELETE') {
+      assistants = [...list]..removeAt(i);
+      return const Reply(204);
+    }
+    final changed = {...list[i], 'paused': body['paused']};
+    assistants = [...list]..[i] = changed;
+    return Reply.json(changed);
+  }
+
   Future<Reply> _handle(SentRequest r) async {
     final gates = _gates[r.method];
     if (gates != null && gates.isNotEmpty) await gates.removeAt(0).future;
@@ -623,6 +709,7 @@ final class ProfileServer {
     if (await recurrences.handle(r, body) case final reply?) return reply;
     if (await budgets.handle(r, body) case final reply?) return reply;
     if (await investments.handle(r, body) case final reply?) return reply;
+    if (r.path.startsWith('/api/v1/assistants')) return _assistants(r, body);
     switch ((r.method, r.path)) {
       case ('GET', '/api/v1/auth/csrf'):
         return Reply.json({'csrfToken': 'csrf'});

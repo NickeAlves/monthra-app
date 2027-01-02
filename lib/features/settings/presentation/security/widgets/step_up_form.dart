@@ -31,6 +31,8 @@ class StepUpForm extends StatefulWidget {
     this.destructive = false,
     this.busyLabel,
     this.confirm,
+    this.secondary,
+    this.autofocus = true,
     super.key,
   });
 
@@ -49,6 +51,12 @@ class StepUpForm extends StatefulWidget {
   /// sent (and before the button spins: it waits on the person, not on the
   /// server); false sends nothing.
   final Future<bool> Function()? confirm;
+
+  /// The other way to answer, beside the button (refuse, say).
+  final Widget? secondary;
+
+  /// Whether the password takes the focus when the form opens.
+  final bool autofocus;
 
   @override
   State<StepUpForm> createState() => _StepUpFormState();
@@ -139,7 +147,7 @@ class _StepUpFormState extends State<StepUpForm> {
                 PasswordField(
                   controller: _password,
                   focusNode: _passwordFocus,
-                  autofocus: true,
+                  autofocus: widget.autofocus,
                   serverError: passwordError,
                   textInputAction: widget.askCode
                       ? TextInputAction.next
@@ -186,6 +194,7 @@ class _StepUpFormState extends State<StepUpForm> {
                       ),
                     ),
             ),
+            ?widget.secondary,
             if (widget.askCode)
               SecondFactorToggle(controller: _factor, onToggled: _clearError),
           ],

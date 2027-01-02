@@ -3045,4 +3045,192 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get movementGone => 'Essa movimentação não existe mais.';
+
+  @override
+  String get assistantsTitle => 'Assistentes';
+
+  @override
+  String get assistantsDescription =>
+      'Assistentes de IA que leem suas finanças. Trocar a senha desconecta todos.';
+
+  @override
+  String get assistantsScopeRead =>
+      'Ver suas finanças: contas, transações, orçamentos e investimentos. Não altera nada.';
+
+  @override
+  String assistantsScopeUnknown(String scope) {
+    return 'Outra permissão: $scope';
+  }
+
+  @override
+  String get assistantsPaused => 'Pausado';
+
+  @override
+  String get assistantsNeverUsed => 'Ainda não leu nada';
+
+  @override
+  String assistantsLastUsed(String date) {
+    return 'Último uso em $date';
+  }
+
+  @override
+  String get assistantsPause => 'Pausar';
+
+  @override
+  String assistantsPauseLabel(String name) {
+    return 'Pausar $name';
+  }
+
+  @override
+  String get assistantsResume => 'Retomar';
+
+  @override
+  String assistantsResumeLabel(String name) {
+    return 'Retomar $name';
+  }
+
+  @override
+  String get assistantsDisconnect => 'Desconectar';
+
+  @override
+  String assistantsDisconnectLabel(String name) {
+    return 'Desconectar $name';
+  }
+
+  @override
+  String assistantsDisconnectTitle(String name) {
+    return 'Desconectar $name?';
+  }
+
+  @override
+  String get assistantsDisconnectDescription =>
+      'O acesso termina agora. Para voltar a usar, conecte de novo pelo assistente.';
+
+  @override
+  String assistantsPausedToast(String name) {
+    return '$name está em pausa.';
+  }
+
+  @override
+  String assistantsResumedToast(String name) {
+    return '$name pode ler de novo.';
+  }
+
+  @override
+  String assistantsDisconnectedToast(String name) {
+    return '$name foi desconectado.';
+  }
+
+  @override
+  String assistantsGone(String name) {
+    return '$name já tinha sido desconectado.';
+  }
+
+  @override
+  String assistantsChangeFailed(String name) {
+    return 'Nada mudou em $name';
+  }
+
+  @override
+  String get assistantsLoadFailed => 'Não foi possível carregar os assistentes';
+
+  @override
+  String get assistantsConnectTitle => 'Conectar um assistente';
+
+  @override
+  String get assistantsConnectHelp =>
+      'No Claude ou no ChatGPT, adicione um conector personalizado com este endereço. Você volta para cá para autorizar.';
+
+  @override
+  String get assistantsCopyAddress => 'Copiar endereço';
+
+  @override
+  String get assistantsAddressCopied => 'Endereço copiado.';
+
+  @override
+  String get connectAssistantLoadingTitle => 'Conectar um assistente';
+
+  @override
+  String connectAssistantTitle(String name) {
+    return 'Conectar $name ao Monthra?';
+  }
+
+  @override
+  String get connectAssistantSubtitle =>
+      'Só continue se foi você quem começou esta conexão.';
+
+  @override
+  String connectAssistantHost(String host) {
+    return 'Domínio verificado: $host';
+  }
+
+  @override
+  String connectAssistantAccount(String email) {
+    return 'Conta: $email';
+  }
+
+  @override
+  String connectAssistantSharing(String name) {
+    return 'O que $name consultar é enviado à empresa responsável por ele.';
+  }
+
+  @override
+  String get connectAssistantControl =>
+      'Você pode pausar ou desconectar quando quiser, em Configurações.';
+
+  @override
+  String get connectAssistantApprove => 'Conectar';
+
+  @override
+  String get connectAssistantDeny => 'Não conectar';
+
+  @override
+  String connectAssistantDoneTitle(String name) {
+    return '$name está conectado';
+  }
+
+  @override
+  String get connectAssistantDeniedTitle => 'Nada foi conectado';
+
+  @override
+  String connectAssistantLeaving(String name) {
+    return 'Levando você de volta para $name. Se nada acontecer, use o botão.';
+  }
+
+  @override
+  String connectAssistantReturn(String name) {
+    return 'Voltar para $name';
+  }
+
+  @override
+  String get connectAssistantGoneTitle => 'Este pedido não vale mais';
+
+  @override
+  String get connectAssistantGone =>
+      'Ele expirou, já foi respondido ou foi aberto em outra conta. Comece de novo pelo assistente.';
+
+  @override
+  String get connectAssistantRefusedTitle => 'Não foi possível conectar';
+
+  @override
+  String get connectAssistantUnavailable =>
+      'O assistente não respondeu à verificação. Tente de novo em alguns minutos.';
+
+  @override
+  String get connectAssistantUnknownClient =>
+      'O Monthra não reconhece este assistente. Hoje funcionam o Claude e o ChatGPT.';
+
+  @override
+  String get connectAssistantInvalid =>
+      'O pedido do assistente chegou incompleto. Comece de novo por ele.';
+
+  @override
+  String get connectAssistantFullTitle => 'Limite de assistentes atingido';
+
+  @override
+  String get connectAssistantFull =>
+      'Desconecte um em Configurações e comece de novo pelo assistente.';
+
+  @override
+  String get connectAssistantHome => 'Ir para o painel';
 }

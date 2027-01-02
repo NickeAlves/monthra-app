@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:monthra/core/design_system/design_system.dart';
+import 'package:monthra/features/assistants/presentation/assistants_section.dart';
 import 'package:monthra/features/settings/presentation/settings_sections.dart';
 import 'package:monthra/l10n/l10n.dart';
 
@@ -15,7 +16,9 @@ class SettingsPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (i, section) in settingsSections.indexed) ...[
-          if (i > 0) const SizedBox(height: MonthraSpacing.x6),
+          // The assistants bring their own gap: they may draw nothing.
+          if (i > 0 && section is! AssistantsSection)
+            const SizedBox(height: AssistantsSection.gap),
           section,
         ],
       ],

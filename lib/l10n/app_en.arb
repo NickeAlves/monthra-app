@@ -4006,5 +4006,283 @@
   "movementGone": "This movement no longer exists.",
   "@movementGone": {
     "description": "Toast when a movement or its investment was deleted elsewhere."
+  },
+  "assistantsTitle": "Assistants",
+  "@assistantsTitle": {
+    "description": "Title of the settings card with the connected AI assistants."
+  },
+  "assistantsDescription": "AI assistants that read your finances. Changing your password disconnects them all.",
+  "@assistantsDescription": {
+    "description": "Line under the title of the assistants card."
+  },
+  "assistantsScopeRead": "See your finances: accounts, transactions, budgets and investments. It changes nothing.",
+  "@assistantsScopeRead": {
+    "description": "The permission to read, on the page that connects an assistant and in the settings."
+  },
+  "assistantsScopeUnknown": "Another permission: {scope}",
+  "@assistantsScopeUnknown": {
+    "description": "A permission this version of the app does not know, by its technical name.",
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsPaused": "Paused",
+  "@assistantsPaused": {
+    "description": "Badge of an assistant that reads nothing for now."
+  },
+  "assistantsNeverUsed": "Has not read anything yet",
+  "@assistantsNeverUsed": {
+    "description": "Line under an assistant that was connected and never used."
+  },
+  "assistantsLastUsed": "Last used {date}",
+  "@assistantsLastUsed": {
+    "description": "Line under an assistant: when it last read something.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsPause": "Pause",
+  "@assistantsPause": {
+    "description": "Button that pauses an assistant."
+  },
+  "assistantsPauseLabel": "Pause {name}",
+  "@assistantsPauseLabel": {
+    "description": "Read by screen readers for the button that pauses an assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsResume": "Resume",
+  "@assistantsResume": {
+    "description": "Button that lets a paused assistant read again."
+  },
+  "assistantsResumeLabel": "Resume {name}",
+  "@assistantsResumeLabel": {
+    "description": "Read by screen readers for the button that resumes an assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsDisconnect": "Disconnect",
+  "@assistantsDisconnect": {
+    "description": "Button that disconnects an assistant, on the card and in the question asked first."
+  },
+  "assistantsDisconnectLabel": "Disconnect {name}",
+  "@assistantsDisconnectLabel": {
+    "description": "Read by screen readers for the button that disconnects an assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsDisconnectTitle": "Disconnect {name}?",
+  "@assistantsDisconnectTitle": {
+    "description": "Title of the question before disconnecting an assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsDisconnectDescription": "Its access ends now. To use it again, connect it again from the assistant.",
+  "@assistantsDisconnectDescription": {
+    "description": "Text of the question before disconnecting an assistant."
+  },
+  "assistantsPausedToast": "{name} is paused.",
+  "@assistantsPausedToast": {
+    "description": "Toast after pausing an assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsResumedToast": "{name} can read again.",
+  "@assistantsResumedToast": {
+    "description": "Toast after resuming an assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsDisconnectedToast": "{name} was disconnected.",
+  "@assistantsDisconnectedToast": {
+    "description": "Toast after disconnecting an assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsGone": "{name} had already been disconnected.",
+  "@assistantsGone": {
+    "description": "Toast when the assistant to pause or resume was disconnected elsewhere.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsChangeFailed": "Nothing changed for {name}",
+  "@assistantsChangeFailed": {
+    "description": "Title of the error when pausing, resuming or disconnecting an assistant fails.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantsLoadFailed": "The assistants could not be loaded",
+  "@assistantsLoadFailed": {
+    "description": "Error title on the assistants card."
+  },
+  "assistantsConnectTitle": "Connect an assistant",
+  "@assistantsConnectTitle": {
+    "description": "Title of the part that explains how to connect an assistant."
+  },
+  "assistantsConnectHelp": "In Claude or ChatGPT, add a custom connector with this address. You come back here to allow it.",
+  "@assistantsConnectHelp": {
+    "description": "How to connect an assistant, above the address of the MCP server."
+  },
+  "assistantsCopyAddress": "Copy address",
+  "@assistantsCopyAddress": {
+    "description": "Button that copies the address of the MCP server."
+  },
+  "assistantsAddressCopied": "Address copied.",
+  "@assistantsAddressCopied": {
+    "description": "Toast after copying the address of the MCP server."
+  },
+  "connectAssistantLoadingTitle": "Connect an assistant",
+  "@connectAssistantLoadingTitle": {
+    "description": "Title of the page that connects an assistant while it reads who is asking."
+  },
+  "connectAssistantTitle": "Connect {name} to Monthra?",
+  "@connectAssistantTitle": {
+    "description": "Title of the page where the person allows an assistant. {name} is the name the assistant gives itself.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectAssistantSubtitle": "Continue only if you started this connection.",
+  "@connectAssistantSubtitle": {
+    "description": "Line under the title of the page that connects an assistant."
+  },
+  "connectAssistantHost": "Verified domain: {host}",
+  "@connectAssistantHost": {
+    "description": "The domain the server checked the assistant against.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "connectAssistantAccount": "Account: {email}",
+  "@connectAssistantAccount": {
+    "description": "The signed-in account the assistant would read.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "connectAssistantSharing": "What {name} looks up is sent to the company behind it.",
+  "@connectAssistantSharing": {
+    "description": "Warning that the data read leaves Monthra.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectAssistantControl": "You can pause or disconnect it at any time, in Settings.",
+  "@connectAssistantControl": {
+    "description": "How to take the access back."
+  },
+  "connectAssistantApprove": "Connect",
+  "@connectAssistantApprove": {
+    "description": "Button that allows the assistant, after the password."
+  },
+  "connectAssistantDeny": "Don't connect",
+  "@connectAssistantDeny": {
+    "description": "Button that refuses the assistant."
+  },
+  "connectAssistantDoneTitle": "{name} is connected",
+  "@connectAssistantDoneTitle": {
+    "description": "Title once the assistant was allowed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectAssistantDeniedTitle": "Nothing was connected",
+  "@connectAssistantDeniedTitle": {
+    "description": "Title once the assistant was refused."
+  },
+  "connectAssistantLeaving": "Taking you back to {name}. If nothing happens, use the button.",
+  "@connectAssistantLeaving": {
+    "description": "Shown while the browser goes back to the assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectAssistantReturn": "Back to {name}",
+  "@connectAssistantReturn": {
+    "description": "Button that goes back to the assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connectAssistantGoneTitle": "This request is no longer valid",
+  "@connectAssistantGoneTitle": {
+    "description": "Title when the request expired, was answered or belongs to another account."
+  },
+  "connectAssistantGone": "It expired, was already answered or was opened with another account. Start again from the assistant.",
+  "@connectAssistantGone": {
+    "description": "Explains a request that can no longer be answered."
+  },
+  "connectAssistantRefusedTitle": "Could not connect",
+  "@connectAssistantRefusedTitle": {
+    "description": "Title when the server could not take the assistant's request."
+  },
+  "connectAssistantUnavailable": "The assistant did not answer the check. Try again in a few minutes.",
+  "@connectAssistantUnavailable": {
+    "description": "The server could not read who the assistant is."
+  },
+  "connectAssistantUnknownClient": "Monthra does not recognize this assistant. Claude and ChatGPT work today.",
+  "@connectAssistantUnknownClient": {
+    "description": "The assistant is not one of those the server allows."
+  },
+  "connectAssistantInvalid": "The assistant's request arrived incomplete. Start again from it.",
+  "@connectAssistantInvalid": {
+    "description": "The assistant's request was malformed, or any other reason."
+  },
+  "connectAssistantFullTitle": "Assistant limit reached",
+  "@connectAssistantFullTitle": {
+    "description": "Title when the account holds as many assistants as it can."
+  },
+  "connectAssistantFull": "Disconnect one in Settings and start again from the assistant.",
+  "@connectAssistantFull": {
+    "description": "What to do when the account holds as many assistants as it can."
+  },
+  "connectAssistantHome": "Go to the dashboard",
+  "@connectAssistantHome": {
+    "description": "Button that leaves the page when there is nothing to answer."
   }
 }
