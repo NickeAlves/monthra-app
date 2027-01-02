@@ -449,6 +449,15 @@ final class ProfileServer {
     return Reply.json(category);
   }
 
+  static List<Map<String, Object?>> _moved(
+    List<Map<String, Object?>> items,
+    String from,
+    String to,
+  ) => [
+    for (final item in items)
+      {...item, if (item['categoryId'] == from) 'categoryId': to},
+  ];
+
   Reply _deleteCategory(String id, Map<String, String> query) {
     final i = _categoryIndex(id);
     if (i < 0) return Reply.problem(404, 'not_found');
@@ -477,6 +486,8 @@ final class ProfileServer {
         if (held.remove(id)) held.add(target);
       }
       investments.reassignCategory(id, target);
+      transactions.items = _moved(transactions.items, id, target);
+      recurrences.items = _moved(recurrences.items, id, target);
       reassigned.add('$id -> $target');
     } else if (categoriesInUse.contains(id) || investments.usesCategory(id)) {
       return Reply.problem(409, 'category_in_use');

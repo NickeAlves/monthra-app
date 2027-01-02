@@ -86,7 +86,7 @@ class _AccountStatementState extends ConsumerState<AccountStatement> {
       ..invalidate(categoriesProvider);
     if (widget.showBalances) {
       ref.invalidate(
-        statementBalancesProvider(widget.account.id, widget.query.month),
+        recordedBalancesProvider(widget.account.id, widget.query.month),
       );
     }
   }

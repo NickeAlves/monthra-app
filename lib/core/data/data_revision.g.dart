@@ -8,29 +8,45 @@ part of 'data_revision.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Counts the writes that change what the server sums (balances, invoices,
-/// a month's flows). A screen that writes calls [DataRevision.bump] once
-/// the server answered; providers that read sums watch it and read again.
-/// Writers and readers never import each other (the dashboard reads the
-/// accounts feature, which writes), and a read that no screen holds
-/// anymore is simply dropped.
+/// Counts the writes that changed each [DataSet]. A screen that writes
+/// calls [DataRevision.bump] with what the write can change once the
+/// server answered; a provider watches its own set (`select((r) =>
+/// r[DataSet.accounts])`) and reads again. Writers and readers never
+/// import each other (the dashboard reads the accounts feature, which
+/// writes), and a read that no screen holds anymore is simply dropped.
+///
+/// A write names every set whose answer it can change on the server, and
+/// the wider choice when in doubt: a read too many costs a request, one
+/// missing shows a stale total. `test/features/data_effects_test.dart`
+/// lists the effects of every write.
 
 @ProviderFor(DataRevision)
 final dataRevisionProvider = DataRevisionProvider._();
 
-/// Counts the writes that change what the server sums (balances, invoices,
-/// a month's flows). A screen that writes calls [DataRevision.bump] once
-/// the server answered; providers that read sums watch it and read again.
-/// Writers and readers never import each other (the dashboard reads the
-/// accounts feature, which writes), and a read that no screen holds
-/// anymore is simply dropped.
-final class DataRevisionProvider extends $NotifierProvider<DataRevision, int> {
-  /// Counts the writes that change what the server sums (balances, invoices,
-  /// a month's flows). A screen that writes calls [DataRevision.bump] once
-  /// the server answered; providers that read sums watch it and read again.
-  /// Writers and readers never import each other (the dashboard reads the
-  /// accounts feature, which writes), and a read that no screen holds
-  /// anymore is simply dropped.
+/// Counts the writes that changed each [DataSet]. A screen that writes
+/// calls [DataRevision.bump] with what the write can change once the
+/// server answered; a provider watches its own set (`select((r) =>
+/// r[DataSet.accounts])`) and reads again. Writers and readers never
+/// import each other (the dashboard reads the accounts feature, which
+/// writes), and a read that no screen holds anymore is simply dropped.
+///
+/// A write names every set whose answer it can change on the server, and
+/// the wider choice when in doubt: a read too many costs a request, one
+/// missing shows a stale total. `test/features/data_effects_test.dart`
+/// lists the effects of every write.
+final class DataRevisionProvider
+    extends $NotifierProvider<DataRevision, Map<DataSet, int>> {
+  /// Counts the writes that changed each [DataSet]. A screen that writes
+  /// calls [DataRevision.bump] with what the write can change once the
+  /// server answered; a provider watches its own set (`select((r) =>
+  /// r[DataSet.accounts])`) and reads again. Writers and readers never
+  /// import each other (the dashboard reads the accounts feature, which
+  /// writes), and a read that no screen holds anymore is simply dropped.
+  ///
+  /// A write names every set whose answer it can change on the server, and
+  /// the wider choice when in doubt: a read too many costs a request, one
+  /// missing shows a stale total. `test/features/data_effects_test.dart`
+  /// lists the effects of every write.
   DataRevisionProvider._()
     : super(
         from: null,
@@ -50,34 +66,39 @@ final class DataRevisionProvider extends $NotifierProvider<DataRevision, int> {
   DataRevision create() => DataRevision();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(int value) {
+  Override overrideWithValue(Map<DataSet, int> value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<int>(value),
+      providerOverride: $SyncValueProvider<Map<DataSet, int>>(value),
     );
   }
 }
 
-String _$dataRevisionHash() => r'ca037e5b229ceeefae691f4c00320644b0d8410e';
+String _$dataRevisionHash() => r'4f4d59fb71ffd6a4bd0a4e8e445d3fc832f29c25';
 
-/// Counts the writes that change what the server sums (balances, invoices,
-/// a month's flows). A screen that writes calls [DataRevision.bump] once
-/// the server answered; providers that read sums watch it and read again.
-/// Writers and readers never import each other (the dashboard reads the
-/// accounts feature, which writes), and a read that no screen holds
-/// anymore is simply dropped.
+/// Counts the writes that changed each [DataSet]. A screen that writes
+/// calls [DataRevision.bump] with what the write can change once the
+/// server answered; a provider watches its own set (`select((r) =>
+/// r[DataSet.accounts])`) and reads again. Writers and readers never
+/// import each other (the dashboard reads the accounts feature, which
+/// writes), and a read that no screen holds anymore is simply dropped.
+///
+/// A write names every set whose answer it can change on the server, and
+/// the wider choice when in doubt: a read too many costs a request, one
+/// missing shows a stale total. `test/features/data_effects_test.dart`
+/// lists the effects of every write.
 
-abstract class _$DataRevision extends $Notifier<int> {
-  int build();
+abstract class _$DataRevision extends $Notifier<Map<DataSet, int>> {
+  Map<DataSet, int> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<int, int>;
+    final ref = this.ref as $Ref<Map<DataSet, int>, Map<DataSet, int>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<int, int>,
-              int,
+              AnyNotifier<Map<DataSet, int>, Map<DataSet, int>>,
+              Map<DataSet, int>,
               Object?,
               Object?
             >;
