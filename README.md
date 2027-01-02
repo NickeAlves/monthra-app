@@ -300,7 +300,7 @@ The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashb
 - **The page** shows the name the assistant gives itself beside its verified domain, the account, each permission and that the data goes to another company. The password (and a code with two-step verification) connects it; "Don't connect" refuses. Either way the browser goes back to the assistant.
 - **Settings > Assistants** lists the connected ones, each with Pause or Resume and Disconnect.
 
-To try it locally, run monthra-server with `MCP_ENABLED=true` and this app on port 3000 (`make up`), then `claude mcp add --transport http monthra http://localhost:3000/mcp` and `/mcp` in Claude Code.
+To try it locally, run monthra-server with `MCP_ENABLED=true` and this app on port 3000 (`make up`), then add `http://localhost:3000/mcp` as an HTTP MCP server in a client such as Claude Code.
 
 Before turning `MCP_ENABLED` on for a deployment, connect the real Claude and ChatGPT to a staging one over HTTPS. If a connection stops after the approval, look first at `Cross-Origin-Opener-Policy: same-origin`, on the app's page and on the server's redirect: it cuts the tie to the window that opened the sign-in.
 

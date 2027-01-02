@@ -73,6 +73,25 @@ void main() {
     expect(server.adapter.count('GET', _request), 1);
   });
 
+  testWidgets('and after a sign-in in two steps', (tester) async {
+    final server = _server(mfa: true)
+      ..fail('/api/v1/auth/login', Reply.json(challengeJson()))
+      ..fail('/api/v1/auth/mfa/verify', Reply.json(sessionJson()));
+    await pumpConnect(tester, server: server, signedIn: false);
+    await tester.enterText(field('E-mail'), 'ana@example.com');
+    await tester.enterText(_password, testPassword);
+    await tapAndSettle(tester, button('Entrar'));
+    expect(tester.appLocation.path, AppRoutes.mfa);
+    // The sixth digit sends it.
+    await tester.enterText(field('Código'), testTotp);
+    await tester.pumpAndSettle();
+    expect(find.text(_title), findsOneWidget);
+    expect(
+      tester.appLocation.queryParameters['request'],
+      testAssistantRequestId,
+    );
+  });
+
   testWidgets('a wrong password stays on the page', (tester) async {
     final server = _server();
     final left = await pumpConnect(tester, server: server);

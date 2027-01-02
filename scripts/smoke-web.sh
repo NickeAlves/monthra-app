@@ -77,7 +77,7 @@ grep -q 'flutter_bootstrap.js' "$tmp/verify-email.html" || fail "app routes must
 # Without an API behind the image the answer is nginx's 502; with one, its own.
 for path in /api/v1/me /mcp /oauth/authorize /oauth/token /.well-known/oauth-authorization-server \
             /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/mcp; do
-  status=$(curl -sS -o "$tmp/proxied" -w '%{http_code}' "$base$path")
+  status=$(curl -sS --max-time 40 -o "$tmp/proxied" -w '%{http_code}' "$base$path")
   [[ "$status" != 200 ]] || ! grep -q 'flutter_bootstrap.js' "$tmp/proxied" || fail "$path must go to the API"
 done
 [[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/.well-known/openid-configuration")" = 404 ]] \
