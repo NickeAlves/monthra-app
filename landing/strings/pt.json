@@ -149,7 +149,7 @@
   "p.stored4": "Sessões: endereço IP, navegador ou aparelho e horários de acesso.",
   "p.stored5": "Histórico de segurança: entradas, trocas de senha, assistentes conectados, exportações e exclusão da conta, com IP e navegador.",
   "p.stored6": "Registros técnicos do servidor: IP, navegador, página pedida e horário.",
-  "p.storedAssistants": "Assistentes de IA, se você conectar algum: nome, domínio, permissões e um registro de cada consulta (o que foi pedido, quando e quantos itens vieram), sem a resposta.",
+  "p.storedAssistants": "Assistentes de IA, se você conectar algum: nome, domínio, permissões e um registro de cada consulta (o que foi pedido, quando e quantos e quais itens vieram), sem a resposta.",
   "p.notTitle": "O que não fazemos",
   "p.notText": "Não pedimos senha de banco, não nos conectamos a instituições financeiras, não vendemos seus dados e não usamos anúncios nem ferramentas de rastreamento nesta página ou no app.",
   "p.whyTitle": "Para que usamos",
