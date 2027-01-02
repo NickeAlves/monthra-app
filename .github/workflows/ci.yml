@@ -166,6 +166,10 @@ jobs:
       - name: Public pages scroll in WebKit
         if: github.event_name == 'pull_request'
         run: scripts/smoke-scroll.sh web
+      # Values filled as password managers do reach the app (issue #66).
+      - name: Filled forms send their values
+        if: github.event_name == 'pull_request'
+        run: scripts/smoke-autofill.sh web
 
   android:
     name: android

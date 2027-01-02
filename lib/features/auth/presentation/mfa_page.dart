@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:monthra/app/router.dart';
 import 'package:monthra/core/design_system/design_system.dart';
+import 'package:monthra/core/forms/autofill_group.dart';
 import 'package:monthra/core/forms/countdown.dart';
 import 'package:monthra/core/forms/form_alert.dart';
 import 'package:monthra/core/forms/second_factor_field.dart';
@@ -100,8 +101,7 @@ class _MfaPageState extends ConsumerState<MfaPage> {
           ],
           ShadForm(
             key: _form,
-            child: AutofillGroup(
-              onDisposeAction: AutofillContextAction.cancel,
+            child: MonthraAutofillGroup(
               child: SecondFactorField(
                 controller: _factor,
                 onSubmit: () => unawaited(_submit()),
