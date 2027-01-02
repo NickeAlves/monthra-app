@@ -88,6 +88,11 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         );
       }
     });
+    // The sections mount once the figures are in: their reads start here,
+    // along with the figures', which never wait on them. Each section
+    // shows its own loading and failure.
+    ref.listen(budgetMonthProvider(month), (_, _) {});
+    if (month == current) ref.listen(upcomingEntriesProvider, (_, _) {});
     final state = ref.watch(provider);
     final view = state.value;
     if (view != null) _shown = view;

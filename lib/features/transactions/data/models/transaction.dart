@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:monthra/core/data/data_revision.dart';
 import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/core/forms/tags_field.dart';
 import 'package:monthra/core/json/converters.dart';
@@ -307,6 +308,18 @@ final class TransactionChanges {
   final List<String>? tags;
 
   bool get isEmpty => toJson().isEmpty;
+
+  /// What it changes on the server besides the series' recurrence: a text
+  /// or its tags only the lists, another category the sums by category
+  /// too, anything else the whole ledger.
+  Set<DataSet> get touches {
+    final fields = toJson().keys.toSet()..removeAll({'description', 'tags'});
+    if (fields.isEmpty) return const {DataSet.transactions};
+    if (fields.length == 1 && fields.contains('categoryId')) {
+      return const {DataSet.transactions, DataSet.summary, DataSet.budgets};
+    }
+    return DataSet.ledger;
+  }
 
   Map<String, Object?> toJson() => {
     'accountId': ?accountId,

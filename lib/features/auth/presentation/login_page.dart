@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:monthra/app/router.dart';
 import 'package:monthra/core/config/env_provider.dart';
 import 'package:monthra/core/design_system/design_system.dart';
+import 'package:monthra/core/forms/autofill_group.dart';
 import 'package:monthra/core/forms/countdown.dart';
 import 'package:monthra/core/forms/fields.dart';
 import 'package:monthra/core/forms/form_alert.dart';
@@ -166,9 +167,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ..._alert(l10n, notice),
           ShadForm(
             key: _form,
-            child: AutofillGroup(
-              // Only a sign-in that worked offers to save the password.
-              onDisposeAction: AutofillContextAction.cancel,
+            child: MonthraAutofillGroup(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

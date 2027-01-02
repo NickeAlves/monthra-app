@@ -214,6 +214,7 @@ class AuthController extends _$AuthController {
 
   Future<void> _end(AuthNotice? notice) async {
     _hint.present = false;
+    ref.read(accessExpiryProvider).at = null;
     await _tokens.clear();
     if (ref.mounted) _setSignedOut(notice);
   }

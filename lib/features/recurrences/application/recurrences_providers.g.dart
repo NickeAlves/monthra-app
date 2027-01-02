@@ -59,7 +59,7 @@ final class RecurrencesProvider
   }
 }
 
-String _$recurrencesHash() => r'de7f1c349cea130a1cb6553aebc058679876c7c1';
+String _$recurrencesHash() => r'2270bc839d9a226a0d356d5c6d03d45b273a3366';
 
 /// The occurrences the signed-in person's recurrences will create in the
 /// next [days] days (after today), the earliest first. Reset with the
@@ -130,7 +130,7 @@ final class UpcomingOccurrencesProvider
 }
 
 String _$upcomingOccurrencesHash() =>
-    r'4ecc6336f3b45045edcd4e756ad71ccc962557b4';
+    r'5533729844648e825ef3961f078f617de8711da2';
 
 /// The occurrences the signed-in person's recurrences will create in the
 /// next [days] days (after today), the earliest first. Reset with the
@@ -232,7 +232,7 @@ final class UpcomingBetweenProvider
   }
 }
 
-String _$upcomingBetweenHash() => r'ba3af79ea8f5a80366f897842907f573d9a60528';
+String _$upcomingBetweenHash() => r'5c5ef99c8b156901c51da87568ad24bf7e94d56c';
 
 /// The occurrences the signed-in person's recurrences will create from
 /// [from] through [to] (civil days; only those after today exist), the
@@ -269,17 +269,15 @@ final class UpcomingBetweenFamily extends $Family
 }
 
 /// The recurrence writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: a write may create
-/// occurrences, so the transactions, balances, invoices and dashboard read
-/// again too.
+/// ([dataRevisionProvider]) what it changed once the server answered: a
+/// write may record occurrences, which move the whole ledger.
 
 @ProviderFor(recurrenceWrites)
 final recurrenceWritesProvider = RecurrenceWritesProvider._();
 
 /// The recurrence writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: a write may create
-/// occurrences, so the transactions, balances, invoices and dashboard read
-/// again too.
+/// ([dataRevisionProvider]) what it changed once the server answered: a
+/// write may record occurrences, which move the whole ledger.
 
 final class RecurrenceWritesProvider
     extends
@@ -290,9 +288,8 @@ final class RecurrenceWritesProvider
         >
     with $Provider<RecurrenceWrites> {
   /// The recurrence writes of the screens. Each one tells the readers
-  /// ([dataRevisionProvider]) once the server answered: a write may create
-  /// occurrences, so the transactions, balances, invoices and dashboard read
-  /// again too.
+  /// ([dataRevisionProvider]) what it changed once the server answered: a
+  /// write may record occurrences, which move the whole ledger.
   RecurrenceWritesProvider._()
     : super(
         from: null,
@@ -326,4 +323,4 @@ final class RecurrenceWritesProvider
   }
 }
 
-String _$recurrenceWritesHash() => r'29e397a02e7f1c7961aa5277cf1f01bd9df86277';
+String _$recurrenceWritesHash() => r'4044a98710867153a3ab298a4163cd892c61ae96';

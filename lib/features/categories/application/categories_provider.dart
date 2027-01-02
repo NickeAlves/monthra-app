@@ -26,41 +26,50 @@ Future<List<Category>> categories(Ref ref) {
           s is SignedIn ? (id: s.me.id, locale: s.me.preferences.locale) : null,
     ),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.categories]));
   if (reader == null) return Future.value(const []);
   return ref.watch(categoriesApiProvider).list();
 }
 
 /// The category writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the list reads
-/// again, and so does the dashboard, whose sums move when a deletion
-/// hands a category's transactions to another one.
+/// ([dataRevisionProvider]) what it changed once the server answered: the
+/// list alone, except for a deletion, which takes the category's budgets
+/// along and may hand its records to another category.
 @Riverpod(keepAlive: true)
 CategoryWrites categoryWrites(Ref ref) => CategoryWrites(
   api: ref.watch(categoriesApiProvider),
-  written: () => ref.read(dataRevisionProvider.notifier).bump(),
+  written: (changed) => ref.read(dataRevisionProvider.notifier).bump(changed),
 );
 
 final class CategoryWrites {
   const new({required this._api, required this._written});
 
   final CategoriesApi _api;
-  final void Function() _written;
+  final void Function(Set<DataSet> changed) _written;
 
   Future<Category> create(CategoryDraft draft) async {
     final category = await _api.create(draft);
-    _written();
+    _written(const {DataSet.categories});
     return category;
   }
 
   Future<Category> update(String id, CategoryChanges changes) async {
     final category = await _api.update(id, changes);
-    _written();
+    _written(const {DataSet.categories});
     return category;
   }
 
   Future<void> delete(String id, {String? reassignTo}) async {
     await _api.delete(id, reassignTo: reassignTo);
-    _written();
+    _written({
+      DataSet.categories,
+      DataSet.budgets,
+      if (reassignTo != null) ...{
+        DataSet.transactions,
+        DataSet.recurrences,
+        DataSet.summary,
+        DataSet.investments,
+      },
+    });
   }
 }

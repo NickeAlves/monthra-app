@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:monthra/core/data/data_revision.dart';
 import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/core/json/converters.dart';
 import 'package:monthra/core/money/currency.dart';
@@ -289,6 +290,15 @@ final class RecurrenceChanges {
   final bool removeEnd;
 
   bool get isEmpty => toJson().isEmpty;
+
+  /// What it changes on the server: a text or its tags only the
+  /// occurrences to come, anything else the whole ledger (the new rule may
+  /// record occurrences at once).
+  Set<DataSet> get touches => {
+    DataSet.recurrences,
+    if (toJson().keys.any((f) => f != 'description' && f != 'tags'))
+      ...DataSet.ledger,
+  };
 
   Map<String, Object?> toJson() => {
     'accountId': ?accountId,

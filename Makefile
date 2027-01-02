@@ -80,6 +80,7 @@ icons: ## Regenerate the launcher icons and native splash screens
 build-web: ## Build the web app for production (APP_ENV=production) into build/web
 	flutter build web $(WEB_FLAGS) --dart-define-from-file=env/production.json --output build/web
 	dart run tool/prune_web_fonts.dart build/web
+	dart run tool/version_web_build.dart build/web
 
 build-apk: ## Build a release APK (FLAVOR=dev|staging|prod)
 	flutter build apk --release --flavor $(FLAVOR) --dart-define-from-file=$(ENV_FILE) $(OBFUSCATE)
@@ -90,8 +91,9 @@ build-ios: ## Build iOS without code signing (FLAVOR=dev|staging|prod)
 build: ## Build the web image (FLUTTER_ENV=local|staging|production)
 	docker build --build-arg FLUTTER_ENV=$${FLUTTER_ENV:-local} --build-arg VERSION=$$(git describe --tags --always --dirty 2>/dev/null || echo dev) -t $(IMAGE):$${IMAGE_TAG:-local} .
 
-smoke: ## Smoke test the running web container (make up first): routes, CSP nonce, headers
+smoke: ## Smoke test the running web container (make up first): routes, CSP nonce, headers, first-load size
 	scripts/smoke-web.sh http://localhost:3000
+	scripts/first-load-size.sh http://localhost:3000
 
 up: network ## Serve the local web image on http://localhost:3000
 	$(COMPOSE) up -d --build --wait

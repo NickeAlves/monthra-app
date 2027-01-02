@@ -40,8 +40,8 @@ abstract class TransactionsFeedState with _$TransactionsFeedState {
 
 /// The transactions [query] selects, a page (50) at a time: the first on
 /// build, the next ones through [loadMore]. Reset when the signed-in
-/// person changes and read again from the first page after any write
-/// ([dataRevisionProvider]), so balances, invoices and lists agree.
+/// person changes and read again from the first page after a write that
+/// changes transactions ([dataRevisionProvider]).
 @Riverpod(retry: noProviderRetry)
 class TransactionsFeed extends _$TransactionsFeed {
   @override
@@ -49,7 +49,7 @@ class TransactionsFeed extends _$TransactionsFeed {
     final userId = ref.watch(
       authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
     );
-    ref.watch(dataRevisionProvider);
+    ref.watch(dataRevisionProvider.select((r) => r[DataSet.transactions]));
     if (userId == null) {
       return const TransactionsFeedState(items: [], nextCursor: null);
     }
@@ -129,7 +129,7 @@ Future<List<TagUse>> transactionTags(Ref ref) {
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.transactions]));
   if (userId == null) return Future.value(const []);
   return ref.watch(transactionsApiProvider).tags();
 }
@@ -152,12 +152,13 @@ class LastTransactionAccount extends _$LastTransactionAccount {
 }
 
 /// The transaction writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the lists, the
-/// balances, the invoices and the dashboard read again.
+/// ([dataRevisionProvider]) what it changed once the server answered. A
+/// scope beyond the transaction itself changes the recurrence too, when
+/// the series is one.
 @Riverpod(keepAlive: true)
 TransactionWrites transactionWrites(Ref ref) => TransactionWrites(
   api: ref.watch(transactionsApiProvider),
-  written: () => ref.read(dataRevisionProvider.notifier).bump(),
+  written: (changed) => ref.read(dataRevisionProvider.notifier).bump(changed),
   usedAccount: (id) =>
       ref.read(lastTransactionAccountProvider.notifier).remember(id),
 );
@@ -170,13 +171,13 @@ final class TransactionWrites {
   });
 
   final TransactionsApi _api;
-  final void Function() _written;
+  final void Function(Set<DataSet> changed) _written;
   final void Function(String accountId) _usedAccount;
 
   Future<Transaction> create(TransactionDraft draft) async {
     final saved = await _api.create(draft);
     _usedAccount(saved.accountId);
-    _written();
+    _written(DataSet.ledger);
     return saved;
   }
 
@@ -186,7 +187,10 @@ final class TransactionWrites {
     TransactionScope scope = TransactionScope.only,
   }) async {
     final saved = await _api.update(id, changes, scope: scope);
-    _written();
+    _written({
+      ...changes.touches,
+      if (scope != TransactionScope.only) DataSet.recurrences,
+    });
     return saved;
   }
 
@@ -195,6 +199,9 @@ final class TransactionWrites {
     TransactionScope scope = TransactionScope.only,
   }) async {
     await _api.delete(id, scope: scope);
-    _written();
+    _written({
+      ...DataSet.ledger,
+      if (scope != TransactionScope.only) DataSet.recurrences,
+    });
   }
 }

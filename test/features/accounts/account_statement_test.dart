@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/core/design_system/design_system.dart';
@@ -8,28 +7,11 @@ import 'package:monthra/features/transactions/presentation/widgets/transaction_r
 import '../../helpers/app.dart';
 import '../../helpers/finance_fixtures.dart';
 import '../../helpers/profile_server.dart';
-import '../../helpers/transaction_store.dart';
 import '../transactions/transactions_test_helpers.dart';
-
-const _tall = Size(1280, 2400);
 
 /// The `GET /accounts/{id}` reads of [id] (the statement's edges).
 List<Map<String, String>> _balanceReads(ProfileServer server, String id) =>
     sentTo(server, 'GET', '/api/v1/accounts/$id').map((r) => r.query).toList();
-
-/// [count] groceries on the checking account in [testMonth].
-List<Map<String, Object?>> _many(int count) => [
-  for (var i = 0; i < count; i++)
-    transactionJson(
-      id: 't-${i.toString().padLeft(3, '0')}',
-      kind: 'expense',
-      accountId: 'acc-checking',
-      categoryId: 'cat-groceries',
-      amount: 1000 + i,
-      date: civilDate(testMonth.day(1 + i % 22)),
-      description: 'Compra $i',
-    ),
-];
 
 /// The demo accounts with the card archived.
 List<Map<String, Object?>> _archivedCard() => [
@@ -45,7 +27,7 @@ void main() {
         final server = await pumpAccounts(
           tester,
           location: '/accounts/acc-checking',
-          size: _tall,
+          size: tall,
         );
         expect(sentTo(server, 'GET', '/api/v1/transactions').single.query, {
           'from': '2026-11-01',
@@ -105,7 +87,7 @@ void main() {
       final server = await pumpAccounts(
         tester,
         location: '/accounts/acc-checking?month=2026-12',
-        size: _tall,
+        size: tall,
       );
       expect(
         sentTo(server, 'GET', '/api/v1/recurrences/upcoming').single.query,
@@ -149,7 +131,7 @@ void main() {
       final server = await pumpAccounts(
         tester,
         location: '/accounts/acc-checking',
-        size: _tall,
+        size: tall,
       );
       await tester.tapLabel(pt.dashboardPreviousMonth);
       expect(
@@ -174,7 +156,7 @@ void main() {
       await pumpAccounts(
         tester,
         location: '/accounts/acc-checking?month=2026-10',
-        size: _tall,
+        size: tall,
       );
       await tester.tap(find.text(pt.accountStatementSeeAll));
       await tester.settle();
@@ -192,7 +174,7 @@ void main() {
         tester,
         location: '/accounts/acc-savings?month=2027-03',
         server: ProfileServer(recurrences: []),
-        size: _tall,
+        size: tall,
       );
       expect(find.text(pt.transactionsEmptyTitle('Março de 2027')), findsOne);
       expect(find.text(pt.accountStatementEmptyMessage), findsOneWidget);
@@ -214,29 +196,43 @@ void main() {
     });
 
     testWidgets('reads the next page near the end', (tester) async {
-      final server = ProfileServer(transactions: _many(60));
+      final server = ProfileServer(transactions: manyTransactions(60));
       await pumpAccounts(
         tester,
         server: server,
         location: '/accounts/acc-checking',
       );
-      await tester.scrollUntilVisible(
-        find.text(pt.transactionsLoadMore),
-        400,
-        scrollable: find.byType(Scrollable).last,
-      );
-      await tester.settle();
+      await tester.scrollToEnd();
       final reads = sentTo(server, 'GET', '/api/v1/transactions');
       expect(reads, hasLength(2));
       expect(reads.last.query['cursor'], '50');
-      expect(find.text('Compra 0', skipOffstage: false), findsOneWidget);
+      await tester.scrollTo(find.text('Compra 0'));
+      expect(find.text('Compra 0'), findsOneWidget);
+    });
+
+    testWidgets('a long month builds only the rows near the screen', (
+      tester,
+    ) async {
+      await pumpAccounts(
+        tester,
+        server: ProfileServer(
+          transactions: manyTransactions(300),
+          recurrences: [],
+        ),
+        location: '/accounts/acc-checking',
+        size: phone,
+      );
+      await tester.scrollToEnd(
+        onScreen: () => expect(tester.builtRows, lessThan(maxBuiltRows)),
+      );
+      expect(find.text('Compra 0'), findsOneWidget);
     });
 
     testWidgets('a write reads the statement again', (tester) async {
       final server = await pumpAccounts(
         tester,
         location: '/accounts/acc-checking',
-        size: _tall,
+        size: tall,
       );
       await tester.openTransaction('Supermercado');
       await tester.type(pt.transactionFormAmount, '40000');
@@ -255,7 +251,7 @@ void main() {
       final server = await pumpAccounts(
         tester,
         location: '/accounts/acc-card',
-        size: _tall,
+        size: tall,
       );
       expect(sentTo(server, 'GET', '/api/v1/transactions').single.query, {
         'invoice': '2026-12',
@@ -284,7 +280,7 @@ void main() {
     testWidgets(
       'the open invoice lists the charges still to come, with a note',
       (tester) async {
-        await pumpAccounts(tester, location: '/accounts/acc-card', size: _tall);
+        await pumpAccounts(tester, location: '/accounts/acc-card', size: tall);
         // The course starts on December 1st, before the invoice closes on
         // the 3rd; January's falls on the next one.
         final course = find.descendant(
@@ -307,7 +303,7 @@ void main() {
       await pumpAccounts(
         tester,
         location: '/accounts/acc-card?invoice=2026-11',
-        size: _tall,
+        size: tall,
       );
       expect(find.text(pt.recurrencesProjected), findsNothing);
       expect(find.textContaining('previsto'), findsNothing);
@@ -317,7 +313,7 @@ void main() {
       final server = await pumpAccounts(
         tester,
         location: '/accounts/acc-card',
-        size: _tall,
+        size: tall,
       );
       await tester.tapLabel(pt.invoicesNext);
       expect(
@@ -333,7 +329,7 @@ void main() {
       await pumpAccounts(
         tester,
         location: '/accounts/acc-card?invoice=2027-06',
-        size: _tall,
+        size: tall,
       );
       expect(find.text(pt.invoiceEntriesEmptyTitle), findsOneWidget);
       // A card's entries come from purchases: no shortcut here.
@@ -350,7 +346,7 @@ void main() {
       final server = await pumpAccounts(
         tester,
         location: '/accounts/acc-card',
-        size: _tall,
+        size: tall,
       );
       final invoiceReads = sentTo(
         server,
@@ -398,7 +394,7 @@ void main() {
       await pumpAccounts(
         tester,
         location: '/accounts/acc-card?invoice=2026-10',
-        size: _tall,
+        size: tall,
       );
       expect(find.text(pt.invoicePay), findsNothing);
     });
@@ -408,10 +404,31 @@ void main() {
         tester,
         server: ProfileServer(accounts: _archivedCard()),
         location: '/accounts/acc-card',
-        size: _tall,
+        size: tall,
       );
       expect(find.text(pt.invoiceRemaining), findsOneWidget);
       expect(find.text(pt.invoicePay), findsNothing);
+    });
+
+    testWidgets('a long invoice builds only the rows near the screen, the '
+        'months around it below', (tester) async {
+      await pumpAccounts(
+        tester,
+        server: ProfileServer(
+          transactions: [
+            for (final t in manyTransactions(300, accountId: 'acc-card'))
+              {...t, 'invoiceMonth': '2026-12'},
+          ],
+          recurrences: [],
+        ),
+        location: '/accounts/acc-card',
+        size: phone,
+      );
+      await tester.scrollToEnd(
+        onScreen: () => expect(tester.builtRows, lessThan(maxBuiltRows)),
+      );
+      await tester.scrollTo(find.text(pt.invoicesAround));
+      expect(find.text(pt.invoicesAround), findsOneWidget);
     });
   });
 

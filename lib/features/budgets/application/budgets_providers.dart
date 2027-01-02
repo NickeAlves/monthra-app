@@ -19,26 +19,26 @@ DateTime _today(Ref ref) {
 
 /// [month]'s budgets of the signed-in person, with what the month's
 /// expenses took of them: the budgets page and the dashboard read it.
-/// Reset when the signed-in person changes, read again after any write
-/// ([dataRevisionProvider]: an expense moves what was spent, a deleted
-/// category takes its budgets along); empty signed out.
+/// Reset when the signed-in person changes, read again after a write that
+/// moves them ([dataRevisionProvider]: an expense moves what was spent, a
+/// deleted category takes its budgets along); empty signed out.
 @Riverpod(retry: noProviderRetry)
 Future<BudgetMonth> budgetMonth(Ref ref, YearMonth month) {
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.budgets]));
   if (userId == null) return Future.value(BudgetMonth.empty(month));
   return ref.watch(budgetsApiProvider).month(month, today: _today(ref));
 }
 
 /// The budget writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered, so the page and the
-/// dashboard's section read again.
+/// ([dataRevisionProvider]) once the server answered. Only the budgets
+/// change: no other figure depends on them.
 @Riverpod(keepAlive: true)
 BudgetWrites budgetWrites(Ref ref) => BudgetWrites(
   api: ref.watch(budgetsApiProvider),
-  written: () => ref.read(dataRevisionProvider.notifier).bump(),
+  written: (changed) => ref.read(dataRevisionProvider.notifier).bump(changed),
   today: () => _today(ref),
 );
 
@@ -46,27 +46,27 @@ final class BudgetWrites {
   const new({required this._api, required this._written, required this._today});
 
   final BudgetsApi _api;
-  final void Function() _written;
+  final void Function(Set<DataSet> changed) _written;
   final DateTime Function() _today;
 
   Future<Budget> create(BudgetDraft draft) async {
     final saved = await _api.create(draft, today: _today());
-    _written();
+    _written(const {DataSet.budgets});
     return saved;
   }
 
   Future<Budget> update(String id, BudgetChanges changes) async {
     final saved = await _api.update(id, changes, today: _today());
-    _written();
+    _written(const {DataSet.budgets});
     return saved;
   }
 
   Future<void> delete(String id) async {
     await _api.delete(id);
-    _written();
+    _written(const {DataSet.budgets});
   }
 
   /// Reads again after a refusal that says the list is stale (a budget
   /// created or deleted elsewhere).
-  void refresh() => _written();
+  void refresh() => _written(const {DataSet.budgets, DataSet.categories});
 }

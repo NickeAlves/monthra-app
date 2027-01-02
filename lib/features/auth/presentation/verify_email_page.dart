@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:monthra/app/router.dart';
 import 'package:monthra/core/design_system/design_system.dart';
+import 'package:monthra/core/forms/autofill_group.dart';
 import 'package:monthra/core/forms/countdown.dart';
 import 'package:monthra/core/forms/fields.dart';
 import 'package:monthra/core/forms/form_alert.dart';
@@ -165,8 +166,7 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
         ],
         ShadForm(
           key: _form,
-          child: AutofillGroup(
-            onDisposeAction: AutofillContextAction.cancel,
+          child: MonthraAutofillGroup(
             child: EmailField(
               controller: _email,
               textInputAction: TextInputAction.send,
