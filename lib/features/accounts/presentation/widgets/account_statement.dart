@@ -34,7 +34,8 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// end comes into view ([onFill] after a page that may leave the screen
 /// unfilled, [onLoadMore] from "Load more"). While another month loads,
 /// the last one stays, dimmed. "See in Transactions" opens the same
-/// entries there, to search and filter them.
+/// entries there, to search and filter them. A sliver
+/// ([MonthraPage.slivers]): only the rows near the screen are built.
 class AccountStatement extends ConsumerStatefulWidget {
   const new({
     required this.account,
@@ -152,88 +153,89 @@ class _AccountStatementState extends ConsumerState<AccountStatement> {
       body = f.items.isEmpty && s.isEmpty ? _empty(context) : list(f, s);
     } else if (_shown case final shown?
         when feed.isLoading || scheduled.isLoading || categories.isLoading) {
-      body = Semantics(
-        container: true,
+      body = DimmedSliver(
         label: l10n.accountStatementLoading,
-        liveRegion: true,
-        child: ExcludeSemantics(
-          child: IgnorePointer(
-            child: AnimatedOpacity(
-              opacity: 0.5,
-              duration: MonthraMotion.of(context, MonthraMotion.fast),
-              curve: MonthraMotion.curve,
-              child: shown.feed.items.isEmpty && shown.scheduled.isEmpty
-                  ? _empty(context)
-                  : list(shown.feed, shown.scheduled),
-            ),
-          ),
-        ),
+        sliver: shown.feed.items.isEmpty && shown.scheduled.isEmpty
+            ? _empty(context)
+            : list(shown.feed, shown.scheduled),
       );
     } else if (feed.error ?? scheduled.error ?? categories.error
         case final error?) {
-      body = ErrorState(
-        title: l10n.accountStatementLoadError,
-        message: error is ApiException ? l10n.apiError(error).message : null,
-        onRetry: _retry,
-        retryLabel: l10n.appRetry,
+      body = SliverBlock(
+        child: ErrorState(
+          title: l10n.accountStatementLoadError,
+          message: error is ApiException ? l10n.apiError(error).message : null,
+          onRetry: _retry,
+          retryLabel: l10n.appRetry,
+        ),
       );
     } else {
-      body = TransactionListSkeleton(label: l10n.accountStatementLoading);
+      body = SliverBlock(
+        child: TransactionListSkeleton(label: l10n.accountStatementLoading),
+      );
     }
 
-    return MonthraSection(
-      title: Text(widget.title),
-      trailing: MonthraTapTarget(
-        child: ShadButton.link(
-          size: ShadButtonSize.sm,
-          onPressed: () => context.go(widget.query.location(current)),
-          child: ButtonLabel(l10n.accountStatementSeeAll),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.header case final header?) ...[
-            header,
-            const SizedBox(height: MonthraSpacing.x4),
-          ],
-          if (balances?.value case final edges?) ...[
-            _Edges(
-              opening: edges.opening,
-              closing: edges.closing,
-              account: account,
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverBlock(
+          child: MonthraSection(
+            title: Text(widget.title),
+            trailing: MonthraTapTarget(
+              child: ShadButton.link(
+                size: ShadButtonSize.sm,
+                onPressed: () => context.go(widget.query.location(current)),
+                child: ButtonLabel(l10n.accountStatementSeeAll),
+              ),
             ),
-            const SizedBox(height: MonthraSpacing.x6),
-          ],
-          body,
-        ],
-      ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (widget.header case final header?) ...[
+                  header,
+                  const SizedBox(height: MonthraSpacing.x4),
+                ],
+                if (balances?.value case final edges?) ...[
+                  _Edges(
+                    opening: edges.opening,
+                    closing: edges.closing,
+                    account: account,
+                  ),
+                  const SizedBox(height: MonthraSpacing.x6),
+                ],
+              ],
+            ),
+          ),
+        ),
+        body,
+      ],
     );
   }
 
   Widget _empty(BuildContext context) {
     final l10n = context.l10n;
     final account = widget.account;
-    return EmptyState(
-      icon: widget.query.invoice == null
-          ? LucideIcons.arrowLeftRight300
-          : LucideIcons.receipt300,
-      title: widget.emptyTitle,
-      message: widget.emptyMessage,
-      action: widget.offerNew && !account.archived
-          ? MonthraTapTarget(
-              child: ShadButton.outline(
-                onPressed: () => unawaited(
-                  showTransactionForm(
-                    context,
-                    preset: TransactionPreset(accountId: account.id),
+    return SliverBlock(
+      child: EmptyState(
+        icon: widget.query.invoice == null
+            ? LucideIcons.arrowLeftRight300
+            : LucideIcons.receipt300,
+        title: widget.emptyTitle,
+        message: widget.emptyMessage,
+        action: widget.offerNew && !account.archived
+            ? MonthraTapTarget(
+                child: ShadButton.outline(
+                  onPressed: () => unawaited(
+                    showTransactionForm(
+                      context,
+                      preset: TransactionPreset(accountId: account.id),
+                    ),
                   ),
+                  leading: const Icon(LucideIcons.plus300),
+                  child: ButtonLabel(l10n.shellNewTransaction),
                 ),
-                leading: const Icon(LucideIcons.plus300),
-                child: ButtonLabel(l10n.shellNewTransaction),
-              ),
-            )
-          : null,
+              )
+            : null,
+      ),
     );
   }
 }
