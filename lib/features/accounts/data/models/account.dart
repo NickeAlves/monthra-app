@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:monthra/core/data/data_revision.dart';
 import 'package:monthra/core/json/converters.dart';
 import 'package:monthra/core/money/currency.dart';
 
@@ -172,6 +173,19 @@ final class AccountChanges {
       initialBalance == null &&
       card == null &&
       archived == null;
+
+  /// What it changes on the server: the name and the archiving only the
+  /// account itself, a starting balance every sum over it, a card's cycle
+  /// its invoices and the ones projected charges will fall in.
+  Set<DataSet> get touches => {
+    DataSet.accounts,
+    if (initialBalance != null) ...{
+      DataSet.statements,
+      DataSet.invoices,
+      DataSet.summary,
+    },
+    if (card != null) ...{DataSet.invoices, DataSet.recurrences},
+  };
 
   Map<String, Object?> toJson() => {
     'name': ?name,

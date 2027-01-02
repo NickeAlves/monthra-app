@@ -288,7 +288,9 @@ td {
   background: var(--bg);
   color: var(--ink);
   margin: auto;
-  overflow: clip;
+  /* Sideways only: this is the body, whose overflow becomes the window's.
+     There `clip` means `hidden`, and Safari would not scroll the page. */
+  overflow: clip visible;
 }
 
 .in {

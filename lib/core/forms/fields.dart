@@ -11,6 +11,12 @@ const BoxConstraints authFieldConstraints = BoxConstraints(
   minHeight: MonthraLayout.fieldWithButtonHeight,
 );
 
+/// Centers the text of a field of that height (the password field's button
+/// slot does it there).
+final EdgeInsets authFieldPadding = monthraFieldPadding(
+  MonthraLayout.fieldWithButtonHeight,
+);
+
 /// An email address field: the email keyboard, no autocorrect, autofill.
 class EmailField extends StatelessWidget {
   const new({
@@ -39,6 +45,7 @@ class EmailField extends StatelessWidget {
       id: 'email',
       controller: controller,
       constraints: authFieldConstraints,
+      padding: authFieldPadding,
       label: Text(l10n.authEmailLabel),
       forceErrorText: serverError,
       validator: l10n.validateEmail,
@@ -125,17 +132,25 @@ class _PasswordFieldState extends State<PasswordField> {
       maxLengthEnforcement: MaxLengthEnforcement.enforced,
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
-      // The button fills the field's end: a full 44 px target.
+      // The button's slot is as tall as the inside of the field on every
+      // layout, so it centers the text beside it too; on touch the button's
+      // 44 px target fills it.
       padding: const EdgeInsetsDirectional.only(start: MonthraSpacing.x3),
-      trailing: MonthraTapTarget(
-        child: ShadIconButton.ghost(
-          icon: Icon(
-            _visible ? LucideIcons.eyeOff300 : LucideIcons.eye300,
-            semanticLabel: _visible
-                ? l10n.authHidePassword
-                : l10n.authShowPassword,
+      trailing: SizedBox(
+        height: MonthraLayout.minTouchTarget,
+        child: Center(
+          widthFactor: 1,
+          child: MonthraTapTarget(
+            child: ShadIconButton.ghost(
+              icon: Icon(
+                _visible ? LucideIcons.eyeOff300 : LucideIcons.eye300,
+                semanticLabel: _visible
+                    ? l10n.authHidePassword
+                    : l10n.authShowPassword,
+              ),
+              onPressed: () => setState(() => _visible = !_visible),
+            ),
           ),
-          onPressed: () => setState(() => _visible = !_visible),
         ),
       ),
     );

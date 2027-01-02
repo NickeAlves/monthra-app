@@ -26,6 +26,16 @@ enum MonthraDensity {
       : touch;
 }
 
+/// The padding that centers a [line] px line of text in a field [height] px
+/// tall, its 1 px border included. A `minHeight` alone leaves the text at
+/// the top of a taller box (issue #66); with larger text the field grows
+/// around its line. [line] is the line height of the field's own style.
+EdgeInsets monthraFieldPadding(double height, {double line = 20}) =>
+    EdgeInsets.symmetric(
+      horizontal: MonthraSpacing.x3,
+      vertical: (height - line - 2) / 2,
+    );
+
 extension MonthraDensityContext on BuildContext {
   /// The density of the current window width.
   MonthraDensity get monthraDensity =>

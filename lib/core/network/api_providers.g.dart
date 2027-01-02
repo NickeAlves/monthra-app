@@ -152,6 +152,52 @@ final class TokenStoreProvider
 
 String _$tokenStoreHash() => r'f61e25110aedda50fc1c893f1c63a312622ccbfc';
 
+/// When the browser's access token expires; never known on a device.
+
+@ProviderFor(accessExpiry)
+final accessExpiryProvider = AccessExpiryProvider._();
+
+/// When the browser's access token expires; never known on a device.
+
+final class AccessExpiryProvider
+    extends $FunctionalProvider<AccessExpiry, AccessExpiry, AccessExpiry>
+    with $Provider<AccessExpiry> {
+  /// When the browser's access token expires; never known on a device.
+  AccessExpiryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'accessExpiryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$accessExpiryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AccessExpiry> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AccessExpiry create(Ref ref) {
+    return accessExpiry(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AccessExpiry value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AccessExpiry>(value),
+    );
+  }
+}
+
+String _$accessExpiryHash() => r'108ee38740ea8670fdae458cc1d199a5aead41e4';
+
 /// What the client tells the app about the session ([SessionEvent]): the
 /// auth flow listens to send the user to sign-in.
 
@@ -299,7 +345,7 @@ final class ApiDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$apiDioHash() => r'44f0adf9e91981dde85e0fb2bf14e78d44657dfc';
+String _$apiDioHash() => r'd15742e195b270b38d2eae5ea446a082b06ce091';
 
 @ProviderFor(apiClient)
 final apiClientProvider = ApiClientProvider._();

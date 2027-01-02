@@ -11,7 +11,7 @@ part of 'investments_providers.dart';
 /// The signed-in person's portfolio: the investments page, an
 /// investment's page (an id not in it is "not found") and, later, the
 /// dashboard read it. Reset when the signed-in person changes, read again
-/// after any write ([dataRevisionProvider]); empty signed out.
+/// after a write that changes it ([dataRevisionProvider]); empty signed out.
 
 @ProviderFor(portfolio)
 final portfolioProvider = PortfolioProvider._();
@@ -19,7 +19,7 @@ final portfolioProvider = PortfolioProvider._();
 /// The signed-in person's portfolio: the investments page, an
 /// investment's page (an id not in it is "not found") and, later, the
 /// dashboard read it. Reset when the signed-in person changes, read again
-/// after any write ([dataRevisionProvider]); empty signed out.
+/// after a write that changes it ([dataRevisionProvider]); empty signed out.
 
 final class PortfolioProvider
     extends
@@ -32,7 +32,7 @@ final class PortfolioProvider
   /// The signed-in person's portfolio: the investments page, an
   /// investment's page (an id not in it is "not found") and, later, the
   /// dashboard read it. Reset when the signed-in person changes, read again
-  /// after any write ([dataRevisionProvider]); empty signed out.
+  /// after a write that changes it ([dataRevisionProvider]); empty signed out.
   PortfolioProvider._()
     : super(
         from: null,
@@ -58,23 +58,26 @@ final class PortfolioProvider
   }
 }
 
-String _$portfolioHash() => r'90d3e7951e46b7700f40ea78bcec129d52f90410';
+String _$portfolioHash() => r'42f8460086b22941e14676a5a8b0bac6a4f7d5ad';
 
 /// Investment [investmentId]'s movements (only [type]'s when given),
 /// newest first, a page at a time: the first on build, the next through
-/// [loadMore]. Read again from the first page after any write.
+/// [loadMore]. Read again from the first page after a write to the
+/// investments.
 
 @ProviderFor(MovementsFeed)
 final movementsFeedProvider = MovementsFeedFamily._();
 
 /// Investment [investmentId]'s movements (only [type]'s when given),
 /// newest first, a page at a time: the first on build, the next through
-/// [loadMore]. Read again from the first page after any write.
+/// [loadMore]. Read again from the first page after a write to the
+/// investments.
 final class MovementsFeedProvider
     extends $AsyncNotifierProvider<MovementsFeed, MovementsFeedState> {
   /// Investment [investmentId]'s movements (only [type]'s when given),
   /// newest first, a page at a time: the first on build, the next through
-  /// [loadMore]. Read again from the first page after any write.
+  /// [loadMore]. Read again from the first page after a write to the
+  /// investments.
   MovementsFeedProvider._({
     required MovementsFeedFamily super.from,
     required (String, MovementType?) super.argument,
@@ -111,11 +114,12 @@ final class MovementsFeedProvider
   }
 }
 
-String _$movementsFeedHash() => r'425c9c7789f1c75c2e90cba9e60404b5d869f594';
+String _$movementsFeedHash() => r'ecd49d4576dc46033135dd1d4d99d900119746af';
 
 /// Investment [investmentId]'s movements (only [type]'s when given),
 /// newest first, a page at a time: the first on build, the next through
-/// [loadMore]. Read again from the first page after any write.
+/// [loadMore]. Read again from the first page after a write to the
+/// investments.
 
 final class MovementsFeedFamily extends $Family
     with
@@ -137,7 +141,8 @@ final class MovementsFeedFamily extends $Family
 
   /// Investment [investmentId]'s movements (only [type]'s when given),
   /// newest first, a page at a time: the first on build, the next through
-  /// [loadMore]. Read again from the first page after any write.
+  /// [loadMore]. Read again from the first page after a write to the
+  /// investments.
 
   MovementsFeedProvider call(String investmentId, MovementType? type) =>
       MovementsFeedProvider._(argument: (investmentId, type), from: this);
@@ -148,7 +153,8 @@ final class MovementsFeedFamily extends $Family
 
 /// Investment [investmentId]'s movements (only [type]'s when given),
 /// newest first, a page at a time: the first on build, the next through
-/// [loadMore]. Read again from the first page after any write.
+/// [loadMore]. Read again from the first page after a write to the
+/// investments.
 
 abstract class _$MovementsFeed extends $AsyncNotifier<MovementsFeedState> {
   late final _$args = ref.$arg as (String, MovementType?);
@@ -174,15 +180,17 @@ abstract class _$MovementsFeed extends $AsyncNotifier<MovementsFeedState> {
 }
 
 /// The investment writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the portfolio, the
-/// movements and (an income movement) the dashboard read again.
+/// ([dataRevisionProvider]) what it changed once the server answered: the
+/// portfolio and its movements, and the dashboard when a payout is
+/// involved.
 
 @ProviderFor(investmentWrites)
 final investmentWritesProvider = InvestmentWritesProvider._();
 
 /// The investment writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the portfolio, the
-/// movements and (an income movement) the dashboard read again.
+/// ([dataRevisionProvider]) what it changed once the server answered: the
+/// portfolio and its movements, and the dashboard when a payout is
+/// involved.
 
 final class InvestmentWritesProvider
     extends
@@ -193,8 +201,9 @@ final class InvestmentWritesProvider
         >
     with $Provider<InvestmentWrites> {
   /// The investment writes of the screens. Each one tells the readers
-  /// ([dataRevisionProvider]) once the server answered: the portfolio, the
-  /// movements and (an income movement) the dashboard read again.
+  /// ([dataRevisionProvider]) what it changed once the server answered: the
+  /// portfolio and its movements, and the dashboard when a payout is
+  /// involved.
   InvestmentWritesProvider._()
     : super(
         from: null,
@@ -228,4 +237,4 @@ final class InvestmentWritesProvider
   }
 }
 
-String _$investmentWritesHash() => r'009a926ac62dd1e96635d44b86964daea05352ab';
+String _$investmentWritesHash() => r'aa41c2299dde0ec901f8a663c1c9221f7d7967d3';

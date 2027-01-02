@@ -18,6 +18,8 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// [mergeScheduled]), one [MonthraSection] per day (newest first,
 /// `dayHeading`); a recorded row opens the transaction's form, a projected
 /// one its recurrence's page. Then "Load more" while more pages remain.
+/// A sliver ([MonthraPage.slivers]) that builds only what is near the
+/// screen, however many pages were read.
 /// The transactions page and an account's statement ([perspective], with
 /// [dayTrailing] beside each day's heading) share it.
 class TransactionDayList extends StatelessWidget {
@@ -55,51 +57,122 @@ class TransactionDayList extends StatelessWidget {
     final days = groupEntriesByDay(
       mergeScheduled(feed.items, scheduled, complete: !feed.hasMore),
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (i, day) in days.indexed) ...[
-          if (i > 0) const SizedBox(height: MonthraSpacing.x6),
-          MonthraSection(
-            divider: i > 0,
-            title: Semantics(
-              header: true,
-              child: Text(dayHeading(context, day.day, today)),
-            ),
-            trailing: dayTrailing?.call(day.day),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (:transaction, :projected) in day.items)
-                  TransactionRow(
-                    key: ValueKey(transaction.id),
-                    transaction: transaction,
-                    accounts: accounts,
-                    categories: categories,
-                    today: today,
-                    perspective: perspective,
-                    projected: projected,
-                    onPressed: switch ((projected, transaction.recurrence)) {
-                      (true, final link?) => () => context.go(
-                        AppRoutes.recurrence(link.id),
-                      ),
-                      _ => () => showTransactionForm(
-                        context,
-                        transaction: transaction,
-                      ),
-                    },
-                  ),
-              ],
-            ),
-          ),
-        ],
-        if (feed.hasMore) ...[
-          const SizedBox(height: MonthraSpacing.x6),
-          _MoreFooter(feed: feed, onLoad: onLoadMore),
-        ],
+    final items = <_Item>[
+      for (final (i, day) in days.indexed) ...[
+        _Heading(day.day, first: i == 0),
+        for (final entry in day.items) _Entry(entry),
       ],
+      if (feed.hasMore) const _More(),
+    ];
+    // Where each one went when some came in above it, so it keeps its state.
+    final indexes = {for (final (i, item) in items.indexed) item.key: i};
+    return SliverList.builder(
+      itemCount: items.length,
+      findChildIndexCallback: (key) => indexes[key],
+      itemBuilder: (context, i) => KeyedSubtree(
+        key: items[i].key,
+        child: switch (items[i]) {
+          final _Heading heading => _heading(context, heading),
+          _Entry(:final entry) => _row(context, entry),
+          _More() => Padding(
+            padding: const EdgeInsets.only(top: MonthraSpacing.x6),
+            child: _MoreFooter(feed: feed, onLoad: onLoadMore),
+          ),
+        },
+      ),
     );
   }
+
+  /// A day's section down to its first row: the rows are items of their
+  /// own.
+  Widget _heading(BuildContext context, _Heading heading) => Padding(
+    padding: EdgeInsets.only(top: heading.first ? 0 : MonthraSpacing.x6),
+    child: MonthraSection(
+      divider: !heading.first,
+      title: Semantics(
+        header: true,
+        child: Text(dayHeading(context, heading.day, today)),
+      ),
+      trailing: dayTrailing?.call(heading.day),
+      child: const SizedBox.shrink(),
+    ),
+  );
+
+  Widget _row(BuildContext context, ListEntry entry) {
+    final (:transaction, :projected) = entry;
+    return TransactionRow(
+      transaction: transaction,
+      accounts: accounts,
+      categories: categories,
+      today: today,
+      perspective: perspective,
+      projected: projected,
+      onPressed: switch ((projected, transaction.recurrence)) {
+        (true, final link?) => () => context.go(AppRoutes.recurrence(link.id)),
+        _ => () => showTransactionForm(context, transaction: transaction),
+      },
+    );
+  }
+}
+
+/// What the list builds one at a time.
+sealed class _Item {
+  const new();
+
+  Key get key;
+}
+
+final class _Heading extends _Item {
+  const new(this.day, {required this.first});
+
+  final DateTime day;
+
+  /// The list's first day has no line nor space above.
+  final bool first;
+
+  @override
+  Key get key => ValueKey(day);
+}
+
+final class _Entry extends _Item {
+  const new(this.entry);
+
+  final ListEntry entry;
+
+  @override
+  Key get key => ValueKey(entry.transaction.id);
+}
+
+final class _More extends _Item {
+  const new();
+
+  @override
+  Key get key => const ValueKey('more');
+}
+
+/// A list kept on screen while another one loads: dimmed, out of reach and
+/// read as [label].
+class DimmedSliver extends StatelessWidget {
+  const new({required this.label, required this.sliver, super.key});
+
+  final String label;
+  final Widget sliver;
+
+  @override
+  Widget build(BuildContext context) => SliverSemantics(
+    container: true,
+    label: label,
+    liveRegion: true,
+    excludeSemantics: true,
+    sliver: SliverIgnorePointer(
+      sliver: SliverAnimatedOpacity(
+        opacity: 0.5,
+        duration: MonthraMotion.of(context, MonthraMotion.fast),
+        curve: MonthraMotion.curve,
+        sliver: sliver,
+      ),
+    ),
+  );
 }
 
 /// The end of a list with more to read: "Load more" (spinning while a page

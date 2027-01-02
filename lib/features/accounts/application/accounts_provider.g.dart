@@ -59,7 +59,7 @@ final class AccountsProvider
   }
 }
 
-String _$accountsHash() => r'4a855c872dff62bd82a8f4bd36bab1d8a67b74f9';
+String _$accountsHash() => r'98f9163d890b87dcb30ace17270c24e1ee9e7357';
 
 /// The invoices of card [accountId] from [from] to [to], their statuses
 /// as of the device's today. Reset with the signed-in person, read again
@@ -127,7 +127,7 @@ final class InvoicesProvider
   }
 }
 
-String _$invoicesHash() => r'63cf151a42f2089cc03aab4c334846c3a8fc9aff';
+String _$invoicesHash() => r'e8a5f52545680e574a30576a9437cf024712c4a1';
 
 /// The invoices of card [accountId] from [from] to [to], their statuses
 /// as of the device's today. Reset with the signed-in person, read again
@@ -159,26 +159,139 @@ final class InvoicesFamily extends $Family
   String toString() => r'invoicesProvider';
 }
 
+/// What the server has for the edges of [accountId]'s statement of
+/// [month]: its balance at the end of the month before (`opening`) and of
+/// the month (`closing`), future days included, without what the
+/// recurrences will still record. Apart from [statementBalances], so a
+/// recurrence that changes reads no balance again. Reset with the
+/// signed-in person, read again after a write.
+
+@ProviderFor(recordedBalances)
+final recordedBalancesProvider = RecordedBalancesFamily._();
+
+/// What the server has for the edges of [accountId]'s statement of
+/// [month]: its balance at the end of the month before (`opening`) and of
+/// the month (`closing`), future days included, without what the
+/// recurrences will still record. Apart from [statementBalances], so a
+/// recurrence that changes reads no balance again. Reset with the
+/// signed-in person, read again after a write.
+
+final class RecordedBalancesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<({int closing, int opening})>,
+          ({int closing, int opening}),
+          FutureOr<({int closing, int opening})>
+        >
+    with
+        $FutureModifier<({int closing, int opening})>,
+        $FutureProvider<({int closing, int opening})> {
+  /// What the server has for the edges of [accountId]'s statement of
+  /// [month]: its balance at the end of the month before (`opening`) and of
+  /// the month (`closing`), future days included, without what the
+  /// recurrences will still record. Apart from [statementBalances], so a
+  /// recurrence that changes reads no balance again. Reset with the
+  /// signed-in person, read again after a write.
+  RecordedBalancesProvider._({
+    required RecordedBalancesFamily super.from,
+    required (String, YearMonth) super.argument,
+  }) : super(
+         retry: noProviderRetry,
+         name: r'recordedBalancesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$recordedBalancesHash();
+
+  @override
+  String toString() {
+    return r'recordedBalancesProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<({int closing, int opening})> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<({int closing, int opening})> create(Ref ref) {
+    final argument = this.argument as (String, YearMonth);
+    return recordedBalances(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is RecordedBalancesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$recordedBalancesHash() => r'bd1dd75bd4a25d62202692bfd433331af1678f49';
+
+/// What the server has for the edges of [accountId]'s statement of
+/// [month]: its balance at the end of the month before (`opening`) and of
+/// the month (`closing`), future days included, without what the
+/// recurrences will still record. Apart from [statementBalances], so a
+/// recurrence that changes reads no balance again. Reset with the
+/// signed-in person, read again after a write.
+
+final class RecordedBalancesFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<({int closing, int opening})>,
+          (String, YearMonth)
+        > {
+  RecordedBalancesFamily._()
+    : super(
+        retry: noProviderRetry,
+        name: r'recordedBalancesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// What the server has for the edges of [accountId]'s statement of
+  /// [month]: its balance at the end of the month before (`opening`) and of
+  /// the month (`closing`), future days included, without what the
+  /// recurrences will still record. Apart from [statementBalances], so a
+  /// recurrence that changes reads no balance again. Reset with the
+  /// signed-in person, read again after a write.
+
+  RecordedBalancesProvider call(String accountId, YearMonth month) =>
+      RecordedBalancesProvider._(argument: (accountId, month), from: this);
+
+  @override
+  String toString() => r'recordedBalancesProvider';
+}
+
 /// Account [accountId]'s balance at the end of the month before [month]
 /// (`opening`) and at the end of [month] (`closing`): the edges of its
-/// statement. Each is the server's balance on that day (what is recorded,
-/// future days included) plus what the recurrences will still move there
+/// statement. Each is the server's balance on that day
+/// ([recordedBalances]) plus what the recurrences will still move there
 /// by then ([scheduledMoves], as far as the projected rows reach: today +
 /// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
-/// projected rows. Reset with the signed-in person, read again after a
-/// write.
+/// projected rows.
 
 @ProviderFor(statementBalances)
 final statementBalancesProvider = StatementBalancesFamily._();
 
 /// Account [accountId]'s balance at the end of the month before [month]
 /// (`opening`) and at the end of [month] (`closing`): the edges of its
-/// statement. Each is the server's balance on that day (what is recorded,
-/// future days included) plus what the recurrences will still move there
+/// statement. Each is the server's balance on that day
+/// ([recordedBalances]) plus what the recurrences will still move there
 /// by then ([scheduledMoves], as far as the projected rows reach: today +
 /// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
-/// projected rows. Reset with the signed-in person, read again after a
-/// write.
+/// projected rows.
 
 final class StatementBalancesProvider
     extends
@@ -192,12 +305,11 @@ final class StatementBalancesProvider
         $FutureProvider<({int closing, int opening})> {
   /// Account [accountId]'s balance at the end of the month before [month]
   /// (`opening`) and at the end of [month] (`closing`): the edges of its
-  /// statement. Each is the server's balance on that day (what is recorded,
-  /// future days included) plus what the recurrences will still move there
+  /// statement. Each is the server's balance on that day
+  /// ([recordedBalances]) plus what the recurrences will still move there
   /// by then ([scheduledMoves], as far as the projected rows reach: today +
   /// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
-  /// projected rows. Reset with the signed-in person, read again after a
-  /// write.
+  /// projected rows.
   StatementBalancesProvider._({
     required StatementBalancesFamily super.from,
     required (String, YearMonth) super.argument,
@@ -242,16 +354,15 @@ final class StatementBalancesProvider
   }
 }
 
-String _$statementBalancesHash() => r'08e4f739c5e900facd7f08549dd44c0f3b54a9a8';
+String _$statementBalancesHash() => r'049cf451c5dbe831549175f7582a227cae760c29';
 
 /// Account [accountId]'s balance at the end of the month before [month]
 /// (`opening`) and at the end of [month] (`closing`): the edges of its
-/// statement. Each is the server's balance on that day (what is recorded,
-/// future days included) plus what the recurrences will still move there
+/// statement. Each is the server's balance on that day
+/// ([recordedBalances]) plus what the recurrences will still move there
 /// by then ([scheduledMoves], as far as the projected rows reach: today +
 /// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
-/// projected rows. Reset with the signed-in person, read again after a
-/// write.
+/// projected rows.
 
 final class StatementBalancesFamily extends $Family
     with
@@ -270,12 +381,11 @@ final class StatementBalancesFamily extends $Family
 
   /// Account [accountId]'s balance at the end of the month before [month]
   /// (`opening`) and at the end of [month] (`closing`): the edges of its
-  /// statement. Each is the server's balance on that day (what is recorded,
-  /// future days included) plus what the recurrences will still move there
+  /// statement. Each is the server's balance on that day
+  /// ([recordedBalances]) plus what the recurrences will still move there
   /// by then ([scheduledMoves], as far as the projected rows reach: today +
   /// [RecurrenceLimits.maxUpcomingDays]), so the statement adds up with its
-  /// projected rows. Reset with the signed-in person, read again after a
-  /// write.
+  /// projected rows.
 
   StatementBalancesProvider call(String accountId, YearMonth month) =>
       StatementBalancesProvider._(argument: (accountId, month), from: this);
@@ -284,23 +394,20 @@ final class StatementBalancesFamily extends $Family
   String toString() => r'statementBalancesProvider';
 }
 
-/// The account writes of the screens. Each one tells the readers of sums
-/// ([dataRevisionProvider]) once the server answered, so the lists, the
-/// invoices and the dashboard read again.
+/// The account writes of the screens. Each one tells the readers
+/// ([dataRevisionProvider]) what it changed once the server answered.
 
 @ProviderFor(accountWrites)
 final accountWritesProvider = AccountWritesProvider._();
 
-/// The account writes of the screens. Each one tells the readers of sums
-/// ([dataRevisionProvider]) once the server answered, so the lists, the
-/// invoices and the dashboard read again.
+/// The account writes of the screens. Each one tells the readers
+/// ([dataRevisionProvider]) what it changed once the server answered.
 
 final class AccountWritesProvider
     extends $FunctionalProvider<AccountWrites, AccountWrites, AccountWrites>
     with $Provider<AccountWrites> {
-  /// The account writes of the screens. Each one tells the readers of sums
-  /// ([dataRevisionProvider]) once the server answered, so the lists, the
-  /// invoices and the dashboard read again.
+  /// The account writes of the screens. Each one tells the readers
+  /// ([dataRevisionProvider]) what it changed once the server answered.
   AccountWritesProvider._()
     : super(
         from: null,
@@ -334,4 +441,4 @@ final class AccountWritesProvider
   }
 }
 
-String _$accountWritesHash() => r'daa5d67ecbb03c3d966ebe2cae80b1f3b5d9df8a';
+String _$accountWritesHash() => r'4a96c2e7ac6589b73f503166180c8b019de9629c';

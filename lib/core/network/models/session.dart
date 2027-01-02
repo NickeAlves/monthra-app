@@ -33,6 +33,10 @@ abstract class Session with _$Session {
     _ => null,
   };
 
+  /// When the access token expires, for an answer that came at [now].
+  DateTime accessExpiresAt(DateTime now) =>
+      now.add(Duration(seconds: expiresIn));
+
   // Never print the tokens (§6.8), not even in a debug log.
   @override
   String toString() =>

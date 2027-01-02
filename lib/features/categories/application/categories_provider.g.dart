@@ -71,28 +71,28 @@ final class CategoriesProvider
   }
 }
 
-String _$categoriesHash() => r'e8c37c38088655959e7c1275f7fc631495bc70f9';
+String _$categoriesHash() => r'98be62569eeb31ff10a16752f5fac797d9a59fe2';
 
 /// The category writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the list reads
-/// again, and so does the dashboard, whose sums move when a deletion
-/// hands a category's transactions to another one.
+/// ([dataRevisionProvider]) what it changed once the server answered: the
+/// list alone, except for a deletion, which takes the category's budgets
+/// along and may hand its records to another category.
 
 @ProviderFor(categoryWrites)
 final categoryWritesProvider = CategoryWritesProvider._();
 
 /// The category writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: the list reads
-/// again, and so does the dashboard, whose sums move when a deletion
-/// hands a category's transactions to another one.
+/// ([dataRevisionProvider]) what it changed once the server answered: the
+/// list alone, except for a deletion, which takes the category's budgets
+/// along and may hand its records to another category.
 
 final class CategoryWritesProvider
     extends $FunctionalProvider<CategoryWrites, CategoryWrites, CategoryWrites>
     with $Provider<CategoryWrites> {
   /// The category writes of the screens. Each one tells the readers
-  /// ([dataRevisionProvider]) once the server answered: the list reads
-  /// again, and so does the dashboard, whose sums move when a deletion
-  /// hands a category's transactions to another one.
+  /// ([dataRevisionProvider]) what it changed once the server answered: the
+  /// list alone, except for a deletion, which takes the category's budgets
+  /// along and may hand its records to another category.
   CategoryWritesProvider._()
     : super(
         from: null,
@@ -126,4 +126,4 @@ final class CategoryWritesProvider
   }
 }
 
-String _$categoryWritesHash() => r'1af78e84d498dac966235d2e9b07c7047b9b8c1b';
+String _$categoryWritesHash() => r'48be32f65d99f650a5b13d7b35824d75c1d97326';

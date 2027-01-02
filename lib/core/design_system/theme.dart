@@ -138,15 +138,13 @@ ShadThemeData monthraTheme(
     ),
     inputTheme: ShadInputTheme(
       constraints: BoxConstraints(minHeight: field),
+      padding: monthraFieldPadding(field),
+      placeholderAlignment: AlignmentDirectional.centerStart,
       decoration: focus,
     ),
-    // 20 px of text + the padding above and below + the border: a field.
     selectTheme: ShadSelectTheme(
       decoration: focus,
-      padding: EdgeInsets.symmetric(
-        horizontal: MonthraSpacing.x3,
-        vertical: (field - 22) / 2,
-      ),
+      padding: monthraFieldPadding(field),
     ),
     // "On" reads green: a checked box, a switch that is on.
     switchTheme: ShadSwitchTheme(

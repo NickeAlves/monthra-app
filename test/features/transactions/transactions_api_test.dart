@@ -240,7 +240,7 @@ void main() {
       await c.read(provider.notifier).loadMore();
       expect(server.adapter.sent.length, reads);
 
-      c.read(dataRevisionProvider.notifier).bump();
+      c.read(dataRevisionProvider.notifier).bump(DataSet.ledger);
       feed = await c.read(provider.future);
       expect(feed.items, hasLength(2));
     });

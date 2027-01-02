@@ -4,10 +4,12 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monthra/app/overrides.dart';
+import 'package:monthra/core/dates/clock.dart';
 import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_problem.dart';
 import 'package:monthra/core/network/api_providers.dart';
 import 'package:monthra/core/network/session_refresher.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/auth_tokens.dart';
 import 'package:monthra/core/security/token_store.dart';
 import 'package:monthra/features/auth/application/auth_controller.dart';
@@ -22,6 +24,7 @@ import 'package:monthra/features/settings/preferences/domain/theme_preference.da
 import '../../helpers/app.dart';
 import '../../helpers/auth_fixtures.dart';
 import '../../helpers/fake_api.dart';
+import '../../helpers/finance_fixtures.dart' show testNow;
 
 /// A container wired as the app, on [api].
 ({ProviderContainer container, MemoryPreferencesStore prefs}) boot(
@@ -29,6 +32,7 @@ import '../../helpers/fake_api.dart';
   SessionMode mode = SessionMode.bearer,
   TokenStore? tokens,
   SessionHint? hint,
+  AccessExpiry? expiry,
 }) {
   final prefs = MemoryPreferencesStore();
   final container = ProviderContainer.test(
@@ -38,6 +42,8 @@ import '../../helpers/fake_api.dart';
       sessionModeProvider.overrideWithValue(mode),
       tokenStoreProvider.overrideWithValue(tokens ?? MemoryTokenStore()),
       sessionHintProvider.overrideWithValue(hint ?? MemorySessionHint()),
+      accessExpiryProvider.overrideWithValue(expiry ?? MemoryAccessExpiry()),
+      clockProvider.overrideWithValue(() => testNow),
     ],
   );
   return (container: container, prefs: prefs);
@@ -128,6 +134,56 @@ void main() {
       ]);
     });
 
+    test('a browser whose access token expired renews it, then loads the '
+        'profile', () async {
+      final expiry = MemoryAccessExpiry(testNow);
+      final api = FakeAdapter(
+        (r) => switch (r.path) {
+          '/api/v1/auth/csrf' => Reply.json({'csrfToken': 'csrf'}),
+          '/api/v1/auth/refresh' => Reply.json(sessionJson(tokens: false)),
+          _ => Reply.json(meJson()),
+        },
+      );
+      final c = boot(
+        api,
+        mode: SessionMode.cookie,
+        hint: MemorySessionHint(present: true),
+        expiry: expiry,
+      ).container;
+
+      expect(await settled(c), isA<SignedIn>());
+      // The token is fetched only without its cookie, which tests have not.
+      expect(api.paths, [
+        'GET /api/v1/auth/csrf',
+        'POST /api/v1/auth/refresh',
+        'GET /api/v1/me',
+      ]);
+      expect(expiry.at!.isAfter(testNow), isTrue);
+    });
+
+    test('a browser whose expired session is gone signs out with a notice '
+        'and drops both marks', () async {
+      final hint = MemorySessionHint(present: true);
+      final expiry = MemoryAccessExpiry(testNow);
+      final api = FakeAdapter(
+        (r) => r.path == '/api/v1/auth/csrf'
+            ? Reply.json({'csrfToken': 'csrf'})
+            : Reply.problem(401, 'unauthorized'),
+      );
+      final c = boot(
+        api,
+        mode: SessionMode.cookie,
+        hint: hint,
+        expiry: expiry,
+      ).container;
+      final state = await settled(c);
+
+      expect((state as SignedOut).notice, AuthNotice.sessionExpired);
+      expect(hint.present, isFalse);
+      expect(expiry.at, isNull);
+      expect(api.count('GET', '/api/v1/me'), 0);
+    });
+
     test('an unreachable API is unavailable, and retry checks again', () {
       fakeAsync((async) {
         var online = false;
@@ -175,8 +231,10 @@ void main() {
       expect(api.sent.first.headers.containsKey('authorization'), isFalse);
     });
 
-    test('a browser keeps no token and sets the hint', () async {
+    test('a browser keeps no token and sets the hint and the expiry, which '
+        'a sign-out drops', () async {
       final hint = MemorySessionHint();
+      final expiry = MemoryAccessExpiry();
       final api = FakeAdapter(
         (r) => switch (r.path) {
           '/api/v1/auth/csrf' => Reply.json({'csrfToken': 'csrf'}),
@@ -184,13 +242,23 @@ void main() {
           _ => Reply.json(meJson()),
         },
       );
-      final c = boot(api, mode: SessionMode.cookie, hint: hint).container;
+      final c = boot(
+        api,
+        mode: SessionMode.cookie,
+        hint: hint,
+        expiry: expiry,
+      ).container;
       await settled(c);
 
       await controllerOf(c).signIn(email: 'ana@example.com', password: 'pw');
 
       expect(c.read(authControllerProvider), isA<SignedIn>());
       expect(hint.present, isTrue);
+      expect(expiry.at!.isAfter(testNow), isTrue);
+
+      await controllerOf(c).signOut();
+      expect(hint.present, isFalse);
+      expect(expiry.at, isNull);
     });
 
     test('a refused password throws its problem and changes nothing', () async {

@@ -10,16 +10,16 @@ part of 'dashboard_providers.dart';
 // ignore_for_file: type=lint, type=warning
 /// The summary of [month] for the signed-in person, with balances up to
 /// the device's today; null signed out. Reset when the person changes.
-/// The writing features invalidate it after each write (the server drops
-/// its own cache then).
+/// The writes that move its sums make it read again (the server drops its
+/// own cache then).
 
 @ProviderFor(dashboardSummary)
 final dashboardSummaryProvider = DashboardSummaryFamily._();
 
 /// The summary of [month] for the signed-in person, with balances up to
 /// the device's today; null signed out. Reset when the person changes.
-/// The writing features invalidate it after each write (the server drops
-/// its own cache then).
+/// The writes that move its sums make it read again (the server drops its
+/// own cache then).
 
 final class DashboardSummaryProvider
     extends
@@ -33,8 +33,8 @@ final class DashboardSummaryProvider
         $FutureProvider<DashboardSummary?> {
   /// The summary of [month] for the signed-in person, with balances up to
   /// the device's today; null signed out. Reset when the person changes.
-  /// The writing features invalidate it after each write (the server drops
-  /// its own cache then).
+  /// The writes that move its sums make it read again (the server drops its
+  /// own cache then).
   DashboardSummaryProvider._({
     required DashboardSummaryFamily super.from,
     required YearMonth super.argument,
@@ -79,12 +79,12 @@ final class DashboardSummaryProvider
   }
 }
 
-String _$dashboardSummaryHash() => r'0e7715c3ad7ebf0099e291792be2e6af388f321d';
+String _$dashboardSummaryHash() => r'c578723e902f683ee59ef3c6630cb857735ff0f2';
 
 /// The summary of [month] for the signed-in person, with balances up to
 /// the device's today; null signed out. Reset when the person changes.
-/// The writing features invalidate it after each write (the server drops
-/// its own cache then).
+/// The writes that move its sums make it read again (the server drops its
+/// own cache then).
 
 final class DashboardSummaryFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<DashboardSummary?>, YearMonth> {
@@ -99,8 +99,8 @@ final class DashboardSummaryFamily extends $Family
 
   /// The summary of [month] for the signed-in person, with balances up to
   /// the device's today; null signed out. Reset when the person changes.
-  /// The writing features invalidate it after each write (the server drops
-  /// its own cache then).
+  /// The writes that move its sums make it read again (the server drops its
+  /// own cache then).
 
   DashboardSummaryProvider call(YearMonth month) =>
       DashboardSummaryProvider._(argument: month, from: this);
@@ -252,4 +252,4 @@ final class UpcomingEntriesProvider
   }
 }
 
-String _$upcomingEntriesHash() => r'fe858173f5d039905ec0d279d9d18ff2d462a725';
+String _$upcomingEntriesHash() => r'c0d8192f478493875f23b8cf87da1639f72b5c4c';
