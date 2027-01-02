@@ -31,7 +31,7 @@ Besides `APP_ENV`, `API_BASE_URL` and `SENTRY_DSN`, each file holds `APP_PUBLIC_
 
 The app refuses to start on a mismatch (unknown `APP_ENV`, a flavor of another environment, a mobile build without `API_BASE_URL`, an address that is not an origin, a malformed site key, or http outside local).
 
-- **Web** always calls the API on its own origin (`/api/v1`), so the auth cookies (`SameSite=Strict`) work and the CSP keeps `connect-src 'self'`. Something in front routes `/api`: `web_dev_config.yaml` under `flutter run`, nginx in Docker, the monthra-infra proxy on a deployment. `API_BASE_URL` is ignored on the web.
+- **Web** always calls the API on its own origin (`/api/v1`), so the auth cookies (`SameSite=Strict`) work and the CSP keeps `connect-src 'self'`. Something in front routes `/api` and what the AI assistants call (`/mcp`, `/oauth/`, `/.well-known/oauth-*`): `web_dev_config.yaml` under `flutter run`, nginx in Docker, the monthra-infra proxy on a deployment. `API_BASE_URL` is ignored on the web.
 - **Mobile** uses `API_BASE_URL`. The staging and production values stay empty until the domains exist (step 5, infra).
 
 ## Running locally
@@ -68,13 +68,13 @@ make staging-up     # the staging build (env/staging.json) on http://localhost:3
 make staging-down
 ```
 
-**Railway:** the image proxies `/api` to `API_UPSTREAM` (`host:port`, default `monthra-api:8080` for the compose network). On the app service set `API_UPSTREAM=<server service name>.railway.internal:8080` (private networking) and, for a staging service, the build variable `FLUTTER_ENV=staging` (the Dockerfile builds `production` when the argument is missing; `docker compose` and `make build` pass `local`); the public domain targets port 8080. The resolver comes from the container's `/etc/resolv.conf`, so the same image works in both places.
+**Railway:** the image proxies `/api` (and the assistants' addresses) to `API_UPSTREAM` (`host:port`, default `monthra-api:8080` for the compose network). On the app service set `API_UPSTREAM=<server service name>.railway.internal:8080` (private networking) and, for a staging service, the build variable `FLUTTER_ENV=staging` (the Dockerfile builds `production` when the argument is missing; `docker compose` and `make build` pass `local`); the public domain targets port 8080. The resolver comes from the container's `/etc/resolv.conf`, so the same image works in both places.
 
 **`PUBLIC_ORIGIN`** (runtime, `https://host` with no path) is the site's public address. Without it every page answers `X-Robots-Tag: noindex` and there is no sitemap: leave it unset on staging. Set it in production to let search engines in; the container refuses to start while the privacy policy has fields to fill in (see [Public page](#public-page)).
 
 Production uses `https://monthra-app-production.up.railway.app` since 2026-12-31. When a custom domain replaces it, change the variable to the new address, redirect the old address to it and submit the new `/sitemap.xml` to the search engines. A staging environment duplicated from production copies the variable: remove it there.
 
-A real staging deployment sits behind the monthra-infra proxy (TLS, `/api` routing). The server's `HTTP_TRUSTED_PROXIES` must then name that proxy, so rate limits see the client's address.
+A real staging deployment sits behind the monthra-infra proxy (TLS, routing of `/api`, `/mcp`, `/oauth/` and `/.well-known/oauth-*`). The server's `HTTP_TRUSTED_PROXIES` must then name that proxy, so rate limits see the client's address.
 
 ## Public page
 
@@ -291,6 +291,18 @@ The first page (`/`, `lib/features/dashboard/`) sums up a month from `GET /dashb
 - Budgets read again after every write in the app (an expense recorded in Transactions moves them) and with the dashboard's refresh.
 
 **Try it locally:** the seeded demo account has budgets this month (one fine, one near its limit, one past it, one in dollars). Compare them with `GET /budgets`; raise a limit until the warning goes; add an expense in Transactions and come back; open next month's projection; change October's and check November did not move.
+
+## AI assistants
+
+`lib/features/assistants/` lets a person connect an AI assistant (Claude, ChatGPT) that reads their finances, and take the access back. The server has the feature off until `MCP_ENABLED=true`; while it is off, nothing of it shows in the settings.
+
+- **Connecting** starts on the assistant's side, with the address in Settings > Assistants (`{origin}/mcp`). The assistant opens `/oauth/authorize`, which nginx proxies to the server, and the server sends the browser to `/connect-assistant#request={id}`. Signed out, the person signs in and comes back to the same request.
+- **The page** shows the name the assistant gives itself beside its verified domain, the account, each permission and that the data goes to another company. The password (and a code with two-step verification) connects it; "Don't connect" refuses. Either way the browser goes back to the assistant.
+- **Settings > Assistants** lists the connected ones, each with Pause or Resume and Disconnect.
+
+To try it locally, run monthra-server with `MCP_ENABLED=true` and this app on port 3000 (`make up`), then add `http://localhost:3000/mcp` as an HTTP MCP server in a client such as Claude Code.
+
+Before turning `MCP_ENABLED` on for a deployment, connect the real Claude and ChatGPT to a staging one over HTTPS. If a connection stops after the approval, look first at `Cross-Origin-Opener-Policy: same-origin`, on the app's page and on the server's redirect: it cuts the tie to the window that opened the sign-in.
 
 ## Routes and sign-in
 

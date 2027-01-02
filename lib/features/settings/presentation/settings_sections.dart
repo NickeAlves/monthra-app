@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:monthra/features/assistants/presentation/assistants_section.dart';
 import 'package:monthra/features/settings/presentation/sections/data_section.dart';
 import 'package:monthra/features/settings/presentation/sections/preferences_section.dart';
 import 'package:monthra/features/settings/presentation/sections/profile_section.dart';
@@ -13,5 +14,6 @@ const List<Widget> settingsSections = [
   PreferencesSection(),
   SecuritySection(),
   SessionsSection(),
+  AssistantsSection(),
   DataSection(),
 ];

@@ -14,13 +14,15 @@ import 'package:monthra/core/forms/validators.dart';
 import 'package:monthra/core/network/api_error_text.dart';
 import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_problem.dart';
+import 'package:monthra/features/assistants/application/assistants_controller.dart';
 import 'package:monthra/features/settings/application/sessions_controller.dart';
 import 'package:monthra/features/settings/data/me_api.dart';
 import 'package:monthra/l10n/l10n.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Changes the password (`POST /me/password`): the current one, then the
-/// new one. The server signs out the other sessions; this one stays.
+/// new one. The server signs out the other sessions and disconnects the
+/// AI assistants; this session stays.
 ///
 /// A wrong current password shows under its field and counts toward the
 /// sign-in lockout of the address (so the button waits out a `429`); the
@@ -76,7 +78,10 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
       if (!mounted) return;
       // A password manager may offer to save the new one.
       TextInput.finishAutofillContext();
-      ref.invalidate(sessionsControllerProvider);
+      // The server ended both.
+      ref
+        ..invalidate(sessionsControllerProvider)
+        ..invalidate(assistantsControllerProvider);
       showMonthraToast(
         context,
         title: l10n.passwordChanged,

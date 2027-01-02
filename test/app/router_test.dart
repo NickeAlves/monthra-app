@@ -4,6 +4,7 @@ import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/features/auth/application/auth_state.dart';
 
 import '../helpers/auth_fixtures.dart';
+import '../helpers/profile_server.dart';
 
 void main() {
   group('authRedirect', () {
@@ -11,6 +12,7 @@ void main() {
     const signedOut = SignedOut();
     const deleted = SignedOut(notice: AuthNotice.accountDeleted);
     const awaiting = AwaitingMfa(challenge);
+    const requestId = testAssistantRequestId;
 
     final cases = <(String, AuthState, String, String?)>[
       // While the session is unknown, nothing moves.
@@ -78,6 +80,62 @@ void main() {
       ('verify link signed out', signedOut, '/verify-email#token=t', null),
       ('reset link signed in', signedIn, '/reset-password#token=t', null),
       ('catalog', signedOut, '/design-system', null),
+      // An assistant's request: out of the fragment, and back to itself
+      // after the sign-in.
+      (
+        'assistant request signed in',
+        signedIn,
+        '/connect-assistant#request=$requestId',
+        '/connect-assistant?request=$requestId',
+      ),
+      (
+        'assistant request signed in, moved',
+        signedIn,
+        '/connect-assistant?request=$requestId',
+        null,
+      ),
+      (
+        'assistant request signed out',
+        signedOut,
+        '/connect-assistant#request=$requestId',
+        '/login?from=%2Fconnect-assistant%3Frequest%3D$requestId',
+      ),
+      (
+        'back from the sign-in to the request',
+        signedIn,
+        '/login?from=%2Fconnect-assistant%3Frequest%3D$requestId',
+        '/connect-assistant?request=$requestId',
+      ),
+      (
+        'assistant error signed out',
+        signedOut,
+        '/connect-assistant#error=invalid_client',
+        '/connect-assistant?error=invalid_client',
+      ),
+      (
+        'assistant error signed out, moved',
+        signedOut,
+        '/connect-assistant?error=invalid_client',
+        null,
+      ),
+      (
+        'only what the page reads is kept',
+        signedOut,
+        '/connect-assistant#x=1&from=%2Fbudgets',
+        '/connect-assistant',
+      ),
+      (
+        'a malformed assistant fragment',
+        signedOut,
+        '/connect-assistant#request=%FF',
+        '/connect-assistant',
+      ),
+      (
+        'an id of another shape needs no session',
+        signedOut,
+        '/connect-assistant?request=..%2F..%2Fme',
+        null,
+      ),
       // Signed in.
       ('signed in at home', signedIn, '/dashboard', null),
       ('signed in at the root', signedIn, '/', '/dashboard'),

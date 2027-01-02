@@ -1,5 +1,5 @@
 #!/bin/sh
-# Writes /tmp/nginx-api.conf, which `location /api/` includes: the API
+# Writes /tmp/nginx-api.conf, which nginx/api-proxy.conf includes: the API
 # address (API_UPSTREAM, host:port) and the DNS server that resolves it.
 #   Docker compose: monthra-api:8080 on monthra-net (the default)
 #   Railway:        API_UPSTREAM=<server service>.railway.internal:8080

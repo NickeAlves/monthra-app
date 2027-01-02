@@ -3033,4 +3033,192 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get movementGone => 'This movement no longer exists.';
+
+  @override
+  String get assistantsTitle => 'Assistants';
+
+  @override
+  String get assistantsDescription =>
+      'AI assistants that read your finances. Changing your password disconnects them all.';
+
+  @override
+  String get assistantsScopeRead =>
+      'See your finances: accounts, transactions, budgets and investments. It changes nothing.';
+
+  @override
+  String assistantsScopeUnknown(String scope) {
+    return 'Another permission: $scope';
+  }
+
+  @override
+  String get assistantsPaused => 'Paused';
+
+  @override
+  String get assistantsNeverUsed => 'Has not read anything yet';
+
+  @override
+  String assistantsLastUsed(String date) {
+    return 'Last used $date';
+  }
+
+  @override
+  String get assistantsPause => 'Pause';
+
+  @override
+  String assistantsPauseLabel(String name) {
+    return 'Pause $name';
+  }
+
+  @override
+  String get assistantsResume => 'Resume';
+
+  @override
+  String assistantsResumeLabel(String name) {
+    return 'Resume $name';
+  }
+
+  @override
+  String get assistantsDisconnect => 'Disconnect';
+
+  @override
+  String assistantsDisconnectLabel(String name) {
+    return 'Disconnect $name';
+  }
+
+  @override
+  String assistantsDisconnectTitle(String name) {
+    return 'Disconnect $name?';
+  }
+
+  @override
+  String get assistantsDisconnectDescription =>
+      'Its access ends now. To use it again, connect it again from the assistant.';
+
+  @override
+  String assistantsPausedToast(String name) {
+    return '$name is paused.';
+  }
+
+  @override
+  String assistantsResumedToast(String name) {
+    return '$name can read again.';
+  }
+
+  @override
+  String assistantsDisconnectedToast(String name) {
+    return '$name was disconnected.';
+  }
+
+  @override
+  String assistantsGone(String name) {
+    return '$name had already been disconnected.';
+  }
+
+  @override
+  String assistantsChangeFailed(String name) {
+    return 'Nothing changed for $name';
+  }
+
+  @override
+  String get assistantsLoadFailed => 'The assistants could not be loaded';
+
+  @override
+  String get assistantsConnectTitle => 'Connect an assistant';
+
+  @override
+  String get assistantsConnectHelp =>
+      'In Claude or ChatGPT, add a custom connector with this address. You come back here to allow it.';
+
+  @override
+  String get assistantsCopyAddress => 'Copy address';
+
+  @override
+  String get assistantsAddressCopied => 'Address copied.';
+
+  @override
+  String get connectAssistantLoadingTitle => 'Connect an assistant';
+
+  @override
+  String connectAssistantTitle(String name) {
+    return 'Connect $name to Monthra?';
+  }
+
+  @override
+  String get connectAssistantSubtitle =>
+      'Continue only if you started this connection.';
+
+  @override
+  String connectAssistantHost(String host) {
+    return 'Verified domain: $host';
+  }
+
+  @override
+  String connectAssistantAccount(String email) {
+    return 'Account: $email';
+  }
+
+  @override
+  String connectAssistantSharing(String name) {
+    return 'What $name looks up is sent to the company behind it.';
+  }
+
+  @override
+  String get connectAssistantControl =>
+      'You can pause or disconnect it at any time, in Settings.';
+
+  @override
+  String get connectAssistantApprove => 'Connect';
+
+  @override
+  String get connectAssistantDeny => 'Don\'t connect';
+
+  @override
+  String connectAssistantDoneTitle(String name) {
+    return '$name is connected';
+  }
+
+  @override
+  String get connectAssistantDeniedTitle => 'Nothing was connected';
+
+  @override
+  String connectAssistantLeaving(String name) {
+    return 'Taking you back to $name. If nothing happens, use the button.';
+  }
+
+  @override
+  String connectAssistantReturn(String name) {
+    return 'Back to $name';
+  }
+
+  @override
+  String get connectAssistantGoneTitle => 'This request is no longer valid';
+
+  @override
+  String get connectAssistantGone =>
+      'It expired, was already answered or was opened with another account. Start again from the assistant.';
+
+  @override
+  String get connectAssistantRefusedTitle => 'Could not connect';
+
+  @override
+  String get connectAssistantUnavailable =>
+      'The assistant did not answer the check. Try again in a few minutes.';
+
+  @override
+  String get connectAssistantUnknownClient =>
+      'Monthra does not recognize this assistant. Claude and ChatGPT work today.';
+
+  @override
+  String get connectAssistantInvalid =>
+      'The assistant\'s request arrived incomplete. Start again from it.';
+
+  @override
+  String get connectAssistantFullTitle => 'Assistant limit reached';
+
+  @override
+  String get connectAssistantFull =>
+      'Disconnect one in Settings and start again from the assistant.';
+
+  @override
+  String get connectAssistantHome => 'Go to the dashboard';
 }

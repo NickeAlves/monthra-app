@@ -79,7 +79,8 @@ enum ProblemCode {
   categoryInUse('category_in_use'),
   usedByRecurrence('used_by_recurrence'),
   budgetExists('budget_exists'),
-  exceedsPosition('exceeds_position');
+  exceedsPosition('exceeds_position'),
+  assistantRequestInvalid('assistant_request_invalid');
 
   new(this.wire);
 

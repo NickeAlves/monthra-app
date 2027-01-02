@@ -19,6 +19,10 @@ abstract final class AppRoutes {
   static const forgotPassword = '/forgot-password';
   static const resetPassword = '/reset-password';
   static const verifyEmail = '/verify-email';
+
+  /// Where an AI assistant asking to connect sends the browser, with
+  /// `#request={id}` or `#error={code}`. See `connectAssistantRedirect`.
+  static const connectAssistant = '/connect-assistant';
   static const designSystem = '/design-system';
   static const transactions = '/transactions';
   static const recurrences = '/recurrences';
