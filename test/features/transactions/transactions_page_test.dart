@@ -1,30 +1,17 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
-import 'package:monthra/core/dates/year_month.dart';
+import 'package:monthra/core/design_system/design_system.dart';
 import 'package:monthra/features/transactions/presentation/transactions_page.dart';
+import 'package:monthra/features/transactions/presentation/widgets/transaction_day_list.dart';
 import 'package:monthra/features/transactions/presentation/widgets/transaction_row.dart';
 
 import '../../helpers/app.dart';
 import '../../helpers/fake_api.dart';
-import '../../helpers/finance_fixtures.dart';
 import '../../helpers/profile_server.dart';
 import '../../helpers/transaction_store.dart';
 import 'transactions_test_helpers.dart';
-
-/// [count] groceries in [testMonth], spread over its first 22 days.
-List<Map<String, Object?>> _many(int count) => [
-  for (var i = 0; i < count; i++)
-    transactionJson(
-      id: 't-${i.toString().padLeft(3, '0')}',
-      kind: 'expense',
-      accountId: 'acc-checking',
-      categoryId: 'cat-groceries',
-      amount: 1000 + i,
-      date: civilDate(testMonth.day(1 + i % 22)),
-      description: 'Compra $i',
-    ),
-];
 
 /// A month as the invoice chip writes it.
 String _month(int year, int month) =>
@@ -35,7 +22,7 @@ String _weekday(DateTime day) =>
 
 void main() {
   testWidgets('lists the month by day, newest first', (tester) async {
-    final server = await pumpTransactions(tester);
+    final server = await pumpTransactions(tester, size: tall);
     expect(find.byType(TransactionsPage), findsOneWidget);
     expect(sentTo(server, 'GET', '/api/v1/transactions').single.query, {
       'from': '2026-11-01',
@@ -233,7 +220,7 @@ void main() {
   });
 
   testWidgets('the search waits for the typing to stop', (tester) async {
-    final server = await pumpTransactions(tester);
+    final server = await pumpTransactions(tester, size: tall);
     final reads = sentTo(server, 'GET', '/api/v1/transactions').length;
     final field = find.descendant(
       of: find.byType(TransactionsPage),
@@ -259,41 +246,159 @@ void main() {
   });
 
   testWidgets('reads the next page near the end of the list', (tester) async {
-    final server = ProfileServer(transactions: _many(60));
+    final server = ProfileServer(transactions: manyTransactions(60));
     await pumpTransactions(tester, server: server);
-    expect(find.text('Compra 59', skipOffstage: false), findsOneWidget);
+    expect(find.byType(TransactionRow), findsWidgets);
     expect(find.text('Compra 0', skipOffstage: false), findsNothing);
 
-    await tester.scrollUntilVisible(
-      find.text(pt.transactionsLoadMore),
-      400,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tester.settle();
+    await tester.scrollToEnd();
 
     final reads = sentTo(server, 'GET', '/api/v1/transactions');
     expect(reads, hasLength(2));
     expect(reads.last.query['cursor'], '50');
-    expect(find.text('Compra 0', skipOffstage: false), findsOneWidget);
+    await tester.scrollTo(find.text('Compra 0'));
+    expect(find.text('Compra 0'), findsOneWidget);
     expect(find.text(pt.transactionsLoadMore), findsNothing);
   });
 
   testWidgets('a next page that fails offers to try again', (tester) async {
-    final server = ProfileServer(transactions: _many(60));
+    final server = ProfileServer(transactions: manyTransactions(60));
     await pumpTransactions(tester, server: server);
     server.fail('/api/v1/transactions', Reply.problem(500, 'internal'));
 
-    await tester.scrollUntilVisible(
-      find.text(pt.transactionsLoadMore),
-      400,
-      scrollable: find.byType(Scrollable).last,
-    );
+    // The whole list on screen: its end asks for the next page, and what
+    // it says shows without a scroll, which would try again by itself.
+    tester.view.physicalSize = const Size(1280, 9000);
     await tester.settle();
     expect(find.text(pt.transactionsLoadMoreError), findsOneWidget);
 
     await tester.tapLabel(pt.appRetry);
     expect(find.text(pt.transactionsLoadMoreError), findsNothing);
-    expect(find.text('Compra 0', skipOffstage: false), findsOneWidget);
+    await tester.scrollTo(find.text('Compra 0'));
+    expect(find.text('Compra 0'), findsOneWidget);
+  });
+
+  group('a long month on a phone', () {
+    Future<ProfileServer> pumpLong(WidgetTester tester, {int count = 600}) =>
+        pumpTransactions(
+          tester,
+          server: ProfileServer(transactions: manyTransactions(count)),
+          size: phone,
+        );
+
+    testWidgets('builds only the rows near the screen', (tester) async {
+      final server = await pumpLong(tester);
+      expect(tester.builtRows, inInclusiveRange(5, maxBuiltRows));
+
+      await tester.scrollToEnd(
+        onScreen: () => expect(tester.builtRows, lessThan(maxBuiltRows)),
+      );
+      expect(sentTo(server, 'GET', '/api/v1/transactions'), hasLength(12));
+      expect(find.text('Compra 0'), findsOneWidget);
+      expect(tester.builtRows, inInclusiveRange(5, maxBuiltRows));
+    });
+
+    testWidgets('keeps every day under its heading, in order', (tester) async {
+      await pumpLong(tester, count: 120);
+      final days = <String>[];
+      await tester.scrollToEnd(
+        onScreen: () {
+          final headings = find.descendant(
+            of: find.byType(TransactionDayList),
+            matching: find.byWidgetPredicate(
+              (w) => w is MonthraSection && w.title != null,
+            ),
+          );
+          for (final e in headings.evaluate()) {
+            final text = tester
+                .widget<Text>(
+                  find
+                      .descendant(
+                        of: find.byElementPredicate((x) => x == e),
+                        matching: find.byType(Text),
+                      )
+                      .first,
+                )
+                .data!;
+            if (!days.contains(text)) days.add(text);
+          }
+        },
+      );
+      final recorded = days.sublist(days.indexOf(pt.dayYesterday));
+      expect(recorded, hasLength(22));
+      expect(recorded.last, contains('1 de nov.'));
+    });
+
+    testWidgets('the next page leaves the scroll where it is', (tester) async {
+      await pumpLong(tester);
+      final position = tester.pagePosition;
+      final before = position.maxScrollExtent;
+      position.jumpTo(before - 100);
+      await tester.settle();
+      expect(position.pixels, before - 100);
+      expect(position.maxScrollExtent, greaterThan(before));
+    });
+
+    testWidgets('an edit leaves the scroll where it is', (tester) async {
+      await pumpLong(tester, count: 40);
+      await tester.openTransaction('Compra 10');
+      final pixels = tester.pagePosition.pixels;
+      expect(pixels, greaterThan(0));
+      await tester.type(pt.transactionFormDescription, 'Feira');
+      await tester.tap(find.text(pt.transactionFormSave));
+      await tester.settle();
+      expect(find.text('Feira'), findsOneWidget);
+      expect(tester.pagePosition.pixels, pixels);
+    });
+
+    testWidgets('another tab and back leaves the scroll where it is', (
+      tester,
+    ) async {
+      await pumpLong(tester);
+      tester.pagePosition.jumpTo(1500);
+      await tester.settle();
+      await tester.tap(find.text(pt.navDashboard).last);
+      await tester.settle();
+      expect(tester.appLocation.path, '/dashboard');
+      await tester.tap(find.text(pt.navTransactions).last);
+      await tester.settle();
+      expect(tester.pagePosition.pixels, 1500);
+    });
+
+    testWidgets('the search keeps its text while the list scrolls', (
+      tester,
+    ) async {
+      await pumpLong(tester, count: 120);
+      final field = find.descendant(
+        of: find.byType(TransactionsPage),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(field, 'compra');
+      await tester.pump(TransactionsPage.searchDelay);
+      await tester.settle();
+      await tester.scrollToEnd();
+      tester.pagePosition.jumpTo(0);
+      await tester.settle();
+      expect(tester.widget<EditableText>(field).controller.text, 'compra');
+    });
+
+    testWidgets('Tab goes on past the rows built so far', (tester) async {
+      await pumpLong(tester);
+      final last = find.byType(TransactionRow, skipOffstage: false).last;
+      final id = tester.widget<TransactionRow>(last).transaction.id;
+      final seen = <String>{};
+      for (var i = 0; i < 80; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        final row = primaryFocus?.context
+            ?.findAncestorWidgetOfExactType<TransactionRow>();
+        if (row != null) seen.add(row.transaction.id);
+      }
+      expect(seen, contains(id));
+      expect(seen.length, greaterThan(30));
+      expect(tester.pagePosition.pixels, greaterThan(0));
+      await tester.settle();
+    });
   });
 
   testWidgets('an empty month offers a new transaction', (tester) async {
@@ -475,7 +580,11 @@ void main() {
     testWidgets('a month with only projected ones is not empty', (
       tester,
     ) async {
-      await pumpTransactions(tester, location: '/transactions?month=2027-03');
+      await pumpTransactions(
+        tester,
+        location: '/transactions?month=2027-03',
+        size: tall,
+      );
       expect(
         find.text(pt.transactionsEmptyTitle('Março de 2027')),
         findsNothing,
@@ -484,7 +593,11 @@ void main() {
     });
 
     testWidgets('a projected row opens its recurrence', (tester) async {
-      await pumpTransactions(tester, location: '/transactions?month=2026-12');
+      await pumpTransactions(
+        tester,
+        location: '/transactions?month=2026-12',
+        size: tall,
+      );
       await tester.ensureVisible(find.text('Aluguel'));
       await tester.settle();
       await tester.tap(find.text('Aluguel'));
@@ -499,6 +612,7 @@ void main() {
         tester,
         location: '/transactions?month=2026-12',
         server: server,
+        size: tall,
       );
       expect(find.text(pt.transactionsLoadError), findsOneWidget);
 

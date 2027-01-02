@@ -25,7 +25,7 @@ Future<List<Recurrence>> recurrences(Ref ref) {
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.recurrences]));
   if (userId == null) return Future.value(const []);
   return ref.watch(recurrencesApiProvider).list(today: _today(ref));
 }
@@ -38,7 +38,7 @@ Future<List<UpcomingOccurrence>> upcomingOccurrences(Ref ref, int days) {
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.recurrences]));
   if (userId == null) return Future.value(const []);
   final today = _today(ref);
   return ref
@@ -63,7 +63,7 @@ Future<List<UpcomingOccurrence>> upcomingBetween(
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.recurrences]));
   if (userId == null) return Future.value(const []);
   return ref
       .watch(recurrencesApiProvider)
@@ -71,13 +71,12 @@ Future<List<UpcomingOccurrence>> upcomingBetween(
 }
 
 /// The recurrence writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered: a write may create
-/// occurrences, so the transactions, balances, invoices and dashboard read
-/// again too.
+/// ([dataRevisionProvider]) what it changed once the server answered: a
+/// write may record occurrences, which move the whole ledger.
 @Riverpod(keepAlive: true)
 RecurrenceWrites recurrenceWrites(Ref ref) => RecurrenceWrites(
   api: ref.watch(recurrencesApiProvider),
-  written: () => ref.read(dataRevisionProvider.notifier).bump(),
+  written: (changed) => ref.read(dataRevisionProvider.notifier).bump(changed),
   today: () => _today(ref),
 );
 
@@ -85,18 +84,18 @@ final class RecurrenceWrites {
   const new({required this._api, required this._written, required this._today});
 
   final RecurrencesApi _api;
-  final void Function() _written;
+  final void Function(Set<DataSet> changed) _written;
   final DateTime Function() _today;
 
   Future<Recurrence> create(RecurrenceDraft draft) async {
     final saved = await _api.create(draft, today: _today());
-    _written();
+    _written(const {...DataSet.ledger, DataSet.recurrences});
     return saved;
   }
 
   Future<Recurrence> update(String id, RecurrenceChanges changes) async {
     final saved = await _api.update(id, changes, today: _today());
-    _written();
+    _written(changes.touches);
     return saved;
   }
 
@@ -107,6 +106,7 @@ final class RecurrenceWrites {
 
   Future<void> delete(String id) async {
     await _api.delete(id);
-    _written();
+    // What it recorded stays; what was still to come leaves the sums.
+    _written(const {DataSet.recurrences, DataSet.summary, DataSet.budgets});
   }
 }

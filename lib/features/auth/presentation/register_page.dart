@@ -188,6 +188,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   id: 'name',
                   controller: _name,
                   constraints: authFieldConstraints,
+                  padding: authFieldPadding,
                   label: Text(l10n.authNameLabel),
                   validator: l10n.validateName,
                   forceErrorText: l10n.serverFieldError(

@@ -308,7 +308,7 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
         ),
       );
     }
-    return MonthraPage(
+    return MonthraPage.slivers(
       title: account.name,
       controller: _scroll,
       description:
@@ -356,34 +356,38 @@ class _AccountDetailPageState extends ConsumerState<AccountDetailPage> {
           ),
         ),
       ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (account.archived) ...[
-            FormAlert(
-              message: l10n.accountDetailArchivedNotice,
-              icon: LucideIcons.archive300,
-            ),
-            SizedBox(height: gap),
-          ],
-          _BalanceCard(account: account),
-          if (card != null && open != null && focus != null) ...[
-            SizedBox(height: gap),
-            _LimitCard(account: account, card: card),
-            SizedBox(height: gap),
-            _InvoicesCard(
-              account: account,
-              focus: focus,
-              open: open,
-              entries: entries,
-              gap: gap,
-            ),
-          ] else ...[
-            SizedBox(height: gap),
-            entries,
-          ],
-        ],
-      ),
+      slivers: [
+        SliverBlock(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (account.archived) ...[
+                FormAlert(
+                  message: l10n.accountDetailArchivedNotice,
+                  icon: LucideIcons.archive300,
+                ),
+                SizedBox(height: gap),
+              ],
+              _BalanceCard(account: account),
+              SizedBox(height: gap),
+              if (card != null && focus != null) ...[
+                _LimitCard(account: account, card: card),
+                SizedBox(height: gap),
+              ],
+            ],
+          ),
+        ),
+        if (open != null && focus != null)
+          _InvoicesCard(
+            account: account,
+            focus: focus,
+            open: open,
+            entries: entries,
+            gap: gap,
+          )
+        else
+          entries,
+      ],
     );
   }
 }
@@ -543,7 +547,7 @@ class _InvoicesCard extends ConsumerStatefulWidget {
   final YearMonth focus;
   final YearMonth open;
 
-  /// The focused invoice's entries.
+  /// The focused invoice's entries, a sliver.
   final Widget entries;
 
   /// The space between sections.
@@ -697,43 +701,52 @@ class _InvoicesCardState extends ConsumerState<_InvoicesCard> {
         ),
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        MonthraSection(
-          title: Text(l10n.invoicesTitle),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Align(
-                // Pinned like the dashboard's: the arrows never move.
-                alignment:
-                    MonthSwitcher.defaultAnchor(context) ==
-                        MonthSwitcherAnchor.end
-                    ? AlignmentDirectional.centerEnd
-                    : AlignmentDirectional.centerStart,
-                child: MonthSwitcher(
-                  month: focus,
-                  current: widget.open,
-                  onChanged: go,
-                  labels: (
-                    previous: l10n.invoicesPrevious,
-                    next: l10n.invoicesNext,
-                    current: l10n.invoicesOpen,
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverBlock(
+          child: Padding(
+            padding: EdgeInsets.only(bottom: widget.gap),
+            child: MonthraSection(
+              title: Text(l10n.invoicesTitle),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    // Pinned like the dashboard's: the arrows never move.
+                    alignment:
+                        MonthSwitcher.defaultAnchor(context) ==
+                            MonthSwitcherAnchor.end
+                        ? AlignmentDirectional.centerEnd
+                        : AlignmentDirectional.centerStart,
+                    child: MonthSwitcher(
+                      month: focus,
+                      current: widget.open,
+                      onChanged: go,
+                      labels: (
+                        previous: l10n.invoicesPrevious,
+                        next: l10n.invoicesNext,
+                        current: l10n.invoicesOpen,
+                      ),
+                    ),
                   ),
-                ),
+                  const SizedBox(height: MonthraSpacing.x4),
+                  body,
+                ],
               ),
-              const SizedBox(height: MonthraSpacing.x4),
-              body,
-            ],
+            ),
           ),
         ),
-        SizedBox(height: widget.gap),
         widget.entries,
-        if (others != null) ...[
-          SizedBox(height: widget.gap),
-          MonthraSection(title: Text(l10n.invoicesAround), child: others),
-        ],
+        if (others != null)
+          SliverBlock(
+            child: Padding(
+              padding: EdgeInsets.only(top: widget.gap),
+              child: MonthraSection(
+                title: Text(l10n.invoicesAround),
+                child: others,
+              ),
+            ),
+          ),
       ],
     );
   }

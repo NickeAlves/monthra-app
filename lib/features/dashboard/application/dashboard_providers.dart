@@ -23,15 +23,15 @@ part 'dashboard_providers.g.dart';
 
 /// The summary of [month] for the signed-in person, with balances up to
 /// the device's today; null signed out. Reset when the person changes.
-/// The writing features invalidate it after each write (the server drops
-/// its own cache then).
+/// The writes that move its sums make it read again (the server drops its
+/// own cache then).
 @Riverpod(retry: noProviderRetry)
 Future<DashboardSummary?> dashboardSummary(Ref ref, YearMonth month) {
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
   // A write elsewhere (an account, a transaction) changes the sums.
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.summary]));
   if (userId == null) return Future.value();
   final today = ref.read(clockProvider)();
   return ref.watch(dashboardApiProvider).summary(month, today: today);
@@ -76,7 +76,7 @@ Future<List<ListEntry>> upcomingEntries(Ref ref) async {
   final userId = ref.watch(
     authControllerProvider.select((s) => s is SignedIn ? s.me.id : null),
   );
-  ref.watch(dataRevisionProvider);
+  ref.watch(dataRevisionProvider.select((r) => r[DataSet.transactions]));
   if (userId == null) return const [];
   final now = ref.read(clockProvider)();
   final today = DateTime(now.year, now.month, now.day);

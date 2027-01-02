@@ -48,4 +48,4 @@ final class AuthApiProvider
   }
 }
 
-String _$authApiHash() => r'5657630788cf660197cdb11c57803f48eb266976';
+String _$authApiHash() => r'f4dec8ca4f84425d4e32723d8de20a8b42be54e1';

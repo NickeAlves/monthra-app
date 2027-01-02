@@ -10,18 +10,18 @@ part of 'budgets_providers.dart';
 // ignore_for_file: type=lint, type=warning
 /// [month]'s budgets of the signed-in person, with what the month's
 /// expenses took of them: the budgets page and the dashboard read it.
-/// Reset when the signed-in person changes, read again after any write
-/// ([dataRevisionProvider]: an expense moves what was spent, a deleted
-/// category takes its budgets along); empty signed out.
+/// Reset when the signed-in person changes, read again after a write that
+/// moves them ([dataRevisionProvider]: an expense moves what was spent, a
+/// deleted category takes its budgets along); empty signed out.
 
 @ProviderFor(budgetMonth)
 final budgetMonthProvider = BudgetMonthFamily._();
 
 /// [month]'s budgets of the signed-in person, with what the month's
 /// expenses took of them: the budgets page and the dashboard read it.
-/// Reset when the signed-in person changes, read again after any write
-/// ([dataRevisionProvider]: an expense moves what was spent, a deleted
-/// category takes its budgets along); empty signed out.
+/// Reset when the signed-in person changes, read again after a write that
+/// moves them ([dataRevisionProvider]: an expense moves what was spent, a
+/// deleted category takes its budgets along); empty signed out.
 
 final class BudgetMonthProvider
     extends
@@ -33,9 +33,9 @@ final class BudgetMonthProvider
     with $FutureModifier<BudgetMonth>, $FutureProvider<BudgetMonth> {
   /// [month]'s budgets of the signed-in person, with what the month's
   /// expenses took of them: the budgets page and the dashboard read it.
-  /// Reset when the signed-in person changes, read again after any write
-  /// ([dataRevisionProvider]: an expense moves what was spent, a deleted
-  /// category takes its budgets along); empty signed out.
+  /// Reset when the signed-in person changes, read again after a write that
+  /// moves them ([dataRevisionProvider]: an expense moves what was spent, a
+  /// deleted category takes its budgets along); empty signed out.
   BudgetMonthProvider._({
     required BudgetMonthFamily super.from,
     required YearMonth super.argument,
@@ -80,13 +80,13 @@ final class BudgetMonthProvider
   }
 }
 
-String _$budgetMonthHash() => r'11fcb9ed8f8bdccc21c7ad96ed362385693f61df';
+String _$budgetMonthHash() => r'e6db1a511a392983efaa01bc19ff34c26b271a24';
 
 /// [month]'s budgets of the signed-in person, with what the month's
 /// expenses took of them: the budgets page and the dashboard read it.
-/// Reset when the signed-in person changes, read again after any write
-/// ([dataRevisionProvider]: an expense moves what was spent, a deleted
-/// category takes its budgets along); empty signed out.
+/// Reset when the signed-in person changes, read again after a write that
+/// moves them ([dataRevisionProvider]: an expense moves what was spent, a
+/// deleted category takes its budgets along); empty signed out.
 
 final class BudgetMonthFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<BudgetMonth>, YearMonth> {
@@ -101,9 +101,9 @@ final class BudgetMonthFamily extends $Family
 
   /// [month]'s budgets of the signed-in person, with what the month's
   /// expenses took of them: the budgets page and the dashboard read it.
-  /// Reset when the signed-in person changes, read again after any write
-  /// ([dataRevisionProvider]: an expense moves what was spent, a deleted
-  /// category takes its budgets along); empty signed out.
+  /// Reset when the signed-in person changes, read again after a write that
+  /// moves them ([dataRevisionProvider]: an expense moves what was spent, a
+  /// deleted category takes its budgets along); empty signed out.
 
   BudgetMonthProvider call(YearMonth month) =>
       BudgetMonthProvider._(argument: month, from: this);
@@ -113,22 +113,22 @@ final class BudgetMonthFamily extends $Family
 }
 
 /// The budget writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered, so the page and the
-/// dashboard's section read again.
+/// ([dataRevisionProvider]) once the server answered. Only the budgets
+/// change: no other figure depends on them.
 
 @ProviderFor(budgetWrites)
 final budgetWritesProvider = BudgetWritesProvider._();
 
 /// The budget writes of the screens. Each one tells the readers
-/// ([dataRevisionProvider]) once the server answered, so the page and the
-/// dashboard's section read again.
+/// ([dataRevisionProvider]) once the server answered. Only the budgets
+/// change: no other figure depends on them.
 
 final class BudgetWritesProvider
     extends $FunctionalProvider<BudgetWrites, BudgetWrites, BudgetWrites>
     with $Provider<BudgetWrites> {
   /// The budget writes of the screens. Each one tells the readers
-  /// ([dataRevisionProvider]) once the server answered, so the page and the
-  /// dashboard's section read again.
+  /// ([dataRevisionProvider]) once the server answered. Only the budgets
+  /// change: no other figure depends on them.
   BudgetWritesProvider._()
     : super(
         from: null,
@@ -162,4 +162,4 @@ final class BudgetWritesProvider
   }
 }
 
-String _$budgetWritesHash() => r'546524de5f09897c64140908b363ba71314d321c';
+String _$budgetWritesHash() => r'6eb2e6416bd6d04b3b2125492a018fcb2c9d3c15';

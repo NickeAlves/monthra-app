@@ -88,4 +88,54 @@ void main() {
     );
     expect(tester.getSize(find.byKey(const Key('content'))).width, 600);
   });
+
+  // A page of slivers sits exactly where the other one does.
+  for (final (size, maxWidth) in [
+    (const Size(390, 844), MonthraLayout.maxContentWidth),
+    (const Size(800, 1024), MonthraLayout.maxContentWidth),
+    (const Size(1280, 800), MonthraLayout.maxContentWidth),
+    (const Size(1600, 900), 600.0),
+  ]) {
+    testWidgets('slivers at ${size.width.toInt()} px lay out like a child', (
+      tester,
+    ) async {
+      const content = SizedBox(key: Key('content'), height: 40);
+      final back = MonthraPageBack(label: 'Contas', onPressed: () {});
+      final actions = [ShadButton(onPressed: () {}, child: const Text('Ação'))];
+      List<Rect> rects() => [
+        for (final f in [
+          find.text('Contas'),
+          find.text('Título'),
+          find.text('Descrição'),
+          find.text('Ação'),
+          find.byKey(const Key('content')),
+        ])
+          tester.getRect(f),
+      ];
+      await tester.pumpFrame(
+        MonthraPage(
+          title: 'Título',
+          description: 'Descrição',
+          actions: actions,
+          back: back,
+          maxWidth: maxWidth,
+          child: content,
+        ),
+        size: size,
+      );
+      final box = rects();
+      await tester.pumpFrame(
+        MonthraPage.slivers(
+          title: 'Título',
+          description: 'Descrição',
+          actions: actions,
+          back: back,
+          maxWidth: maxWidth,
+          slivers: const [SliverToBoxAdapter(child: content)],
+        ),
+        size: size,
+      );
+      expect(rects(), box);
+    });
+  }
 }

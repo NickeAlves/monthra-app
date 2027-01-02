@@ -139,6 +139,8 @@ void main() {
         ],
         ['2026-11-09', '2026-11-16', '2026-11-23'],
       );
+      tester.view.physicalSize = tall;
+      await tester.settle();
       expect(find.text('Academia'), findsNWidgets(5));
     });
 

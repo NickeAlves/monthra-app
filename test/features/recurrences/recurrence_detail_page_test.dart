@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:monthra/core/dates/year_month.dart';
 import 'package:monthra/features/transactions/presentation/widgets/transaction_row.dart';
@@ -75,16 +74,17 @@ void main() {
         location: '/recurrences/r-rent',
       );
 
-      expect(find.byType(TransactionRow), findsNWidgets(50));
-      final page = find
-          .ancestor(
-            of: find.byType(TransactionRow).first,
-            matching: find.byType(Scrollable),
-          )
-          .first;
-      await tester.drag(page, const Offset(0, -20000));
-      await tester.settle();
-      expect(find.byType(TransactionRow), findsNWidgets(60));
+      // The rows near the screen only, to the last one of the second page.
+      await tester.scrollToEnd(
+        onScreen: () => expect(tester.builtRows, lessThan(maxBuiltRows)),
+      );
+      expect(
+        tester
+            .widget<TransactionRow>(find.byType(TransactionRow).last)
+            .transaction
+            .id,
+        't-rent-00',
+      );
       final reads = sentTo(server, 'GET', '/api/v1/transactions');
       expect(reads.first.query, {
         'recurrenceId': 'r-rent',

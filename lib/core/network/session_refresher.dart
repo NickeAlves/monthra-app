@@ -5,6 +5,7 @@ import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_problem.dart';
 import 'package:monthra/core/network/api_routes.dart';
 import 'package:monthra/core/network/models/session.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/token_store.dart';
 
 /// How the session travels (§6.2).
@@ -48,23 +49,42 @@ final class RefreshFailure implements Exception {
 ///
 /// [generation] counts the renewals, so a request sent before the latest
 /// one knows its `401` is stale and just goes again.
+///
+/// In a browser it also keeps [AccessExpiry], so [accessExpired] tells when
+/// a request would only meet a `401`.
 class SessionRefresher {
   new({
     required this._dio,
     required this._mode,
     required this._tokens,
+    required this._expiry,
+    required this._now,
     required this._onEvent,
   });
+
+  /// A token this close to its end is renewed too: it could expire on the
+  /// way to the server.
+  static const expiryMargin = Duration(seconds: 10);
 
   final Dio _dio;
   final SessionMode _mode;
   final TokenStore _tokens;
+  final AccessExpiry _expiry;
+  final DateTime Function() _now;
   final void Function(SessionEvent) _onEvent;
 
   int _generation = 0;
   Future<void>? _running;
 
   int get generation => _generation;
+
+  /// Whether the browser's access token is known to have expired. False on
+  /// a device, and when the expiry is unknown: the `401` tells then.
+  bool get accessExpired {
+    if (_mode != SessionMode.cookie) return false;
+    final at = _expiry.at;
+    return at != null && !_now().add(expiryMargin).isBefore(at);
+  }
 
   /// Renews the session; joins the refresh already running, if any.
   /// Throws [RefreshFailure].
@@ -97,7 +117,9 @@ class SessionRefresher {
           status == 409 && problemCodeOf(e) == ProblemCode.refreshConflict.wire;
       if (conflict && _mode == SessionMode.cookie) {
         // Another tab renewed the session a moment ago, and its answer set
-        // the new cookies, which this tab shares.
+        // the new cookies, which this tab shares. Only that tab knows
+        // when they expire.
+        _expiry.at = null;
         _generation++;
         return;
       }
@@ -111,8 +133,11 @@ class SessionRefresher {
       throw RefreshFailure(sessionLost: false, cause: e);
     }
 
-    if (_mode == SessionMode.bearer) {
-      final tokens = _sessionOf(response)?.tokens;
+    final session = _sessionOf(response);
+    if (_mode == SessionMode.cookie) {
+      _expiry.at = session?.accessExpiresAt(_now());
+    } else {
+      final tokens = session?.tokens;
       if (tokens == null) {
         await _expire();
         throw const RefreshFailure(sessionLost: true);
@@ -124,6 +149,7 @@ class SessionRefresher {
   }
 
   Future<void> _expire() async {
+    _expiry.at = null;
     await _tokens.clear();
     _onEvent(SessionEvent.expired);
   }

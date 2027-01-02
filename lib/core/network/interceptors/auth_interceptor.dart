@@ -13,6 +13,10 @@ import 'package:monthra/core/security/token_store.dart';
 ///   interceptor renews the session through [SessionRefresher], which runs
 ///   one refresh for every request waiting on it, then sends the request
 ///   once more. A request sent before the latest renewal just goes again.
+/// - In a browser that knows its access token expired
+///   ([SessionRefresher.accessExpired]) the renewal comes first, so the
+///   request goes out once. A renewal that could not run (offline, rate
+///   limited) lets the request go anyway: the clock may be wrong.
 /// - A `401` on a public route is the answer itself (wrong credentials,
 ///   expired MFA challenge) and passes through.
 class AuthInterceptor extends Interceptor {
@@ -39,6 +43,14 @@ class AuthInterceptor extends Interceptor {
     if (ApiRoutes.isPublic(options.path)) {
       options.headers.remove('authorization');
       return handler.next(options);
+    }
+    if (options.extra[_retried] != true && _refresher.accessExpired) {
+      try {
+        await _refresher.refresh();
+      } on RefreshFailure catch (failure) {
+        final cause = failure.cause;
+        if (failure.sessionLost && cause != null) return handler.reject(cause);
+      }
     }
     options.extra[_generation] = _refresher.generation;
     if (_mode == SessionMode.bearer) {

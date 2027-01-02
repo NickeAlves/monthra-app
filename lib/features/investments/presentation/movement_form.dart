@@ -289,7 +289,7 @@ class _MovementFormState extends ConsumerState<MovementForm> {
       _error = null;
     });
     try {
-      await writes.deleteMovement(_investment.id, before.id);
+      await writes.deleteMovement(_investment.id, before);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _busy = _deleting = false);
