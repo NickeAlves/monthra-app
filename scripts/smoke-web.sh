@@ -73,6 +73,18 @@ curl -sS -o "$tmp/verify-email.html" "$base/verify-email"
 grep -q 'flutter_bootstrap.js' "$tmp/verify-email.html" || fail "app routes must serve index.html"
 [ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/missing.js")" = 404 ] || fail "a missing file must be a 404"
 
+# What the AI assistants call goes to the API, like /api: never the app's page.
+# Without an API behind the image the answer is nginx's 502; with one, its own.
+for path in /api/v1/me /mcp /oauth/authorize /oauth/token /.well-known/oauth-authorization-server \
+            /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/mcp; do
+  status=$(curl -sS -o "$tmp/proxied" -w '%{http_code}' "$base$path")
+  [[ "$status" != 200 ]] || ! grep -q 'flutter_bootstrap.js' "$tmp/proxied" || fail "$path must go to the API"
+done
+[[ "$(curl -sS -o /dev/null -w '%{http_code}' "$base/.well-known/openid-configuration")" = 404 ]] \
+  || fail "an unknown well-known document must be a 404"
+curl -sS -o "$tmp/connect.html" "$base/connect-assistant"
+grep -q 'flutter_bootstrap.js' "$tmp/connect.html" || fail "/connect-assistant must serve the app"
+
 # The public pages: plain HTML at their own addresses, the strictest CSP, and
 # not indexed while PUBLIC_ORIGIN is unset (scripts/smoke-public-origin.sh
 # checks it set).
