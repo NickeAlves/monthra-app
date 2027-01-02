@@ -206,7 +206,7 @@ class _RecurrenceDetailPageState extends ConsumerState<RecurrenceDetailPage> {
     // deleted or edited instead.
     final canStop = recurrence.active && !recurrence.startDate.isAfter(today);
     final destructive = ShadTheme.of(context).colorScheme.destructive;
-    return MonthraPage(
+    return MonthraPage.slivers(
       title: recurrenceTitle(
         l10n,
         description: recurrence.description.trim(),
@@ -253,27 +253,31 @@ class _RecurrenceDetailPageState extends ConsumerState<RecurrenceDetailPage> {
           ),
         ),
       ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _Summary(
-            recurrence: recurrence,
-            accounts: lookups.accounts,
-            categories: lookups.categories,
-            today: today,
+      slivers: [
+        SliverBlock(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Summary(
+                recurrence: recurrence,
+                accounts: lookups.accounts,
+                categories: lookups.categories,
+                today: today,
+              ),
+              SizedBox(height: gap),
+              _NextOccurrences(recurrence: recurrence),
+              SizedBox(height: gap),
+            ],
           ),
-          SizedBox(height: gap),
-          _NextOccurrences(recurrence: recurrence),
-          SizedBox(height: gap),
-          _Created(
-            query: _created,
-            accounts: lookups.accounts,
-            categories: lookups.categories,
-            onLoadMore: _loadMore,
-            onFill: _pager.fill,
-          ),
-        ],
-      ),
+        ),
+        _Created(
+          query: _created,
+          accounts: lookups.accounts,
+          categories: lookups.categories,
+          onLoadMore: _loadMore,
+          onFill: _pager.fill,
+        ),
+      ],
     );
   }
 }
@@ -547,10 +551,12 @@ class _Created extends ConsumerWidget {
     if (feed.value case final f?) {
       if (f.hasMore && !f.loadingMore && f.moreError == null) onFill();
       body = f.items.isEmpty
-          ? Text(
-              l10n.recurrenceDetailCreatedEmpty,
-              style: theme.textTheme.muted.copyWith(
-                color: theme.colorScheme.mutedForeground,
+          ? SliverBlock(
+              child: Text(
+                l10n.recurrenceDetailCreatedEmpty,
+                style: theme.textTheme.muted.copyWith(
+                  color: theme.colorScheme.mutedForeground,
+                ),
               ),
             )
           : TransactionDayList(
@@ -561,18 +567,32 @@ class _Created extends ConsumerWidget {
               onLoadMore: onLoadMore,
             );
     } else if (feed.error case final error?) {
-      body = ErrorState(
-        title: l10n.recurrencesLoadError,
-        message: error is ApiException ? l10n.apiError(error).message : null,
-        onRetry: () => ref.invalidate(transactionsFeedProvider(query)),
-        retryLabel: l10n.appRetry,
+      body = SliverBlock(
+        child: ErrorState(
+          title: l10n.recurrencesLoadError,
+          message: error is ApiException ? l10n.apiError(error).message : null,
+          onRetry: () => ref.invalidate(transactionsFeedProvider(query)),
+          retryLabel: l10n.appRetry,
+        ),
       );
     } else {
-      body = TransactionListSkeleton(label: l10n.appLoading);
+      body = SliverBlock(
+        child: TransactionListSkeleton(label: l10n.appLoading),
+      );
     }
-    return MonthraSection(
-      title: Semantics(header: true, child: Text(l10n.recurrenceDetailCreated)),
-      child: body,
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverBlock(
+          child: MonthraSection(
+            title: Semantics(
+              header: true,
+              child: Text(l10n.recurrenceDetailCreated),
+            ),
+            child: const SizedBox.shrink(),
+          ),
+        ),
+        body,
+      ],
     );
   }
 }

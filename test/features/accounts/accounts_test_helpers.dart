@@ -34,6 +34,10 @@ Finder findAmount(String text) => find.byWidgetPredicate(
 const desktop = Size(1280, 900);
 const phone = Size(390, 844);
 
+/// A window that shows a whole month's demo list: finders skip the rows a
+/// lazy list keeps off screen.
+const tall = Size(1280, 2400);
+
 /// The app signed in at [location] (the accounts page by default) on a
 /// [size] window, in pt-BR with motion off, with [server] (the demo data by
 /// default) answering.
@@ -84,6 +88,8 @@ extension AccountsTester on WidgetTester {
   Future<void> tapLabel(String label) async {
     final finder = find.bySemanticsLabel(label);
     await ensureVisible(finder.last);
+    // A page of slivers moves its content at the next layout.
+    await pump();
     await tap(finder.last);
     await settle();
   }
@@ -91,6 +97,7 @@ extension AccountsTester on WidgetTester {
   /// Opens [select] and picks [option] in it.
   Future<void> pick(Finder select, String option) async {
     await ensureVisible(select);
+    await pump();
     await tap(select);
     await pumpAndSettle();
     final choice = find.text(option).last;
