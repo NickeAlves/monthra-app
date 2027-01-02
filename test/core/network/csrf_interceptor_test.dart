@@ -72,6 +72,83 @@ void main() {
       expect(adapter.sent.last.headers['x-csrf-token'], 'token-2');
     });
 
+    test('the cookie is the token: nothing is fetched', () async {
+      var cookie = 'cookie.1';
+      final adapter = FakeAdapter((_) => const Reply(204));
+      final api = fakeApi(
+        adapter,
+        mode: SessionMode.cookie,
+        csrfCookie: () => cookie,
+      ).api;
+
+      await api.post<void>('/accounts');
+      // Another tab got a new one.
+      cookie = 'cookie.2';
+      await api.post<void>('/accounts');
+
+      expect(adapter.count('GET', csrfPath), 0);
+      expect(adapter.sent.map((r) => r.headers['x-csrf-token']), [
+        'cookie.1',
+        'cookie.2',
+      ]);
+    });
+
+    test('a refused cookie is replaced by one fetch for every call, even '
+        'when it cannot be written', () async {
+      var issued = 0;
+      final adapter = FakeAdapter((r) async {
+        if (r.path == csrfPath) {
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+          return Reply.json({'csrfToken': 'token-${++issued}'});
+        }
+        return r.headers['x-csrf-token'] == 'token-1'
+            ? const Reply(204)
+            : Reply.problem(403, 'csrf_invalid');
+      });
+      final api = fakeApi(
+        adapter,
+        mode: SessionMode.cookie,
+        csrfCookie: () => 'stale.cookie',
+      ).api;
+
+      await Future.wait([
+        api.post<void>('/accounts'),
+        api.post<void>('/categories'),
+      ]);
+
+      expect(adapter.count('GET', csrfPath), 1);
+      expect(adapter.count('POST', '/api/v1/accounts'), 2);
+      expect(adapter.count('POST', '/api/v1/categories'), 2);
+    });
+
+    test('a refused cookie never falls back to an older fetched '
+        'token', () async {
+      String? cookie;
+      var valid = 'token-1';
+      var issued = 0;
+      final adapter = FakeAdapter((r) {
+        if (r.path == csrfPath) {
+          return Reply.json({'csrfToken': valid = 'token-${++issued}'});
+        }
+        return r.headers['x-csrf-token'] == valid
+            ? const Reply(204)
+            : Reply.problem(403, 'csrf_invalid');
+      });
+      final api = fakeApi(
+        adapter,
+        mode: SessionMode.cookie,
+        csrfCookie: () => cookie,
+      ).api;
+      await api.post<void>('/accounts');
+
+      // Another tab changed the cookie, then the server's secret rotated.
+      cookie = 'other.tab';
+      valid = 'rotated';
+      await api.post<void>('/accounts');
+
+      expect(adapter.sent.last.headers['x-csrf-token'], 'token-2');
+    });
+
     test('a download refused for csrf_invalid is sent again too', () async {
       var issued = 0;
       var writes = 0;

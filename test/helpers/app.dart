@@ -10,6 +10,7 @@ import 'package:monthra/core/dates/clock.dart';
 import 'package:monthra/core/design_system/catalog/design_system_catalog.dart';
 import 'package:monthra/core/network/api_providers.dart';
 import 'package:monthra/core/network/session_refresher.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/token_store.dart';
 import 'package:monthra/features/accounts/presentation/account_detail_page.dart';
 import 'package:monthra/features/accounts/presentation/accounts_page.dart';
@@ -46,9 +47,10 @@ extension PumpMonthraApp on WidgetTester {
   /// device's preferences and [api] answering its calls, opened at
   /// [location] (the platform's initial route, as a browser address or a
   /// deep link gives it). The session travels as [mode] says, from [tokens]
-  /// on a device and [hint] on the web; the web boot hints it saves go to
-  /// [bootHints]. The captcha page is [captcha] (a [FakeCaptcha] that never
-  /// posts by default); it only shows with an [env] like [captchaEnv].
+  /// on a device and [hint] (with [expiry]) on the web; the web boot hints
+  /// it saves go to [bootHints]. The captcha page is [captcha] (a
+  /// [FakeCaptcha] that never posts by default); it only shows with an [env]
+  /// like [captchaEnv].
   /// The device's clock reads [now] ([testNow] by default).
   /// [overrides] come last (a fake of a device service, say).
   Future<void> pumpMonthraApp({
@@ -59,6 +61,7 @@ extension PumpMonthraApp on WidgetTester {
     SessionMode mode = SessionMode.bearer,
     TokenStore? tokens,
     SessionHint? hint,
+    AccessExpiry? expiry,
     String? location,
     FakeCaptcha? captcha,
     DateTime? now,
@@ -79,6 +82,9 @@ extension PumpMonthraApp on WidgetTester {
           sessionModeProvider.overrideWithValue(mode),
           tokenStoreProvider.overrideWithValue(tokens ?? MemoryTokenStore()),
           sessionHintProvider.overrideWithValue(hint ?? MemorySessionHint()),
+          accessExpiryProvider.overrideWithValue(
+            expiry ?? MemoryAccessExpiry(),
+          ),
           captchaViewBuilderProvider.overrideWithValue(
             (captcha ?? FakeCaptcha()).builder,
           ),

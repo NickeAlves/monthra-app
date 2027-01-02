@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:monthra/core/network/api_client.dart';
 import 'package:monthra/core/network/interceptors/retry_interceptor.dart';
 import 'package:monthra/core/network/session_refresher.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/token_store.dart';
 
 /// One request as it left the client (after every interceptor).
@@ -134,6 +135,9 @@ final Uri testApiRoot = Uri.parse('http://localhost:8080/api/v1');
   FakeAdapter adapter, {
   SessionMode mode = SessionMode.bearer,
   TokenStore? tokens,
+  AccessExpiry? expiry,
+  String? Function()? csrfCookie,
+  DateTime Function()? now,
   String Function()? languageTag,
   List<String>? log,
   List<Duration>? waits,
@@ -144,6 +148,9 @@ final Uri testApiRoot = Uri.parse('http://localhost:8080/api/v1');
     apiRoot: testApiRoot,
     mode: mode,
     tokens: tokens ?? MemoryTokenStore(),
+    accessExpiry: expiry ?? MemoryAccessExpiry(),
+    readCsrfCookie: () async => csrfCookie?.call(),
+    now: now ?? DateTime.now,
     languageTag: languageTag ?? () => 'pt-BR',
     onSessionEvent: events.add,
     adapter: adapter,

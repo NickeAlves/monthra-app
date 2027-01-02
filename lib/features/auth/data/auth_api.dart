@@ -1,9 +1,11 @@
+import 'package:monthra/core/dates/clock.dart';
 import 'package:monthra/core/network/api_body.dart';
 import 'package:monthra/core/network/api_client.dart';
 import 'package:monthra/core/network/api_exception.dart';
 import 'package:monthra/core/network/api_providers.dart';
 import 'package:monthra/core/network/models/session.dart';
 import 'package:monthra/core/network/session_refresher.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/token_store.dart';
 import 'package:monthra/features/auth/data/models/login_result.dart';
 import 'package:monthra/features/auth/data/models/me.dart';
@@ -16,6 +18,8 @@ AuthApi authApi(Ref ref) => AuthApi(
   api: ref.watch(apiClientProvider),
   mode: ref.watch(sessionModeProvider),
   tokens: ref.watch(tokenStoreProvider),
+  accessExpiry: ref.watch(accessExpiryProvider),
+  now: ref.watch(clockProvider),
 );
 
 /// The sign-in routes of the API (`/auth/*`) and `GET /me`. Every failure
@@ -23,13 +27,22 @@ AuthApi authApi(Ref ref) => AuthApi(
 ///
 /// A session opened on a device is saved in [TokenStore] before the call
 /// returns, the same rule as the refresh: the app never holds tokens it
-/// could lose. A browser gets `HttpOnly` cookies and nothing to save.
+/// could lose. A browser gets `HttpOnly` cookies and saves only when the
+/// access token expires ([AccessExpiry]).
 class AuthApi {
-  const new({required this._api, required this._mode, required this._tokens});
+  const new({
+    required this._api,
+    required this._mode,
+    required this._tokens,
+    required this._accessExpiry,
+    required this._now,
+  });
 
   final ApiClient _api;
   final SessionMode _mode;
   final TokenStore _tokens;
+  final AccessExpiry _accessExpiry;
+  final DateTime Function() _now;
 
   /// Checks the password: a session, or the MFA step.
   Future<LoginResult> login({
@@ -114,7 +127,10 @@ class AuthApi {
   }
 
   Future<void> _open(Session session) async {
-    if (_mode == SessionMode.cookie) return;
+    if (_mode == SessionMode.cookie) {
+      _accessExpiry.at = session.accessExpiresAt(_now());
+      return;
+    }
     final tokens = session.tokens;
     if (tokens == null) {
       throw const UnexpectedApiException(

@@ -3,9 +3,12 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:monthra/core/config/env_provider.dart';
+import 'package:monthra/core/dates/clock.dart';
 import 'package:monthra/core/network/api_client.dart';
+import 'package:monthra/core/network/csrf_cookie.dart';
 import 'package:monthra/core/network/http_adapter.dart';
 import 'package:monthra/core/network/session_refresher.dart';
+import 'package:monthra/core/security/access_expiry.dart';
 import 'package:monthra/core/security/token_store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -36,6 +39,10 @@ TokenStore tokenStore(Ref ref) => switch (ref.watch(sessionModeProvider)) {
   SessionMode.bearer => SecureTokenStore(),
 };
 
+/// When the browser's access token expires; never known on a device.
+@Riverpod(keepAlive: true)
+AccessExpiry accessExpiry(Ref ref) => AccessExpiry.platform();
+
 /// What the client tells the app about the session ([SessionEvent]): the
 /// auth flow listens to send the user to sign-in.
 @Riverpod(keepAlive: true)
@@ -59,6 +66,9 @@ Dio apiDio(Ref ref) {
     apiRoot: env.apiRoot,
     mode: ref.watch(sessionModeProvider),
     tokens: ref.watch(tokenStoreProvider),
+    accessExpiry: ref.watch(accessExpiryProvider),
+    readCsrfCookie: readCsrfCookie,
+    now: ref.watch(clockProvider),
     // Read per request: a language switch applies to the next call.
     languageTag: () => ref.read(apiLanguageProvider),
     onSessionEvent: events.add,

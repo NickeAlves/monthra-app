@@ -114,7 +114,7 @@ final class AuthControllerProvider
   }
 }
 
-String _$authControllerHash() => r'252ef74e932ab28256d91a80dddd1cca6eb6cbae';
+String _$authControllerHash() => r'a3ee6bef58e6c60512c0bf86e546339cec95dd68';
 
 /// The session of the app ([AuthState]) and the ways in and out of it.
 ///
